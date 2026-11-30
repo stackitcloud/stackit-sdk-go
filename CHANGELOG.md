@@ -4,6 +4,24 @@
   - [v0.8.0](services/dremio/CHANGELOG.md#v080)
     - `v1betaapi`:
       - **Breaking Change:** Switch from regional to global API server URL
+- `iaas`:
+  - [v1.16.0](services/iaas/CHANGELOG.md#v1160)
+    - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.26.1` to `v0.28.0`
+    - `v1api`:
+      - **Feature:** Add `Encrypted` field in `CreateSnapshotPayload` and `Snapshot` model
+      - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+    - `v2api`:
+      - **Feature:** Add `Encrypted` field in `CreateSnapshotPayload` and `Snapshot` model
+      - **Feature:** Add `DestinationPrefixList` model
+      - **Feature:** Add `DestinationPrefixListType` enum
+      - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
+      - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+    - `v2beta1api`:
+      - **Feature:** Add `Encrypted` field in `V2beta1CreateSnapshotPayload` and `Snapshot` model
+      - **Feature:** Add `DestinationPrefixList` model
+      - **Feature:** Add `DestinationPrefixListType` enum
+      - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
+      - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
 - `logs`:
   - [v0.13.0](services/logs/CHANGELOG.md#v0130)
     - `v1api`:
