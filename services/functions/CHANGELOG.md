@@ -1,3 +1,6 @@
+## v0.2.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.2.0
 - Package `v1alphaapi`:
   - **Feature**: New `MaxScale` field in `ResourceLimits` model to configure the maximum number of running instances

@@ -1,3 +1,6 @@
+## v1.17.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.17.0
 - **Feature**: Add `AccessLogs` field of type bool in `LoadBalancerOptions` model
 

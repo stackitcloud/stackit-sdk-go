@@ -1,10 +1,50 @@
 ## Release (2026-MM-DD)
 
+- `core`:
+  - [v0.27.2](core/CHANGELOG.md#v0272)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `alb`:
+  - [v0.20.1](services/alb/CHANGELOG.md#v0201)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `albwaf`:
+  - [v0.13.6](services/albwaf/CHANGELOG.md#v0136)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `authorization`:
+  - [v0.16.1](services/authorization/CHANGELOG.md#v0161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `automation`:
+  - [v0.2.2](services/automation/CHANGELOG.md#v022)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `cdn`:
+  - [v1.22.1](services/cdn/CHANGELOG.md#v1221)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `certificates`:
+  - [v1.10.1](services/certificates/CHANGELOG.md#v1101)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `cost`:
+  - [v0.5.4](services/cost/CHANGELOG.md#v054)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `dns`:
+  - [v0.26.1](services/dns/CHANGELOG.md#v0261)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `dremio`:
+  - [v0.8.1](services/dremio/CHANGELOG.md#v081)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.8.0](services/dremio/CHANGELOG.md#v080)
     - `v1betaapi`:
       - **Breaking Change:** Switch from regional to global API server URL
+- `edge`:
+  - [v0.14.1](services/edge/CHANGELOG.md#v0141)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `functions`:
+  - [v0.2.1](services/functions/CHANGELOG.md#v021)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `git`:
+  - [v0.16.1](services/git/CHANGELOG.md#v0161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `iaas`:
+  - [v1.16.1](services/iaas/CHANGELOG.md#v1161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v1.16.0](services/iaas/CHANGELOG.md#v1160)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.26.1` to `v0.28.0`
     - `v1api`:
@@ -22,24 +62,112 @@
       - **Feature:** Add `DestinationPrefixListType` enum
       - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
       - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+- `intake`:
+  - [v0.12.1](services/intake/CHANGELOG.md#v0121)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `kms`:
+  - [v1.14.1](services/kms/CHANGELOG.md#v1141)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `lbiplists`:
+  - [v0.1.1](services/lbiplists/CHANGELOG.md#v011)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `loadbalancer`:
+  - [v1.17.1](services/loadbalancer/CHANGELOG.md#v1171)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `logme`:
+  - [v1.6.1](services/logme/CHANGELOG.md#v161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `logs`:
+  - [v0.13.1](services/logs/CHANGELOG.md#v0131)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.13.0](services/logs/CHANGELOG.md#v0130)
     - `v1api`:
       - **Feature:** Add optional `Labels` field to `AccessPolicy`, `AccessToken`, `CreateAccessPolicyPayload`, `CreateAccessTokenPayload`, `CreateLogsInstancePayload`, `LogsInstance`, `UpdateAccessPolicyPayload`, `UpdateAccessTokenPayload` and `UpdateLogsInstancePayload` models
+- `mariadb`:
+  - [v1.4.1](services/mariadb/CHANGELOG.md#v141)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `modelexperiments`:
+  - [v0.3.3](services/modelexperiments/CHANGELOG.md#v033)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `modelserving`:
+  - [v0.14.1](services/modelserving/CHANGELOG.md#v0141)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `mongodbflex`:
+  - [v1.14.1](services/mongodbflex/CHANGELOG.md#v1141)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `objectstorage`:
+  - [v1.13.1](services/objectstorage/CHANGELOG.md#v1131)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `observability`:
+  - [v0.26.1](services/observability/CHANGELOG.md#v0261)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `opensearch`:
+  - [v1.5.1](services/opensearch/CHANGELOG.md#v151)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `postgresflex`:
+  - [v1.16.1](services/postgresflex/CHANGELOG.md#v1161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `rabbitmq`:
+  - [v1.5.1](services/rabbitmq/CHANGELOG.md#v151)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `redis`:
+  - [v1.6.1](services/redis/CHANGELOG.md#v161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `registry`:
+  - [v0.3.1](services/registry/CHANGELOG.md#v031)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.3.0](services/registry/CHANGELOG.md#v030)
     - **Bugfix:** Waiter `DeleteArtifactoryWaitHandler` allow hard delete on ERROR state
     - **Feature:** Add `ErrorDescription` information to `CreateArtifactoryWaitHandler` and `UpdateArtifactoryWaitHandler`
+- `resourcemanager`:
+  - [v0.28.1](services/resourcemanager/CHANGELOG.md#v0281)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `runcommand`:
+  - [v1.11.1](services/runcommand/CHANGELOG.md#v1111)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sca`:
+  - [v0.4.1](services/sca/CHANGELOG.md#v041)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.4.0](services/sca/CHANGELOG.md#v040)
     - `v1betaapi`: Align package to latest API specification
   - [v0.3.0](services/sca/CHANGELOG.md#v030)
     - `v1alphaapi`: Align package to latest API specification
+- `scf`:
+  - [v0.11.1](services/scf/CHANGELOG.md#v0111)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `secretsmanager`:
+  - [v0.21.1](services/secretsmanager/CHANGELOG.md#v0211)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.21.0](services/secretsmanager/CHANGELOG.md#v0210)
     - `v1api`:
       - **Breaking Change:** Change type of `SecretIdNumUses` in `Approle`, `CreateApprolePayload` and `UpdateApprolePayload`, `NumUses` and `Version` in `ApproleSecret` and `SecretCount` in `Instance` from `int32` to `int64`; the `secretIdVersion` parameter of `GetApproleSecretId`, `UpdateApproleSecretId` and `DeleteApproleSecretId` is now `int64` as well
+- `serverbackup`:
+  - [v1.8.1](services/serverbackup/CHANGELOG.md#v181)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `serverupdate`:
+  - [v1.6.1](services/serverupdate/CHANGELOG.md#v161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `serviceaccount`:
+  - [v0.22.1](services/serviceaccount/CHANGELOG.md#v0221)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `serviceenablement`:
+  - [v1.8.1](services/serviceenablement/CHANGELOG.md#v181)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `sfs`:
+  - [v0.13.2](services/sfs/CHANGELOG.md#v0132)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `ske`:
+  - [v1.23.1](services/ske/CHANGELOG.md#v1231)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `sqlserverflex`:
+  - [v1.20.1](services/sqlserverflex/CHANGELOG.md#v1201)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+- `stackitmarketplace`:
+  - [v1.19.1](services/stackitmarketplace/CHANGELOG.md#v1191)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `telemetrylink`:
+  - [v0.7.1](services/telemetrylink/CHANGELOG.md#v071)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.7.0](services/telemetrylink/CHANGELOG.md#v070)
     - `v1api`:
       - **Feature:** Add backflush job operations (`CreateOrganizationBackflushJob`, `CreateFolderBackflushJob`, `CreateProjectBackflushJob`, `GetOrganizationBackflushJob`, `GetFolderBackflushJob`, `GetProjectBackflushJob`, `ListOrganizationBackflushJobs`, `ListFolderBackflushJobs`, `ListProjectBackflushJobs`) and related models
@@ -47,6 +175,8 @@
       - **Feature:** Add optional `ResourceLabels` field to `CreateOrUpdateOrganizationTelemetryLinkPayload`, `CreateOrUpdateFolderTelemetryLinkPayload`, `CreateOrUpdateProjectTelemetryLinkPayload`, `PartialUpdateOrganizationTelemetryLinkPayload`, `PartialUpdateFolderTelemetryLinkPayload`, `PartialUpdateProjectTelemetryLinkPayload` and `TelemetryLinkResponse`
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.0` to `v0.27.1`
 - `telemetryrouter`:
+  - [v0.7.1](services/telemetryrouter/CHANGELOG.md#v071)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.7.0](services/telemetryrouter/CHANGELOG.md#v070)
     - `v1api`:
       - **Feature:** New `PartialUpdateTelemetryRouter`, `PartialUpdateDestination`, and `PartialUpdateAccessToken` operations
@@ -59,10 +189,17 @@
       - **Breaking change:** Add regex validation to the `Bucket` and `Endpoint` fields of `DestinationConfigS3`: `Bucket` may only contain lowercase letters, digits and hyphens, `Endpoint` must be non-empty and must not contain control characters
       - **Breaking change:** Add regex validation to the `Id` and `Secret` fields of `DestinationConfigS3AccessKey`, which now must be non-empty and must not contain control characters
 - `ufw`:
+  - [v0.3.1](services/ufw/CHANGELOG.md#v031)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.3.0](services/ufw/CHANGELOG.md#v030)
     - **Breaking Change:** Rule type `PublicIP` is no longer supported: it can no longer be used to create rules (`CreateRulePayload.Type`) or to filter `ListRules`, and the `RULERESPONSETYPE_PUBLIC_IP` value was removed from the `RuleResponseType` enum
     - **Feature:** Add `RemoteSecurityGroupName` field to `RuleResponse`
+- `valkey`:
+  - [v0.4.1](services/valkey/CHANGELOG.md#v041)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `vpn`:
+  - [v0.16.1](services/vpn/CHANGELOG.md#v0161)
+    - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
   - [v0.16.0](services/vpn/CHANGELOG.md#v0160)
     - `v1api`:
       - **Feature:** Add `LocalTS` and `RemoteTS` field of type `[]string` to `Phase2Status`

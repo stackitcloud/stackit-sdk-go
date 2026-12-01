@@ -1,3 +1,6 @@
+## v0.13.2
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.13.1
 - `v1api`:
   - **Improvement:** Increase default timeout to 30 minutes for `CreateResourcePoolWaitHandler`,  `UpdateResourcePoolWaitHandler` and `DeleteResourcePoolWaitHandler`

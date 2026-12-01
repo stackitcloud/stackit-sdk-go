@@ -1,3 +1,6 @@
+## v1.13.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.13.0
 - `v1api`:
   - **Deprecation:** The `v1api` is deprecated and is planned to retire in one year. Use the regional v2 api.
