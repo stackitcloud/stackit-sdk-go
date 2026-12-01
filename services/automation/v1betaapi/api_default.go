@@ -1,7 +1,7 @@
 /*
 STACKIT Automation Service API
 
-API endpoints for automation management .
+# DEPRECATION NOTICE > **WARNING:** This API version (v1beta) is deprecated. Please migrate to the STACKIT Automation Service API v1 (GA).  API endpoints for automation management.
 
 API version: 1beta.0
 Contact: support@stackit.de
@@ -33,11 +33,14 @@ type DefaultAPI interface {
 		@param projectId project Id
 		@param region region
 		@return ApiCreateVolumeAutomationRequest
+
+		Deprecated
 	*/
 	CreateVolumeAutomation(ctx context.Context, projectId string, region string) ApiCreateVolumeAutomationRequest
 
 	// CreateVolumeAutomationExecute executes the request
 	//  @return VolumeAutomation
+	// Deprecated
 	CreateVolumeAutomationExecute(r ApiCreateVolumeAutomationRequest) (*VolumeAutomation, error)
 
 	/*
@@ -50,11 +53,14 @@ type DefaultAPI interface {
 		@param region region
 		@param automationId automation Id
 		@return ApiCreateVolumeExecutionRequest
+
+		Deprecated
 	*/
 	CreateVolumeExecution(ctx context.Context, projectId string, region string, automationId string) ApiCreateVolumeExecutionRequest
 
 	// CreateVolumeExecutionExecute executes the request
 	//  @return VolumeExecutionResponse
+	// Deprecated
 	CreateVolumeExecutionExecute(r ApiCreateVolumeExecutionRequest) (*VolumeExecutionResponse, error)
 
 	/*
@@ -67,10 +73,13 @@ type DefaultAPI interface {
 		@param region region
 		@param automationId automation Id
 		@return ApiDeleteVolumeAutomationRequest
+
+		Deprecated
 	*/
 	DeleteVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiDeleteVolumeAutomationRequest
 
 	// DeleteVolumeAutomationExecute executes the request
+	// Deprecated
 	DeleteVolumeAutomationExecute(r ApiDeleteVolumeAutomationRequest) error
 
 	/*
@@ -83,11 +92,14 @@ type DefaultAPI interface {
 		@param region region
 		@param automationId automation Id
 		@return ApiGetVolumeAutomationRequest
+
+		Deprecated
 	*/
 	GetVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiGetVolumeAutomationRequest
 
 	// GetVolumeAutomationExecute executes the request
 	//  @return VolumeAutomation
+	// Deprecated
 	GetVolumeAutomationExecute(r ApiGetVolumeAutomationRequest) (*VolumeAutomation, error)
 
 	/*
@@ -101,11 +113,14 @@ type DefaultAPI interface {
 		@param automationId automation Id
 		@param executionId execution Id
 		@return ApiGetVolumeExecutionRequest
+
+		Deprecated
 	*/
 	GetVolumeExecution(ctx context.Context, projectId string, region string, automationId string, executionId string) ApiGetVolumeExecutionRequest
 
 	// GetVolumeExecutionExecute executes the request
 	//  @return VolumeExecutionResponse
+	// Deprecated
 	GetVolumeExecutionExecute(r ApiGetVolumeExecutionRequest) (*VolumeExecutionResponse, error)
 
 	/*
@@ -118,11 +133,14 @@ type DefaultAPI interface {
 		@param region region
 		@param templateId templateId Id
 		@return ApiGetVolumeTemplateRequest
+
+		Deprecated
 	*/
 	GetVolumeTemplate(ctx context.Context, projectId string, region string, templateId string) ApiGetVolumeTemplateRequest
 
 	// GetVolumeTemplateExecute executes the request
 	//  @return GetVolumeTemplateResponse
+	// Deprecated
 	GetVolumeTemplateExecute(r ApiGetVolumeTemplateRequest) (*GetVolumeTemplateResponse, error)
 
 	/*
@@ -134,11 +152,14 @@ type DefaultAPI interface {
 		@param projectId project Id
 		@param region region
 		@return ApiListVolumeAutomationsRequest
+
+		Deprecated
 	*/
 	ListVolumeAutomations(ctx context.Context, projectId string, region string) ApiListVolumeAutomationsRequest
 
 	// ListVolumeAutomationsExecute executes the request
 	//  @return ListAutomationsResponse
+	// Deprecated
 	ListVolumeAutomationsExecute(r ApiListVolumeAutomationsRequest) (*ListAutomationsResponse, error)
 
 	/*
@@ -151,11 +172,14 @@ type DefaultAPI interface {
 		@param region region
 		@param automationId automation Id
 		@return ApiListVolumeExecutionsRequest
+
+		Deprecated
 	*/
 	ListVolumeExecutions(ctx context.Context, projectId string, region string, automationId string) ApiListVolumeExecutionsRequest
 
 	// ListVolumeExecutionsExecute executes the request
 	//  @return ListExecutionsResponse
+	// Deprecated
 	ListVolumeExecutionsExecute(r ApiListVolumeExecutionsRequest) (*ListExecutionsResponse, error)
 
 	/*
@@ -167,11 +191,14 @@ type DefaultAPI interface {
 		@param projectId project Id
 		@param region region
 		@return ApiListVolumeTemplatesRequest
+
+		Deprecated
 	*/
 	ListVolumeTemplates(ctx context.Context, projectId string, region string) ApiListVolumeTemplatesRequest
 
 	// ListVolumeTemplatesExecute executes the request
 	//  @return ListTemplatesResponse
+	// Deprecated
 	ListVolumeTemplatesExecute(r ApiListVolumeTemplatesRequest) (*ListTemplatesResponse, error)
 
 	/*
@@ -184,11 +211,14 @@ type DefaultAPI interface {
 		@param region region
 		@param automationId automation Id
 		@return ApiPartialUpdateVolumeAutomationRequest
+
+		Deprecated
 	*/
 	PartialUpdateVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiPartialUpdateVolumeAutomationRequest
 
 	// PartialUpdateVolumeAutomationExecute executes the request
 	//  @return VolumeAutomation
+	// Deprecated
 	PartialUpdateVolumeAutomationExecute(r ApiPartialUpdateVolumeAutomationRequest) (*VolumeAutomation, error)
 }
 
@@ -221,6 +251,8 @@ Creates a new volume automation
 	@param projectId project Id
 	@param region region
 	@return ApiCreateVolumeAutomationRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateVolumeAutomation(ctx context.Context, projectId string, region string) ApiCreateVolumeAutomationRequest {
 	return ApiCreateVolumeAutomationRequest{
@@ -234,6 +266,8 @@ func (a *DefaultAPIService) CreateVolumeAutomation(ctx context.Context, projectI
 // Execute executes the request
 //
 //	@return VolumeAutomation
+//
+// Deprecated
 func (a *DefaultAPIService) CreateVolumeAutomationExecute(r ApiCreateVolumeAutomationRequest) (*VolumeAutomation, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -387,6 +421,8 @@ Creates a new execution for a specific volume automation
 	@param region region
 	@param automationId automation Id
 	@return ApiCreateVolumeExecutionRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateVolumeExecution(ctx context.Context, projectId string, region string, automationId string) ApiCreateVolumeExecutionRequest {
 	return ApiCreateVolumeExecutionRequest{
@@ -401,6 +437,8 @@ func (a *DefaultAPIService) CreateVolumeExecution(ctx context.Context, projectId
 // Execute executes the request
 //
 //	@return VolumeExecutionResponse
+//
+// Deprecated
 func (a *DefaultAPIService) CreateVolumeExecutionExecute(r ApiCreateVolumeExecutionRequest) (*VolumeExecutionResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -553,6 +591,8 @@ Deletes a specific volume automation.
 	@param region region
 	@param automationId automation Id
 	@return ApiDeleteVolumeAutomationRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DeleteVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiDeleteVolumeAutomationRequest {
 	return ApiDeleteVolumeAutomationRequest{
@@ -565,6 +605,7 @@ func (a *DefaultAPIService) DeleteVolumeAutomation(ctx context.Context, projectI
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DeleteVolumeAutomationExecute(r ApiDeleteVolumeAutomationRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -706,6 +747,8 @@ Retrieves a specific volume automation.
 	@param region region
 	@param automationId automation Id
 	@return ApiGetVolumeAutomationRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiGetVolumeAutomationRequest {
 	return ApiGetVolumeAutomationRequest{
@@ -720,6 +763,8 @@ func (a *DefaultAPIService) GetVolumeAutomation(ctx context.Context, projectId s
 // Execute executes the request
 //
 //	@return VolumeAutomation
+//
+// Deprecated
 func (a *DefaultAPIService) GetVolumeAutomationExecute(r ApiGetVolumeAutomationRequest) (*VolumeAutomation, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -874,6 +919,8 @@ Get details for a specific volume automation execution
 	@param automationId automation Id
 	@param executionId execution Id
 	@return ApiGetVolumeExecutionRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetVolumeExecution(ctx context.Context, projectId string, region string, automationId string, executionId string) ApiGetVolumeExecutionRequest {
 	return ApiGetVolumeExecutionRequest{
@@ -889,6 +936,8 @@ func (a *DefaultAPIService) GetVolumeExecution(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return VolumeExecutionResponse
+//
+// Deprecated
 func (a *DefaultAPIService) GetVolumeExecutionExecute(r ApiGetVolumeExecutionRequest) (*VolumeExecutionResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1042,6 +1091,8 @@ Retrieve detailed information about a volume template
 	@param region region
 	@param templateId templateId Id
 	@return ApiGetVolumeTemplateRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetVolumeTemplate(ctx context.Context, projectId string, region string, templateId string) ApiGetVolumeTemplateRequest {
 	return ApiGetVolumeTemplateRequest{
@@ -1056,6 +1107,8 @@ func (a *DefaultAPIService) GetVolumeTemplate(ctx context.Context, projectId str
 // Execute executes the request
 //
 //	@return GetVolumeTemplateResponse
+//
+// Deprecated
 func (a *DefaultAPIService) GetVolumeTemplateExecute(r ApiGetVolumeTemplateRequest) (*GetVolumeTemplateResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1220,6 +1273,8 @@ Retrieves a list of volume automations.
 	@param projectId project Id
 	@param region region
 	@return ApiListVolumeAutomationsRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListVolumeAutomations(ctx context.Context, projectId string, region string) ApiListVolumeAutomationsRequest {
 	return ApiListVolumeAutomationsRequest{
@@ -1233,6 +1288,8 @@ func (a *DefaultAPIService) ListVolumeAutomations(ctx context.Context, projectId
 // Execute executes the request
 //
 //	@return ListAutomationsResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListVolumeAutomationsExecute(r ApiListVolumeAutomationsRequest) (*ListAutomationsResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1408,6 +1465,8 @@ Get a list of all executions for a specific volume automation.
 	@param region region
 	@param automationId automation Id
 	@return ApiListVolumeExecutionsRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListVolumeExecutions(ctx context.Context, projectId string, region string, automationId string) ApiListVolumeExecutionsRequest {
 	return ApiListVolumeExecutionsRequest{
@@ -1422,6 +1481,8 @@ func (a *DefaultAPIService) ListVolumeExecutions(ctx context.Context, projectId 
 // Execute executes the request
 //
 //	@return ListExecutionsResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListVolumeExecutionsExecute(r ApiListVolumeExecutionsRequest) (*ListExecutionsResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1596,6 +1657,8 @@ Lists all volume templates for the specified service
 	@param projectId project Id
 	@param region region
 	@return ApiListVolumeTemplatesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListVolumeTemplates(ctx context.Context, projectId string, region string) ApiListVolumeTemplatesRequest {
 	return ApiListVolumeTemplatesRequest{
@@ -1609,6 +1672,8 @@ func (a *DefaultAPIService) ListVolumeTemplates(ctx context.Context, projectId s
 // Execute executes the request
 //
 //	@return ListTemplatesResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListVolumeTemplatesExecute(r ApiListVolumeTemplatesRequest) (*ListTemplatesResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1783,6 +1848,8 @@ Partially updates a specific volume automation. Specify the fields to update in 
 	@param region region
 	@param automationId automation Id
 	@return ApiPartialUpdateVolumeAutomationRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) PartialUpdateVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiPartialUpdateVolumeAutomationRequest {
 	return ApiPartialUpdateVolumeAutomationRequest{
@@ -1797,6 +1864,8 @@ func (a *DefaultAPIService) PartialUpdateVolumeAutomation(ctx context.Context, p
 // Execute executes the request
 //
 //	@return VolumeAutomation
+//
+// Deprecated
 func (a *DefaultAPIService) PartialUpdateVolumeAutomationExecute(r ApiPartialUpdateVolumeAutomationRequest) (*VolumeAutomation, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
