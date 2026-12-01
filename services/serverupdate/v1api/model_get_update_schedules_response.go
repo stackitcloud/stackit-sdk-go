@@ -1,7 +1,7 @@
 /*
 STACKIT Server Update Management API
 
-API endpoints for Server Update Operations on STACKIT Servers.
+# DEPRECATION NOTICE > **WARNING:** This API version (v1) is deprecated. Please migrate to the STACKIT Server Update API v2.  API endpoints for Server Update Operations on STACKIT Servers.
 
 API version: 1.0
 Contact: support@stackit.de
