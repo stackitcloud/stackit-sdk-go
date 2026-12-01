@@ -29,7 +29,9 @@
 - `registry`:
   - [v0.3.0](services/registry/CHANGELOG.md#v030)
     - **Bugfix:** Waiter `DeleteArtifactoryWaitHandler` allow hard delete on ERROR state
-    - **Feature:** Add `ErrorDescription` information to `CreateArtifactoryWaitHandler` and `UpdateArtifactoryWaitHandler`
+- `resourcemanager`:
+  - [v0.28.1](services/resourcemanager/CHANGELOG.md#v0281)
+    - **Dependencies**: Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sca`:
   - [v0.4.0](services/sca/CHANGELOG.md#v040)
     - `v1betaapi`: Align package to latest API specification
