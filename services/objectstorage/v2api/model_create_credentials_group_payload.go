@@ -21,7 +21,9 @@ var _ MappedNullable = &CreateCredentialsGroupPayload{}
 // CreateCredentialsGroupPayload struct for CreateCredentialsGroupPayload
 type CreateCredentialsGroupPayload struct {
 	// Name of the group holding credentials
-	DisplayName          string `json:"displayName"`
+	DisplayName string `json:"displayName"`
+	// Trust policy for cross-account access
+	TrustPolicy          map[string]interface{} `json:"trustPolicy,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -69,6 +71,38 @@ func (o *CreateCredentialsGroupPayload) SetDisplayName(v string) {
 	o.DisplayName = v
 }
 
+// GetTrustPolicy returns the TrustPolicy field value if set, zero value otherwise.
+func (o *CreateCredentialsGroupPayload) GetTrustPolicy() map[string]interface{} {
+	if o == nil || IsNil(o.TrustPolicy) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.TrustPolicy
+}
+
+// GetTrustPolicyOk returns a tuple with the TrustPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCredentialsGroupPayload) GetTrustPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.TrustPolicy) {
+		return map[string]interface{}{}, false
+	}
+	return o.TrustPolicy, true
+}
+
+// HasTrustPolicy returns a boolean if a field has been set.
+func (o *CreateCredentialsGroupPayload) HasTrustPolicy() bool {
+	if o != nil && !IsNil(o.TrustPolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrustPolicy gets a reference to the given map[string]interface{} and assigns it to the TrustPolicy field.
+func (o *CreateCredentialsGroupPayload) SetTrustPolicy(v map[string]interface{}) {
+	o.TrustPolicy = v
+}
+
 func (o CreateCredentialsGroupPayload) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -80,6 +114,9 @@ func (o CreateCredentialsGroupPayload) MarshalJSON() ([]byte, error) {
 func (o CreateCredentialsGroupPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["displayName"] = o.DisplayName
+	if !IsNil(o.TrustPolicy) {
+		toSerialize["trustPolicy"] = o.TrustPolicy
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -124,6 +161,7 @@ func (o *CreateCredentialsGroupPayload) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "trustPolicy")
 		o.AdditionalProperties = additionalProperties
 	}
 
