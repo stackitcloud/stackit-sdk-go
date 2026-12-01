@@ -1,7 +1,7 @@
 /*
 STACKIT Automation Service API
 
-API endpoints for automation management .
+# DEPRECATION NOTICE > **WARNING:** This API version (v1beta) is deprecated. Please migrate to the STACKIT Automation Service API v1 (GA).  API endpoints for automation management.
 
 API version: 1beta.0
 Contact: support@stackit.de
@@ -21,28 +21,29 @@ var _ DefaultAPI = &DefaultAPIServiceMock{}
 // DefaultAPIServiceMock is meant to be used for testing only as a replacement for DefaultAPIService.
 // By default all FooExecute() implementations are a no-op. Behavior of the mock can be customized by populating the callbacks in this struct.
 type DefaultAPIServiceMock struct {
-	// CreateVolumeAutomationExecuteMock can be populated to implement the behavior of the CreateVolumeAutomationExecute function of this mock
+	// Deprecated: CreateVolumeAutomationExecuteMock can be populated to implement the behavior of the CreateVolumeAutomationExecute function of this mock
 	CreateVolumeAutomationExecuteMock *func(r ApiCreateVolumeAutomationRequest) (*VolumeAutomation, error)
-	// CreateVolumeExecutionExecuteMock can be populated to implement the behavior of the CreateVolumeExecutionExecute function of this mock
+	// Deprecated: CreateVolumeExecutionExecuteMock can be populated to implement the behavior of the CreateVolumeExecutionExecute function of this mock
 	CreateVolumeExecutionExecuteMock *func(r ApiCreateVolumeExecutionRequest) (*VolumeExecutionResponse, error)
-	// DeleteVolumeAutomationExecuteMock can be populated to implement the behavior of the DeleteVolumeAutomationExecute function of this mock
+	// Deprecated: DeleteVolumeAutomationExecuteMock can be populated to implement the behavior of the DeleteVolumeAutomationExecute function of this mock
 	DeleteVolumeAutomationExecuteMock *func(r ApiDeleteVolumeAutomationRequest) error
-	// GetVolumeAutomationExecuteMock can be populated to implement the behavior of the GetVolumeAutomationExecute function of this mock
+	// Deprecated: GetVolumeAutomationExecuteMock can be populated to implement the behavior of the GetVolumeAutomationExecute function of this mock
 	GetVolumeAutomationExecuteMock *func(r ApiGetVolumeAutomationRequest) (*VolumeAutomation, error)
-	// GetVolumeExecutionExecuteMock can be populated to implement the behavior of the GetVolumeExecutionExecute function of this mock
+	// Deprecated: GetVolumeExecutionExecuteMock can be populated to implement the behavior of the GetVolumeExecutionExecute function of this mock
 	GetVolumeExecutionExecuteMock *func(r ApiGetVolumeExecutionRequest) (*VolumeExecutionResponse, error)
-	// GetVolumeTemplateExecuteMock can be populated to implement the behavior of the GetVolumeTemplateExecute function of this mock
+	// Deprecated: GetVolumeTemplateExecuteMock can be populated to implement the behavior of the GetVolumeTemplateExecute function of this mock
 	GetVolumeTemplateExecuteMock *func(r ApiGetVolumeTemplateRequest) (*GetVolumeTemplateResponse, error)
-	// ListVolumeAutomationsExecuteMock can be populated to implement the behavior of the ListVolumeAutomationsExecute function of this mock
+	// Deprecated: ListVolumeAutomationsExecuteMock can be populated to implement the behavior of the ListVolumeAutomationsExecute function of this mock
 	ListVolumeAutomationsExecuteMock *func(r ApiListVolumeAutomationsRequest) (*ListAutomationsResponse, error)
-	// ListVolumeExecutionsExecuteMock can be populated to implement the behavior of the ListVolumeExecutionsExecute function of this mock
+	// Deprecated: ListVolumeExecutionsExecuteMock can be populated to implement the behavior of the ListVolumeExecutionsExecute function of this mock
 	ListVolumeExecutionsExecuteMock *func(r ApiListVolumeExecutionsRequest) (*ListExecutionsResponse, error)
-	// ListVolumeTemplatesExecuteMock can be populated to implement the behavior of the ListVolumeTemplatesExecute function of this mock
+	// Deprecated: ListVolumeTemplatesExecuteMock can be populated to implement the behavior of the ListVolumeTemplatesExecute function of this mock
 	ListVolumeTemplatesExecuteMock *func(r ApiListVolumeTemplatesRequest) (*ListTemplatesResponse, error)
-	// PartialUpdateVolumeAutomationExecuteMock can be populated to implement the behavior of the PartialUpdateVolumeAutomationExecute function of this mock
+	// Deprecated: PartialUpdateVolumeAutomationExecuteMock can be populated to implement the behavior of the PartialUpdateVolumeAutomationExecute function of this mock
 	PartialUpdateVolumeAutomationExecuteMock *func(r ApiPartialUpdateVolumeAutomationRequest) (*VolumeAutomation, error)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) CreateVolumeAutomation(ctx context.Context, projectId string, region string) ApiCreateVolumeAutomationRequest {
 	return ApiCreateVolumeAutomationRequest{
 		ApiService: a,
@@ -52,7 +53,7 @@ func (a DefaultAPIServiceMock) CreateVolumeAutomation(ctx context.Context, proje
 	}
 }
 
-// CreateVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: CreateVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) CreateVolumeAutomationExecute(r ApiCreateVolumeAutomationRequest) (*VolumeAutomation, error) {
 	if a.CreateVolumeAutomationExecuteMock == nil {
 		var localVarReturnValue *VolumeAutomation
@@ -62,6 +63,7 @@ func (a DefaultAPIServiceMock) CreateVolumeAutomationExecute(r ApiCreateVolumeAu
 	return (*a.CreateVolumeAutomationExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) CreateVolumeExecution(ctx context.Context, projectId string, region string, automationId string) ApiCreateVolumeExecutionRequest {
 	return ApiCreateVolumeExecutionRequest{
 		ApiService:   a,
@@ -72,7 +74,7 @@ func (a DefaultAPIServiceMock) CreateVolumeExecution(ctx context.Context, projec
 	}
 }
 
-// CreateVolumeExecutionExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateVolumeExecutionExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: CreateVolumeExecutionExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateVolumeExecutionExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) CreateVolumeExecutionExecute(r ApiCreateVolumeExecutionRequest) (*VolumeExecutionResponse, error) {
 	if a.CreateVolumeExecutionExecuteMock == nil {
 		var localVarReturnValue *VolumeExecutionResponse
@@ -82,6 +84,7 @@ func (a DefaultAPIServiceMock) CreateVolumeExecutionExecute(r ApiCreateVolumeExe
 	return (*a.CreateVolumeExecutionExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) DeleteVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiDeleteVolumeAutomationRequest {
 	return ApiDeleteVolumeAutomationRequest{
 		ApiService:   a,
@@ -92,7 +95,7 @@ func (a DefaultAPIServiceMock) DeleteVolumeAutomation(ctx context.Context, proje
 	}
 }
 
-// DeleteVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: DeleteVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) DeleteVolumeAutomationExecute(r ApiDeleteVolumeAutomationRequest) error {
 	if a.DeleteVolumeAutomationExecuteMock == nil {
 		return nil
@@ -101,6 +104,7 @@ func (a DefaultAPIServiceMock) DeleteVolumeAutomationExecute(r ApiDeleteVolumeAu
 	return (*a.DeleteVolumeAutomationExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiGetVolumeAutomationRequest {
 	return ApiGetVolumeAutomationRequest{
 		ApiService:   a,
@@ -111,7 +115,7 @@ func (a DefaultAPIServiceMock) GetVolumeAutomation(ctx context.Context, projectI
 	}
 }
 
-// GetVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetVolumeAutomationExecute(r ApiGetVolumeAutomationRequest) (*VolumeAutomation, error) {
 	if a.GetVolumeAutomationExecuteMock == nil {
 		var localVarReturnValue *VolumeAutomation
@@ -121,6 +125,7 @@ func (a DefaultAPIServiceMock) GetVolumeAutomationExecute(r ApiGetVolumeAutomati
 	return (*a.GetVolumeAutomationExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetVolumeExecution(ctx context.Context, projectId string, region string, automationId string, executionId string) ApiGetVolumeExecutionRequest {
 	return ApiGetVolumeExecutionRequest{
 		ApiService:   a,
@@ -132,7 +137,7 @@ func (a DefaultAPIServiceMock) GetVolumeExecution(ctx context.Context, projectId
 	}
 }
 
-// GetVolumeExecutionExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeExecutionExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetVolumeExecutionExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeExecutionExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetVolumeExecutionExecute(r ApiGetVolumeExecutionRequest) (*VolumeExecutionResponse, error) {
 	if a.GetVolumeExecutionExecuteMock == nil {
 		var localVarReturnValue *VolumeExecutionResponse
@@ -142,6 +147,7 @@ func (a DefaultAPIServiceMock) GetVolumeExecutionExecute(r ApiGetVolumeExecution
 	return (*a.GetVolumeExecutionExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetVolumeTemplate(ctx context.Context, projectId string, region string, templateId string) ApiGetVolumeTemplateRequest {
 	return ApiGetVolumeTemplateRequest{
 		ApiService: a,
@@ -152,7 +158,7 @@ func (a DefaultAPIServiceMock) GetVolumeTemplate(ctx context.Context, projectId 
 	}
 }
 
-// GetVolumeTemplateExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeTemplateExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetVolumeTemplateExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetVolumeTemplateExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetVolumeTemplateExecute(r ApiGetVolumeTemplateRequest) (*GetVolumeTemplateResponse, error) {
 	if a.GetVolumeTemplateExecuteMock == nil {
 		var localVarReturnValue *GetVolumeTemplateResponse
@@ -162,6 +168,7 @@ func (a DefaultAPIServiceMock) GetVolumeTemplateExecute(r ApiGetVolumeTemplateRe
 	return (*a.GetVolumeTemplateExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListVolumeAutomations(ctx context.Context, projectId string, region string) ApiListVolumeAutomationsRequest {
 	return ApiListVolumeAutomationsRequest{
 		ApiService: a,
@@ -171,7 +178,7 @@ func (a DefaultAPIServiceMock) ListVolumeAutomations(ctx context.Context, projec
 	}
 }
 
-// ListVolumeAutomationsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeAutomationsExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListVolumeAutomationsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeAutomationsExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListVolumeAutomationsExecute(r ApiListVolumeAutomationsRequest) (*ListAutomationsResponse, error) {
 	if a.ListVolumeAutomationsExecuteMock == nil {
 		var localVarReturnValue *ListAutomationsResponse
@@ -181,6 +188,7 @@ func (a DefaultAPIServiceMock) ListVolumeAutomationsExecute(r ApiListVolumeAutom
 	return (*a.ListVolumeAutomationsExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListVolumeExecutions(ctx context.Context, projectId string, region string, automationId string) ApiListVolumeExecutionsRequest {
 	return ApiListVolumeExecutionsRequest{
 		ApiService:   a,
@@ -191,7 +199,7 @@ func (a DefaultAPIServiceMock) ListVolumeExecutions(ctx context.Context, project
 	}
 }
 
-// ListVolumeExecutionsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeExecutionsExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListVolumeExecutionsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeExecutionsExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListVolumeExecutionsExecute(r ApiListVolumeExecutionsRequest) (*ListExecutionsResponse, error) {
 	if a.ListVolumeExecutionsExecuteMock == nil {
 		var localVarReturnValue *ListExecutionsResponse
@@ -201,6 +209,7 @@ func (a DefaultAPIServiceMock) ListVolumeExecutionsExecute(r ApiListVolumeExecut
 	return (*a.ListVolumeExecutionsExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListVolumeTemplates(ctx context.Context, projectId string, region string) ApiListVolumeTemplatesRequest {
 	return ApiListVolumeTemplatesRequest{
 		ApiService: a,
@@ -210,7 +219,7 @@ func (a DefaultAPIServiceMock) ListVolumeTemplates(ctx context.Context, projectI
 	}
 }
 
-// ListVolumeTemplatesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeTemplatesExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListVolumeTemplatesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVolumeTemplatesExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListVolumeTemplatesExecute(r ApiListVolumeTemplatesRequest) (*ListTemplatesResponse, error) {
 	if a.ListVolumeTemplatesExecuteMock == nil {
 		var localVarReturnValue *ListTemplatesResponse
@@ -220,6 +229,7 @@ func (a DefaultAPIServiceMock) ListVolumeTemplatesExecute(r ApiListVolumeTemplat
 	return (*a.ListVolumeTemplatesExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) PartialUpdateVolumeAutomation(ctx context.Context, projectId string, region string, automationId string) ApiPartialUpdateVolumeAutomationRequest {
 	return ApiPartialUpdateVolumeAutomationRequest{
 		ApiService:   a,
@@ -230,7 +240,7 @@ func (a DefaultAPIServiceMock) PartialUpdateVolumeAutomation(ctx context.Context
 	}
 }
 
-// PartialUpdateVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the PartialUpdateVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: PartialUpdateVolumeAutomationExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the PartialUpdateVolumeAutomationExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) PartialUpdateVolumeAutomationExecute(r ApiPartialUpdateVolumeAutomationRequest) (*VolumeAutomation, error) {
 	if a.PartialUpdateVolumeAutomationExecuteMock == nil {
 		var localVarReturnValue *VolumeAutomation
