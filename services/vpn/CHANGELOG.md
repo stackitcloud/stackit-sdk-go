@@ -1,3 +1,6 @@
+## v0.16.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.16.0
   - `v1api`:
     - **Feature:** Add `LocalTS` and `RemoteTS` field of type `[]string` to `Phase2Status`
