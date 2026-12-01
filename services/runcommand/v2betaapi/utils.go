@@ -1,7 +1,7 @@
 /*
 STACKIT Run Commands Service API
 
-API endpoints for the STACKIT Run Commands Service API
+# DEPRECATION NOTICE > **WARNING:** This API version (v2beta) is deprecated. Please migrate to the STACKIT Run Commands Service API v2 (GA).  API endpoints for the STACKIT Run Commands Service API
 
 API version: 2beta.0
 Contact: support@stackit.de
