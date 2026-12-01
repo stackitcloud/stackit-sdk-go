@@ -1,7 +1,7 @@
 /*
 STACKIT Server Backup Management API
 
-API endpoints for Server Backup Operations on STACKIT Servers.
+# DEPRECATION NOTICE > **WARNING:** This API version (v1) is deprecated. Please migrate to the STACKIT Server Backup API v2.  API endpoints for Server Backup Operations on STACKIT Servers.
 
 API version: 1.0
 Contact: support@stackit.de
