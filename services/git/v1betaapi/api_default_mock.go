@@ -27,30 +27,58 @@ type DefaultAPIServiceMock struct {
 	CreateInstanceExecuteMock *func(r ApiCreateInstanceRequest) (*Instance, error)
 	// CreateRunnerExecuteMock can be populated to implement the behavior of the CreateRunnerExecute function of this mock
 	CreateRunnerExecuteMock *func(r ApiCreateRunnerRequest) (*Runner, error)
+	// Deprecated: CreateRunnerDeprecatedExecuteMock can be populated to implement the behavior of the CreateRunnerDeprecatedExecute function of this mock
+	CreateRunnerDeprecatedExecuteMock *func(r ApiCreateRunnerDeprecatedRequest) (*Runner, error)
+	// CreateUserExecuteMock can be populated to implement the behavior of the CreateUserExecute function of this mock
+	CreateUserExecuteMock *func(r ApiCreateUserRequest) (*User, error)
 	// DeleteAuthenticationExecuteMock can be populated to implement the behavior of the DeleteAuthenticationExecute function of this mock
 	DeleteAuthenticationExecuteMock *func(r ApiDeleteAuthenticationRequest) error
 	// DeleteInstanceExecuteMock can be populated to implement the behavior of the DeleteInstanceExecute function of this mock
 	DeleteInstanceExecuteMock *func(r ApiDeleteInstanceRequest) error
 	// DeleteRunnerExecuteMock can be populated to implement the behavior of the DeleteRunnerExecute function of this mock
 	DeleteRunnerExecuteMock *func(r ApiDeleteRunnerRequest) error
+	// Deprecated: DeleteRunnerDeprecatedExecuteMock can be populated to implement the behavior of the DeleteRunnerDeprecatedExecute function of this mock
+	DeleteRunnerDeprecatedExecuteMock *func(r ApiDeleteRunnerDeprecatedRequest) error
+	// DeleteUserExecuteMock can be populated to implement the behavior of the DeleteUserExecute function of this mock
+	DeleteUserExecuteMock *func(r ApiDeleteUserRequest) error
 	// GetAuthenticationExecuteMock can be populated to implement the behavior of the GetAuthenticationExecute function of this mock
 	GetAuthenticationExecuteMock *func(r ApiGetAuthenticationRequest) (*Authentication, error)
 	// GetInstanceExecuteMock can be populated to implement the behavior of the GetInstanceExecute function of this mock
 	GetInstanceExecuteMock *func(r ApiGetInstanceRequest) (*Instance, error)
+	// GetOrganizationTeamsExecuteMock can be populated to implement the behavior of the GetOrganizationTeamsExecute function of this mock
+	GetOrganizationTeamsExecuteMock *func(r ApiGetOrganizationTeamsRequest) (*ListOrganizationTeams, error)
+	// GetOrganizationsExecuteMock can be populated to implement the behavior of the GetOrganizationsExecute function of this mock
+	GetOrganizationsExecuteMock *func(r ApiGetOrganizationsRequest) (*ListOrganizations, error)
 	// GetRunnerExecuteMock can be populated to implement the behavior of the GetRunnerExecute function of this mock
 	GetRunnerExecuteMock *func(r ApiGetRunnerRequest) (*Runner, error)
+	// Deprecated: GetRunnerDeprecatedExecuteMock can be populated to implement the behavior of the GetRunnerDeprecatedExecute function of this mock
+	GetRunnerDeprecatedExecuteMock *func(r ApiGetRunnerDeprecatedRequest) (*Runner, error)
+	// GetUserExecuteMock can be populated to implement the behavior of the GetUserExecute function of this mock
+	GetUserExecuteMock *func(r ApiGetUserRequest) error
+	// GetUsersExecuteMock can be populated to implement the behavior of the GetUsersExecute function of this mock
+	GetUsersExecuteMock *func(r ApiGetUsersRequest) (*ListUsers, error)
 	// ListAuthenticationExecuteMock can be populated to implement the behavior of the ListAuthenticationExecute function of this mock
 	ListAuthenticationExecuteMock *func(r ApiListAuthenticationRequest) (*AuthenticationList, error)
 	// ListFlavorsExecuteMock can be populated to implement the behavior of the ListFlavorsExecute function of this mock
 	ListFlavorsExecuteMock *func(r ApiListFlavorsRequest) (*ListFlavors, error)
 	// ListInstancesExecuteMock can be populated to implement the behavior of the ListInstancesExecute function of this mock
 	ListInstancesExecuteMock *func(r ApiListInstancesRequest) (*ListInstances, error)
+	// ListRunnerFamiliesExecuteMock can be populated to implement the behavior of the ListRunnerFamiliesExecute function of this mock
+	ListRunnerFamiliesExecuteMock *func(r ApiListRunnerFamiliesRequest) (*RunnerFamilyList, error)
 	// ListRunnerRuntimesExecuteMock can be populated to implement the behavior of the ListRunnerRuntimesExecute function of this mock
 	ListRunnerRuntimesExecuteMock *func(r ApiListRunnerRuntimesRequest) (*RunnerRuntimeList, error)
+	// ListRunnersExecuteMock can be populated to implement the behavior of the ListRunnersExecute function of this mock
+	ListRunnersExecuteMock *func(r ApiListRunnersRequest) (*RunnerList, error)
 	// PatchAuthenticationExecuteMock can be populated to implement the behavior of the PatchAuthenticationExecute function of this mock
 	PatchAuthenticationExecuteMock *func(r ApiPatchAuthenticationRequest) (*Authentication, error)
 	// PatchInstanceExecuteMock can be populated to implement the behavior of the PatchInstanceExecute function of this mock
 	PatchInstanceExecuteMock *func(r ApiPatchInstanceRequest) (*Instance, error)
+	// PatchRunnerExecuteMock can be populated to implement the behavior of the PatchRunnerExecute function of this mock
+	PatchRunnerExecuteMock *func(r ApiPatchRunnerRequest) (*Runner, error)
+	// Deprecated: PatchRunnerDeprecatedExecuteMock can be populated to implement the behavior of the PatchRunnerDeprecatedExecute function of this mock
+	PatchRunnerDeprecatedExecuteMock *func(r ApiPatchRunnerDeprecatedRequest) (*Runner, error)
+	// UpdateUserExecuteMock can be populated to implement the behavior of the UpdateUserExecute function of this mock
+	UpdateUserExecuteMock *func(r ApiUpdateUserRequest) (*User, error)
 }
 
 func (a DefaultAPIServiceMock) CreateAuthentication(ctx context.Context, projectId string, instanceId string) ApiCreateAuthenticationRequest {
@@ -109,6 +137,45 @@ func (a DefaultAPIServiceMock) CreateRunnerExecute(r ApiCreateRunnerRequest) (*R
 	return (*a.CreateRunnerExecuteMock)(r)
 }
 
+// Deprecated
+func (a DefaultAPIServiceMock) CreateRunnerDeprecated(ctx context.Context, projectId string, instanceId string) ApiCreateRunnerDeprecatedRequest {
+	return ApiCreateRunnerDeprecatedRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// Deprecated: CreateRunnerDeprecatedExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateRunnerDeprecatedExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) CreateRunnerDeprecatedExecute(r ApiCreateRunnerDeprecatedRequest) (*Runner, error) {
+	if a.CreateRunnerDeprecatedExecuteMock == nil {
+		var localVarReturnValue *Runner
+		return localVarReturnValue, nil
+	}
+
+	return (*a.CreateRunnerDeprecatedExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) CreateUser(ctx context.Context, projectId string, instanceId string) ApiCreateUserRequest {
+	return ApiCreateUserRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// CreateUserExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateUserExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) CreateUserExecute(r ApiCreateUserRequest) (*User, error) {
+	if a.CreateUserExecuteMock == nil {
+		var localVarReturnValue *User
+		return localVarReturnValue, nil
+	}
+
+	return (*a.CreateUserExecuteMock)(r)
+}
+
 func (a DefaultAPIServiceMock) DeleteAuthentication(ctx context.Context, projectId string, instanceId string, authenticationId string) ApiDeleteAuthenticationRequest {
 	return ApiDeleteAuthenticationRequest{
 		ApiService:       a,
@@ -146,12 +213,13 @@ func (a DefaultAPIServiceMock) DeleteInstanceExecute(r ApiDeleteInstanceRequest)
 	return (*a.DeleteInstanceExecuteMock)(r)
 }
 
-func (a DefaultAPIServiceMock) DeleteRunner(ctx context.Context, projectId string, instanceId string) ApiDeleteRunnerRequest {
+func (a DefaultAPIServiceMock) DeleteRunner(ctx context.Context, projectId string, instanceId string, runnerId string) ApiDeleteRunnerRequest {
 	return ApiDeleteRunnerRequest{
 		ApiService: a,
 		ctx:        ctx,
 		projectId:  projectId,
 		instanceId: instanceId,
+		runnerId:   runnerId,
 	}
 }
 
@@ -162,6 +230,44 @@ func (a DefaultAPIServiceMock) DeleteRunnerExecute(r ApiDeleteRunnerRequest) err
 	}
 
 	return (*a.DeleteRunnerExecuteMock)(r)
+}
+
+// Deprecated
+func (a DefaultAPIServiceMock) DeleteRunnerDeprecated(ctx context.Context, projectId string, instanceId string) ApiDeleteRunnerDeprecatedRequest {
+	return ApiDeleteRunnerDeprecatedRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// Deprecated: DeleteRunnerDeprecatedExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteRunnerDeprecatedExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) DeleteRunnerDeprecatedExecute(r ApiDeleteRunnerDeprecatedRequest) error {
+	if a.DeleteRunnerDeprecatedExecuteMock == nil {
+		return nil
+	}
+
+	return (*a.DeleteRunnerDeprecatedExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) DeleteUser(ctx context.Context, projectId string, instanceId string, username string) ApiDeleteUserRequest {
+	return ApiDeleteUserRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+		username:   username,
+	}
+}
+
+// DeleteUserExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteUserExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) DeleteUserExecute(r ApiDeleteUserRequest) error {
+	if a.DeleteUserExecuteMock == nil {
+		return nil
+	}
+
+	return (*a.DeleteUserExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) GetAuthentication(ctx context.Context, projectId string, instanceId string, authenticationId string) ApiGetAuthenticationRequest {
@@ -203,12 +309,52 @@ func (a DefaultAPIServiceMock) GetInstanceExecute(r ApiGetInstanceRequest) (*Ins
 	return (*a.GetInstanceExecuteMock)(r)
 }
 
-func (a DefaultAPIServiceMock) GetRunner(ctx context.Context, projectId string, instanceId string) ApiGetRunnerRequest {
+func (a DefaultAPIServiceMock) GetOrganizationTeams(ctx context.Context, projectId string, instanceId string, org string) ApiGetOrganizationTeamsRequest {
+	return ApiGetOrganizationTeamsRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+		org:        org,
+	}
+}
+
+// GetOrganizationTeamsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetOrganizationTeamsExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetOrganizationTeamsExecute(r ApiGetOrganizationTeamsRequest) (*ListOrganizationTeams, error) {
+	if a.GetOrganizationTeamsExecuteMock == nil {
+		var localVarReturnValue *ListOrganizationTeams
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetOrganizationTeamsExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) GetOrganizations(ctx context.Context, projectId string, instanceId string) ApiGetOrganizationsRequest {
+	return ApiGetOrganizationsRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// GetOrganizationsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetOrganizationsExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetOrganizationsExecute(r ApiGetOrganizationsRequest) (*ListOrganizations, error) {
+	if a.GetOrganizationsExecuteMock == nil {
+		var localVarReturnValue *ListOrganizations
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetOrganizationsExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) GetRunner(ctx context.Context, projectId string, instanceId string, runnerId string) ApiGetRunnerRequest {
 	return ApiGetRunnerRequest{
 		ApiService: a,
 		ctx:        ctx,
 		projectId:  projectId,
 		instanceId: instanceId,
+		runnerId:   runnerId,
 	}
 }
 
@@ -220,6 +366,64 @@ func (a DefaultAPIServiceMock) GetRunnerExecute(r ApiGetRunnerRequest) (*Runner,
 	}
 
 	return (*a.GetRunnerExecuteMock)(r)
+}
+
+// Deprecated
+func (a DefaultAPIServiceMock) GetRunnerDeprecated(ctx context.Context, projectId string, instanceId string) ApiGetRunnerDeprecatedRequest {
+	return ApiGetRunnerDeprecatedRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// Deprecated: GetRunnerDeprecatedExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetRunnerDeprecatedExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetRunnerDeprecatedExecute(r ApiGetRunnerDeprecatedRequest) (*Runner, error) {
+	if a.GetRunnerDeprecatedExecuteMock == nil {
+		var localVarReturnValue *Runner
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetRunnerDeprecatedExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) GetUser(ctx context.Context, projectId string, instanceId string, username string) ApiGetUserRequest {
+	return ApiGetUserRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+		username:   username,
+	}
+}
+
+// GetUserExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetUserExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetUserExecute(r ApiGetUserRequest) error {
+	if a.GetUserExecuteMock == nil {
+		return nil
+	}
+
+	return (*a.GetUserExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) GetUsers(ctx context.Context, projectId string, instanceId string) ApiGetUsersRequest {
+	return ApiGetUsersRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// GetUsersExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetUsersExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetUsersExecute(r ApiGetUsersRequest) (*ListUsers, error) {
+	if a.GetUsersExecuteMock == nil {
+		var localVarReturnValue *ListUsers
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetUsersExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) ListAuthentication(ctx context.Context, projectId string, instanceId string) ApiListAuthenticationRequest {
@@ -277,6 +481,24 @@ func (a DefaultAPIServiceMock) ListInstancesExecute(r ApiListInstancesRequest) (
 	return (*a.ListInstancesExecuteMock)(r)
 }
 
+func (a DefaultAPIServiceMock) ListRunnerFamilies(ctx context.Context, projectId string) ApiListRunnerFamiliesRequest {
+	return ApiListRunnerFamiliesRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+	}
+}
+
+// ListRunnerFamiliesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListRunnerFamiliesExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) ListRunnerFamiliesExecute(r ApiListRunnerFamiliesRequest) (*RunnerFamilyList, error) {
+	if a.ListRunnerFamiliesExecuteMock == nil {
+		var localVarReturnValue *RunnerFamilyList
+		return localVarReturnValue, nil
+	}
+
+	return (*a.ListRunnerFamiliesExecuteMock)(r)
+}
+
 func (a DefaultAPIServiceMock) ListRunnerRuntimes(ctx context.Context, projectId string) ApiListRunnerRuntimesRequest {
 	return ApiListRunnerRuntimesRequest{
 		ApiService: a,
@@ -293,6 +515,25 @@ func (a DefaultAPIServiceMock) ListRunnerRuntimesExecute(r ApiListRunnerRuntimes
 	}
 
 	return (*a.ListRunnerRuntimesExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) ListRunners(ctx context.Context, projectId string, instanceId string) ApiListRunnersRequest {
+	return ApiListRunnersRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// ListRunnersExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListRunnersExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) ListRunnersExecute(r ApiListRunnersRequest) (*RunnerList, error) {
+	if a.ListRunnersExecuteMock == nil {
+		var localVarReturnValue *RunnerList
+		return localVarReturnValue, nil
+	}
+
+	return (*a.ListRunnersExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) PatchAuthentication(ctx context.Context, projectId string, instanceId string, authenticationId string) ApiPatchAuthenticationRequest {
@@ -332,4 +573,64 @@ func (a DefaultAPIServiceMock) PatchInstanceExecute(r ApiPatchInstanceRequest) (
 	}
 
 	return (*a.PatchInstanceExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) PatchRunner(ctx context.Context, projectId string, instanceId string, runnerId string) ApiPatchRunnerRequest {
+	return ApiPatchRunnerRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+		runnerId:   runnerId,
+	}
+}
+
+// PatchRunnerExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the PatchRunnerExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) PatchRunnerExecute(r ApiPatchRunnerRequest) (*Runner, error) {
+	if a.PatchRunnerExecuteMock == nil {
+		var localVarReturnValue *Runner
+		return localVarReturnValue, nil
+	}
+
+	return (*a.PatchRunnerExecuteMock)(r)
+}
+
+// Deprecated
+func (a DefaultAPIServiceMock) PatchRunnerDeprecated(ctx context.Context, projectId string, instanceId string) ApiPatchRunnerDeprecatedRequest {
+	return ApiPatchRunnerDeprecatedRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+	}
+}
+
+// Deprecated: PatchRunnerDeprecatedExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the PatchRunnerDeprecatedExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) PatchRunnerDeprecatedExecute(r ApiPatchRunnerDeprecatedRequest) (*Runner, error) {
+	if a.PatchRunnerDeprecatedExecuteMock == nil {
+		var localVarReturnValue *Runner
+		return localVarReturnValue, nil
+	}
+
+	return (*a.PatchRunnerDeprecatedExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) UpdateUser(ctx context.Context, projectId string, instanceId string, username string) ApiUpdateUserRequest {
+	return ApiUpdateUserRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		instanceId: instanceId,
+		username:   username,
+	}
+}
+
+// UpdateUserExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the UpdateUserExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) UpdateUserExecute(r ApiUpdateUserRequest) (*User, error) {
+	if a.UpdateUserExecuteMock == nil {
+		var localVarReturnValue *User
+		return localVarReturnValue, nil
+	}
+
+	return (*a.UpdateUserExecuteMock)(r)
 }
