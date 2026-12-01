@@ -1,7 +1,7 @@
 /*
 STACKIT Server Backup Management API
 
-API endpoints for Server Backup Operations on STACKIT Servers.
+# DEPRECATION NOTICE > **WARNING:** This API version (v1) is deprecated. Please migrate to the STACKIT Server Backup API v2.  API endpoints for Server Backup Operations on STACKIT Servers.
 
 API version: 1.0
 Contact: support@stackit.de
@@ -21,44 +21,45 @@ var _ DefaultAPI = &DefaultAPIServiceMock{}
 // DefaultAPIServiceMock is meant to be used for testing only as a replacement for DefaultAPIService.
 // By default all FooExecute() implementations are a no-op. Behavior of the mock can be customized by populating the callbacks in this struct.
 type DefaultAPIServiceMock struct {
-	// CreateBackupExecuteMock can be populated to implement the behavior of the CreateBackupExecute function of this mock
+	// Deprecated: CreateBackupExecuteMock can be populated to implement the behavior of the CreateBackupExecute function of this mock
 	CreateBackupExecuteMock *func(r ApiCreateBackupRequest) (*BackupJob, error)
-	// CreateBackupScheduleExecuteMock can be populated to implement the behavior of the CreateBackupScheduleExecute function of this mock
+	// Deprecated: CreateBackupScheduleExecuteMock can be populated to implement the behavior of the CreateBackupScheduleExecute function of this mock
 	CreateBackupScheduleExecuteMock *func(r ApiCreateBackupScheduleRequest) (*BackupSchedule, error)
-	// DeleteBackupExecuteMock can be populated to implement the behavior of the DeleteBackupExecute function of this mock
+	// Deprecated: DeleteBackupExecuteMock can be populated to implement the behavior of the DeleteBackupExecute function of this mock
 	DeleteBackupExecuteMock *func(r ApiDeleteBackupRequest) error
-	// DeleteBackupScheduleExecuteMock can be populated to implement the behavior of the DeleteBackupScheduleExecute function of this mock
+	// Deprecated: DeleteBackupScheduleExecuteMock can be populated to implement the behavior of the DeleteBackupScheduleExecute function of this mock
 	DeleteBackupScheduleExecuteMock *func(r ApiDeleteBackupScheduleRequest) error
-	// DeleteVolumeBackupExecuteMock can be populated to implement the behavior of the DeleteVolumeBackupExecute function of this mock
+	// Deprecated: DeleteVolumeBackupExecuteMock can be populated to implement the behavior of the DeleteVolumeBackupExecute function of this mock
 	DeleteVolumeBackupExecuteMock *func(r ApiDeleteVolumeBackupRequest) error
 	// Deprecated: DisableServiceExecuteMock can be populated to implement the behavior of the DisableServiceExecute function of this mock
 	DisableServiceExecuteMock *func(r ApiDisableServiceRequest) error
-	// DisableServiceResourceExecuteMock can be populated to implement the behavior of the DisableServiceResourceExecute function of this mock
+	// Deprecated: DisableServiceResourceExecuteMock can be populated to implement the behavior of the DisableServiceResourceExecute function of this mock
 	DisableServiceResourceExecuteMock *func(r ApiDisableServiceResourceRequest) error
 	// Deprecated: EnableServiceExecuteMock can be populated to implement the behavior of the EnableServiceExecute function of this mock
 	EnableServiceExecuteMock *func(r ApiEnableServiceRequest) error
-	// EnableServiceResourceExecuteMock can be populated to implement the behavior of the EnableServiceResourceExecute function of this mock
+	// Deprecated: EnableServiceResourceExecuteMock can be populated to implement the behavior of the EnableServiceResourceExecute function of this mock
 	EnableServiceResourceExecuteMock *func(r ApiEnableServiceResourceRequest) error
-	// GetBackupExecuteMock can be populated to implement the behavior of the GetBackupExecute function of this mock
+	// Deprecated: GetBackupExecuteMock can be populated to implement the behavior of the GetBackupExecute function of this mock
 	GetBackupExecuteMock *func(r ApiGetBackupRequest) (*Backup, error)
-	// GetBackupScheduleExecuteMock can be populated to implement the behavior of the GetBackupScheduleExecute function of this mock
+	// Deprecated: GetBackupScheduleExecuteMock can be populated to implement the behavior of the GetBackupScheduleExecute function of this mock
 	GetBackupScheduleExecuteMock *func(r ApiGetBackupScheduleRequest) (*BackupSchedule, error)
-	// GetServiceResourceExecuteMock can be populated to implement the behavior of the GetServiceResourceExecute function of this mock
+	// Deprecated: GetServiceResourceExecuteMock can be populated to implement the behavior of the GetServiceResourceExecute function of this mock
 	GetServiceResourceExecuteMock *func(r ApiGetServiceResourceRequest) (*GetBackupServiceResponse, error)
-	// ListBackupPoliciesExecuteMock can be populated to implement the behavior of the ListBackupPoliciesExecute function of this mock
+	// Deprecated: ListBackupPoliciesExecuteMock can be populated to implement the behavior of the ListBackupPoliciesExecute function of this mock
 	ListBackupPoliciesExecuteMock *func(r ApiListBackupPoliciesRequest) (*GetBackupPoliciesResponse, error)
-	// ListBackupSchedulesExecuteMock can be populated to implement the behavior of the ListBackupSchedulesExecute function of this mock
+	// Deprecated: ListBackupSchedulesExecuteMock can be populated to implement the behavior of the ListBackupSchedulesExecute function of this mock
 	ListBackupSchedulesExecuteMock *func(r ApiListBackupSchedulesRequest) (*GetBackupSchedulesResponse, error)
-	// ListBackupsExecuteMock can be populated to implement the behavior of the ListBackupsExecute function of this mock
+	// Deprecated: ListBackupsExecuteMock can be populated to implement the behavior of the ListBackupsExecute function of this mock
 	ListBackupsExecuteMock *func(r ApiListBackupsRequest) (*GetBackupsListResponse, error)
-	// RestoreBackupExecuteMock can be populated to implement the behavior of the RestoreBackupExecute function of this mock
+	// Deprecated: RestoreBackupExecuteMock can be populated to implement the behavior of the RestoreBackupExecute function of this mock
 	RestoreBackupExecuteMock *func(r ApiRestoreBackupRequest) error
-	// RestoreVolumeBackupExecuteMock can be populated to implement the behavior of the RestoreVolumeBackupExecute function of this mock
+	// Deprecated: RestoreVolumeBackupExecuteMock can be populated to implement the behavior of the RestoreVolumeBackupExecute function of this mock
 	RestoreVolumeBackupExecuteMock *func(r ApiRestoreVolumeBackupRequest) error
-	// UpdateBackupScheduleExecuteMock can be populated to implement the behavior of the UpdateBackupScheduleExecute function of this mock
+	// Deprecated: UpdateBackupScheduleExecuteMock can be populated to implement the behavior of the UpdateBackupScheduleExecute function of this mock
 	UpdateBackupScheduleExecuteMock *func(r ApiUpdateBackupScheduleRequest) (*BackupSchedule, error)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) CreateBackup(ctx context.Context, projectId string, serverId string) ApiCreateBackupRequest {
 	return ApiCreateBackupRequest{
 		ApiService: a,
@@ -68,7 +69,7 @@ func (a DefaultAPIServiceMock) CreateBackup(ctx context.Context, projectId strin
 	}
 }
 
-// CreateBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: CreateBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) CreateBackupExecute(r ApiCreateBackupRequest) (*BackupJob, error) {
 	if a.CreateBackupExecuteMock == nil {
 		var localVarReturnValue *BackupJob
@@ -78,6 +79,7 @@ func (a DefaultAPIServiceMock) CreateBackupExecute(r ApiCreateBackupRequest) (*B
 	return (*a.CreateBackupExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) CreateBackupSchedule(ctx context.Context, projectId string, serverId string) ApiCreateBackupScheduleRequest {
 	return ApiCreateBackupScheduleRequest{
 		ApiService: a,
@@ -87,7 +89,7 @@ func (a DefaultAPIServiceMock) CreateBackupSchedule(ctx context.Context, project
 	}
 }
 
-// CreateBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: CreateBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) CreateBackupScheduleExecute(r ApiCreateBackupScheduleRequest) (*BackupSchedule, error) {
 	if a.CreateBackupScheduleExecuteMock == nil {
 		var localVarReturnValue *BackupSchedule
@@ -97,6 +99,7 @@ func (a DefaultAPIServiceMock) CreateBackupScheduleExecute(r ApiCreateBackupSche
 	return (*a.CreateBackupScheduleExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) DeleteBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiDeleteBackupRequest {
 	return ApiDeleteBackupRequest{
 		ApiService: a,
@@ -107,7 +110,7 @@ func (a DefaultAPIServiceMock) DeleteBackup(ctx context.Context, projectId strin
 	}
 }
 
-// DeleteBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: DeleteBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) DeleteBackupExecute(r ApiDeleteBackupRequest) error {
 	if a.DeleteBackupExecuteMock == nil {
 		return nil
@@ -116,6 +119,7 @@ func (a DefaultAPIServiceMock) DeleteBackupExecute(r ApiDeleteBackupRequest) err
 	return (*a.DeleteBackupExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) DeleteBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiDeleteBackupScheduleRequest {
 	return ApiDeleteBackupScheduleRequest{
 		ApiService:       a,
@@ -126,7 +130,7 @@ func (a DefaultAPIServiceMock) DeleteBackupSchedule(ctx context.Context, project
 	}
 }
 
-// DeleteBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: DeleteBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) DeleteBackupScheduleExecute(r ApiDeleteBackupScheduleRequest) error {
 	if a.DeleteBackupScheduleExecuteMock == nil {
 		return nil
@@ -135,6 +139,7 @@ func (a DefaultAPIServiceMock) DeleteBackupScheduleExecute(r ApiDeleteBackupSche
 	return (*a.DeleteBackupScheduleExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) DeleteVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiDeleteVolumeBackupRequest {
 	return ApiDeleteVolumeBackupRequest{
 		ApiService:     a,
@@ -146,7 +151,7 @@ func (a DefaultAPIServiceMock) DeleteVolumeBackup(ctx context.Context, projectId
 	}
 }
 
-// DeleteVolumeBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteVolumeBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: DeleteVolumeBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteVolumeBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) DeleteVolumeBackupExecute(r ApiDeleteVolumeBackupRequest) error {
 	if a.DeleteVolumeBackupExecuteMock == nil {
 		return nil
@@ -174,6 +179,7 @@ func (a DefaultAPIServiceMock) DisableServiceExecute(r ApiDisableServiceRequest)
 	return (*a.DisableServiceExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) DisableServiceResource(ctx context.Context, projectId string, serverId string) ApiDisableServiceResourceRequest {
 	return ApiDisableServiceResourceRequest{
 		ApiService: a,
@@ -183,7 +189,7 @@ func (a DefaultAPIServiceMock) DisableServiceResource(ctx context.Context, proje
 	}
 }
 
-// DisableServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DisableServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: DisableServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DisableServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) DisableServiceResourceExecute(r ApiDisableServiceResourceRequest) error {
 	if a.DisableServiceResourceExecuteMock == nil {
 		return nil
@@ -211,6 +217,7 @@ func (a DefaultAPIServiceMock) EnableServiceExecute(r ApiEnableServiceRequest) e
 	return (*a.EnableServiceExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) EnableServiceResource(ctx context.Context, projectId string, serverId string) ApiEnableServiceResourceRequest {
 	return ApiEnableServiceResourceRequest{
 		ApiService: a,
@@ -220,7 +227,7 @@ func (a DefaultAPIServiceMock) EnableServiceResource(ctx context.Context, projec
 	}
 }
 
-// EnableServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the EnableServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: EnableServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the EnableServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) EnableServiceResourceExecute(r ApiEnableServiceResourceRequest) error {
 	if a.EnableServiceResourceExecuteMock == nil {
 		return nil
@@ -229,6 +236,7 @@ func (a DefaultAPIServiceMock) EnableServiceResourceExecute(r ApiEnableServiceRe
 	return (*a.EnableServiceResourceExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiGetBackupRequest {
 	return ApiGetBackupRequest{
 		ApiService: a,
@@ -239,7 +247,7 @@ func (a DefaultAPIServiceMock) GetBackup(ctx context.Context, projectId string, 
 	}
 }
 
-// GetBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetBackupExecute(r ApiGetBackupRequest) (*Backup, error) {
 	if a.GetBackupExecuteMock == nil {
 		var localVarReturnValue *Backup
@@ -249,6 +257,7 @@ func (a DefaultAPIServiceMock) GetBackupExecute(r ApiGetBackupRequest) (*Backup,
 	return (*a.GetBackupExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiGetBackupScheduleRequest {
 	return ApiGetBackupScheduleRequest{
 		ApiService:       a,
@@ -259,7 +268,7 @@ func (a DefaultAPIServiceMock) GetBackupSchedule(ctx context.Context, projectId 
 	}
 }
 
-// GetBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetBackupScheduleExecute(r ApiGetBackupScheduleRequest) (*BackupSchedule, error) {
 	if a.GetBackupScheduleExecuteMock == nil {
 		var localVarReturnValue *BackupSchedule
@@ -269,6 +278,7 @@ func (a DefaultAPIServiceMock) GetBackupScheduleExecute(r ApiGetBackupScheduleRe
 	return (*a.GetBackupScheduleExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetServiceResource(ctx context.Context, projectId string, serverId string) ApiGetServiceResourceRequest {
 	return ApiGetServiceResourceRequest{
 		ApiService: a,
@@ -278,7 +288,7 @@ func (a DefaultAPIServiceMock) GetServiceResource(ctx context.Context, projectId
 	}
 }
 
-// GetServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetServiceResourceExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetServiceResourceExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetServiceResourceExecute(r ApiGetServiceResourceRequest) (*GetBackupServiceResponse, error) {
 	if a.GetServiceResourceExecuteMock == nil {
 		var localVarReturnValue *GetBackupServiceResponse
@@ -288,6 +298,7 @@ func (a DefaultAPIServiceMock) GetServiceResourceExecute(r ApiGetServiceResource
 	return (*a.GetServiceResourceExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListBackupPolicies(ctx context.Context, projectId string) ApiListBackupPoliciesRequest {
 	return ApiListBackupPoliciesRequest{
 		ApiService: a,
@@ -296,7 +307,7 @@ func (a DefaultAPIServiceMock) ListBackupPolicies(ctx context.Context, projectId
 	}
 }
 
-// ListBackupPoliciesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupPoliciesExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListBackupPoliciesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupPoliciesExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListBackupPoliciesExecute(r ApiListBackupPoliciesRequest) (*GetBackupPoliciesResponse, error) {
 	if a.ListBackupPoliciesExecuteMock == nil {
 		var localVarReturnValue *GetBackupPoliciesResponse
@@ -306,6 +317,7 @@ func (a DefaultAPIServiceMock) ListBackupPoliciesExecute(r ApiListBackupPolicies
 	return (*a.ListBackupPoliciesExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListBackupSchedules(ctx context.Context, projectId string, serverId string) ApiListBackupSchedulesRequest {
 	return ApiListBackupSchedulesRequest{
 		ApiService: a,
@@ -315,7 +327,7 @@ func (a DefaultAPIServiceMock) ListBackupSchedules(ctx context.Context, projectI
 	}
 }
 
-// ListBackupSchedulesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupSchedulesExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListBackupSchedulesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupSchedulesExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListBackupSchedulesExecute(r ApiListBackupSchedulesRequest) (*GetBackupSchedulesResponse, error) {
 	if a.ListBackupSchedulesExecuteMock == nil {
 		var localVarReturnValue *GetBackupSchedulesResponse
@@ -325,6 +337,7 @@ func (a DefaultAPIServiceMock) ListBackupSchedulesExecute(r ApiListBackupSchedul
 	return (*a.ListBackupSchedulesExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListBackups(ctx context.Context, projectId string, serverId string) ApiListBackupsRequest {
 	return ApiListBackupsRequest{
 		ApiService: a,
@@ -334,7 +347,7 @@ func (a DefaultAPIServiceMock) ListBackups(ctx context.Context, projectId string
 	}
 }
 
-// ListBackupsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupsExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListBackupsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListBackupsExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListBackupsExecute(r ApiListBackupsRequest) (*GetBackupsListResponse, error) {
 	if a.ListBackupsExecuteMock == nil {
 		var localVarReturnValue *GetBackupsListResponse
@@ -344,6 +357,7 @@ func (a DefaultAPIServiceMock) ListBackupsExecute(r ApiListBackupsRequest) (*Get
 	return (*a.ListBackupsExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) RestoreBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiRestoreBackupRequest {
 	return ApiRestoreBackupRequest{
 		ApiService: a,
@@ -354,7 +368,7 @@ func (a DefaultAPIServiceMock) RestoreBackup(ctx context.Context, projectId stri
 	}
 }
 
-// RestoreBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the RestoreBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: RestoreBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the RestoreBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) RestoreBackupExecute(r ApiRestoreBackupRequest) error {
 	if a.RestoreBackupExecuteMock == nil {
 		return nil
@@ -363,6 +377,7 @@ func (a DefaultAPIServiceMock) RestoreBackupExecute(r ApiRestoreBackupRequest) e
 	return (*a.RestoreBackupExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) RestoreVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiRestoreVolumeBackupRequest {
 	return ApiRestoreVolumeBackupRequest{
 		ApiService:     a,
@@ -374,7 +389,7 @@ func (a DefaultAPIServiceMock) RestoreVolumeBackup(ctx context.Context, projectI
 	}
 }
 
-// RestoreVolumeBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the RestoreVolumeBackupExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: RestoreVolumeBackupExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the RestoreVolumeBackupExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) RestoreVolumeBackupExecute(r ApiRestoreVolumeBackupRequest) error {
 	if a.RestoreVolumeBackupExecuteMock == nil {
 		return nil
@@ -383,6 +398,7 @@ func (a DefaultAPIServiceMock) RestoreVolumeBackupExecute(r ApiRestoreVolumeBack
 	return (*a.RestoreVolumeBackupExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) UpdateBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiUpdateBackupScheduleRequest {
 	return ApiUpdateBackupScheduleRequest{
 		ApiService:       a,
@@ -393,7 +409,7 @@ func (a DefaultAPIServiceMock) UpdateBackupSchedule(ctx context.Context, project
 	}
 }
 
-// UpdateBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the UpdateBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: UpdateBackupScheduleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the UpdateBackupScheduleExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) UpdateBackupScheduleExecute(r ApiUpdateBackupScheduleRequest) (*BackupSchedule, error) {
 	if a.UpdateBackupScheduleExecuteMock == nil {
 		var localVarReturnValue *BackupSchedule
