@@ -1,7 +1,7 @@
 /*
 STACKIT Run Commands Service API
 
-API endpoints for the STACKIT Run Commands Service API
+# DEPRECATION NOTICE > **WARNING:** This API version (v1beta) is deprecated. Please migrate to the STACKIT Run Commands Service API v2.  API endpoints for the STACKIT Run Commands Service API
 
 API version: 1beta.0
 Contact: support@stackit.de
@@ -21,18 +21,19 @@ var _ DefaultAPI = &DefaultAPIServiceMock{}
 // DefaultAPIServiceMock is meant to be used for testing only as a replacement for DefaultAPIService.
 // By default all FooExecute() implementations are a no-op. Behavior of the mock can be customized by populating the callbacks in this struct.
 type DefaultAPIServiceMock struct {
-	// CreateCommandExecuteMock can be populated to implement the behavior of the CreateCommandExecute function of this mock
+	// Deprecated: CreateCommandExecuteMock can be populated to implement the behavior of the CreateCommandExecute function of this mock
 	CreateCommandExecuteMock *func(r ApiCreateCommandRequest) (*NewCommandResponse, error)
-	// GetCommandExecuteMock can be populated to implement the behavior of the GetCommandExecute function of this mock
+	// Deprecated: GetCommandExecuteMock can be populated to implement the behavior of the GetCommandExecute function of this mock
 	GetCommandExecuteMock *func(r ApiGetCommandRequest) (*CommandDetails, error)
-	// GetCommandTemplateExecuteMock can be populated to implement the behavior of the GetCommandTemplateExecute function of this mock
+	// Deprecated: GetCommandTemplateExecuteMock can be populated to implement the behavior of the GetCommandTemplateExecute function of this mock
 	GetCommandTemplateExecuteMock *func(r ApiGetCommandTemplateRequest) (*CommandTemplateSchema, error)
-	// ListCommandTemplatesExecuteMock can be populated to implement the behavior of the ListCommandTemplatesExecute function of this mock
+	// Deprecated: ListCommandTemplatesExecuteMock can be populated to implement the behavior of the ListCommandTemplatesExecute function of this mock
 	ListCommandTemplatesExecuteMock *func(r ApiListCommandTemplatesRequest) (*CommandTemplateResponse, error)
-	// ListCommandsExecuteMock can be populated to implement the behavior of the ListCommandsExecute function of this mock
+	// Deprecated: ListCommandsExecuteMock can be populated to implement the behavior of the ListCommandsExecute function of this mock
 	ListCommandsExecuteMock *func(r ApiListCommandsRequest) (*GetCommandsResponse, error)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) CreateCommand(ctx context.Context, projectId string, serverId string) ApiCreateCommandRequest {
 	return ApiCreateCommandRequest{
 		ApiService: a,
@@ -42,7 +43,7 @@ func (a DefaultAPIServiceMock) CreateCommand(ctx context.Context, projectId stri
 	}
 }
 
-// CreateCommandExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateCommandExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: CreateCommandExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateCommandExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) CreateCommandExecute(r ApiCreateCommandRequest) (*NewCommandResponse, error) {
 	if a.CreateCommandExecuteMock == nil {
 		var localVarReturnValue *NewCommandResponse
@@ -52,6 +53,7 @@ func (a DefaultAPIServiceMock) CreateCommandExecute(r ApiCreateCommandRequest) (
 	return (*a.CreateCommandExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetCommand(ctx context.Context, projectId string, serverId string, commandId string) ApiGetCommandRequest {
 	return ApiGetCommandRequest{
 		ApiService: a,
@@ -62,7 +64,7 @@ func (a DefaultAPIServiceMock) GetCommand(ctx context.Context, projectId string,
 	}
 }
 
-// GetCommandExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetCommandExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetCommandExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetCommandExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetCommandExecute(r ApiGetCommandRequest) (*CommandDetails, error) {
 	if a.GetCommandExecuteMock == nil {
 		var localVarReturnValue *CommandDetails
@@ -72,6 +74,7 @@ func (a DefaultAPIServiceMock) GetCommandExecute(r ApiGetCommandRequest) (*Comma
 	return (*a.GetCommandExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) GetCommandTemplate(ctx context.Context, projectId string, serverId string, commandTemplateName string) ApiGetCommandTemplateRequest {
 	return ApiGetCommandTemplateRequest{
 		ApiService:          a,
@@ -82,7 +85,7 @@ func (a DefaultAPIServiceMock) GetCommandTemplate(ctx context.Context, projectId
 	}
 }
 
-// GetCommandTemplateExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetCommandTemplateExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: GetCommandTemplateExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetCommandTemplateExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) GetCommandTemplateExecute(r ApiGetCommandTemplateRequest) (*CommandTemplateSchema, error) {
 	if a.GetCommandTemplateExecuteMock == nil {
 		var localVarReturnValue *CommandTemplateSchema
@@ -92,6 +95,7 @@ func (a DefaultAPIServiceMock) GetCommandTemplateExecute(r ApiGetCommandTemplate
 	return (*a.GetCommandTemplateExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListCommandTemplates(ctx context.Context) ApiListCommandTemplatesRequest {
 	return ApiListCommandTemplatesRequest{
 		ApiService: a,
@@ -99,7 +103,7 @@ func (a DefaultAPIServiceMock) ListCommandTemplates(ctx context.Context) ApiList
 	}
 }
 
-// ListCommandTemplatesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListCommandTemplatesExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListCommandTemplatesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListCommandTemplatesExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListCommandTemplatesExecute(r ApiListCommandTemplatesRequest) (*CommandTemplateResponse, error) {
 	if a.ListCommandTemplatesExecuteMock == nil {
 		var localVarReturnValue *CommandTemplateResponse
@@ -109,6 +113,7 @@ func (a DefaultAPIServiceMock) ListCommandTemplatesExecute(r ApiListCommandTempl
 	return (*a.ListCommandTemplatesExecuteMock)(r)
 }
 
+// Deprecated
 func (a DefaultAPIServiceMock) ListCommands(ctx context.Context, projectId string, serverId string) ApiListCommandsRequest {
 	return ApiListCommandsRequest{
 		ApiService: a,
@@ -118,7 +123,7 @@ func (a DefaultAPIServiceMock) ListCommands(ctx context.Context, projectId strin
 	}
 }
 
-// ListCommandsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListCommandsExecuteMock field in the DefaultAPIServiceMock struct.
+// Deprecated: ListCommandsExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListCommandsExecuteMock field in the DefaultAPIServiceMock struct.
 func (a DefaultAPIServiceMock) ListCommandsExecute(r ApiListCommandsRequest) (*GetCommandsResponse, error) {
 	if a.ListCommandsExecuteMock == nil {
 		var localVarReturnValue *GetCommandsResponse

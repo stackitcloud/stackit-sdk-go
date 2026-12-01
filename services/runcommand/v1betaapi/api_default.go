@@ -1,7 +1,7 @@
 /*
 STACKIT Run Commands Service API
 
-API endpoints for the STACKIT Run Commands Service API
+# DEPRECATION NOTICE > **WARNING:** This API version (v1beta) is deprecated. Please migrate to the STACKIT Run Commands Service API v2.  API endpoints for the STACKIT Run Commands Service API
 
 API version: 1beta.0
 Contact: support@stackit.de
@@ -33,11 +33,14 @@ type DefaultAPI interface {
 		@param projectId ID of the project
 		@param serverId Server ID of the machine
 		@return ApiCreateCommandRequest
+
+		Deprecated
 	*/
 	CreateCommand(ctx context.Context, projectId string, serverId string) ApiCreateCommandRequest
 
 	// CreateCommandExecute executes the request
 	//  @return NewCommandResponse
+	// Deprecated
 	CreateCommandExecute(r ApiCreateCommandRequest) (*NewCommandResponse, error)
 
 	/*
@@ -50,11 +53,14 @@ type DefaultAPI interface {
 		@param serverId Server ID of the machine
 		@param commandId ID of the command
 		@return ApiGetCommandRequest
+
+		Deprecated
 	*/
 	GetCommand(ctx context.Context, projectId string, serverId string, commandId string) ApiGetCommandRequest
 
 	// GetCommandExecute executes the request
 	//  @return CommandDetails
+	// Deprecated
 	GetCommandExecute(r ApiGetCommandRequest) (*CommandDetails, error)
 
 	/*
@@ -67,11 +73,14 @@ type DefaultAPI interface {
 		@param serverId Server ID of the machine
 		@param commandTemplateName Name of the template
 		@return ApiGetCommandTemplateRequest
+
+		Deprecated
 	*/
 	GetCommandTemplate(ctx context.Context, projectId string, serverId string, commandTemplateName string) ApiGetCommandTemplateRequest
 
 	// GetCommandTemplateExecute executes the request
 	//  @return CommandTemplateSchema
+	// Deprecated
 	GetCommandTemplateExecute(r ApiGetCommandTemplateRequest) (*CommandTemplateSchema, error)
 
 	/*
@@ -81,11 +90,14 @@ type DefaultAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@return ApiListCommandTemplatesRequest
+
+		Deprecated
 	*/
 	ListCommandTemplates(ctx context.Context) ApiListCommandTemplatesRequest
 
 	// ListCommandTemplatesExecute executes the request
 	//  @return CommandTemplateResponse
+	// Deprecated
 	ListCommandTemplatesExecute(r ApiListCommandTemplatesRequest) (*CommandTemplateResponse, error)
 
 	/*
@@ -97,11 +109,14 @@ type DefaultAPI interface {
 		@param projectId ID of the project
 		@param serverId Server ID of the machine
 		@return ApiListCommandsRequest
+
+		Deprecated
 	*/
 	ListCommands(ctx context.Context, projectId string, serverId string) ApiListCommandsRequest
 
 	// ListCommandsExecute executes the request
 	//  @return GetCommandsResponse
+	// Deprecated
 	ListCommandsExecute(r ApiListCommandsRequest) (*GetCommandsResponse, error)
 }
 
@@ -135,6 +150,8 @@ Creates a new command for execution
 	@param projectId ID of the project
 	@param serverId Server ID of the machine
 	@return ApiCreateCommandRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateCommand(ctx context.Context, projectId string, serverId string) ApiCreateCommandRequest {
 	return ApiCreateCommandRequest{
@@ -148,6 +165,8 @@ func (a *DefaultAPIService) CreateCommand(ctx context.Context, projectId string,
 // Execute executes the request
 //
 //	@return NewCommandResponse
+//
+// Deprecated
 func (a *DefaultAPIService) CreateCommandExecute(r ApiCreateCommandRequest) (*NewCommandResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -290,6 +309,8 @@ Returns details about a command
 	@param serverId Server ID of the machine
 	@param commandId ID of the command
 	@return ApiGetCommandRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetCommand(ctx context.Context, projectId string, serverId string, commandId string) ApiGetCommandRequest {
 	return ApiGetCommandRequest{
@@ -304,6 +325,8 @@ func (a *DefaultAPIService) GetCommand(ctx context.Context, projectId string, se
 // Execute executes the request
 //
 //	@return CommandDetails
+//
+// Deprecated
 func (a *DefaultAPIService) GetCommandExecute(r ApiGetCommandRequest) (*CommandDetails, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -445,6 +468,8 @@ Returns details about a command template
 	@param serverId Server ID of the machine
 	@param commandTemplateName Name of the template
 	@return ApiGetCommandTemplateRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetCommandTemplate(ctx context.Context, projectId string, serverId string, commandTemplateName string) ApiGetCommandTemplateRequest {
 	return ApiGetCommandTemplateRequest{
@@ -459,6 +484,8 @@ func (a *DefaultAPIService) GetCommandTemplate(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return CommandTemplateSchema
+//
+// Deprecated
 func (a *DefaultAPIService) GetCommandTemplateExecute(r ApiGetCommandTemplateRequest) (*CommandTemplateSchema, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -601,6 +628,8 @@ Returns a list of command templates
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiListCommandTemplatesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListCommandTemplates(ctx context.Context) ApiListCommandTemplatesRequest {
 	return ApiListCommandTemplatesRequest{
@@ -612,6 +641,8 @@ func (a *DefaultAPIService) ListCommandTemplates(ctx context.Context) ApiListCom
 // Execute executes the request
 //
 //	@return CommandTemplateResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListCommandTemplatesExecute(r ApiListCommandTemplatesRequest) (*CommandTemplateResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -740,6 +771,8 @@ Returns a list of commands
 	@param projectId ID of the project
 	@param serverId Server ID of the machine
 	@return ApiListCommandsRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListCommands(ctx context.Context, projectId string, serverId string) ApiListCommandsRequest {
 	return ApiListCommandsRequest{
@@ -753,6 +786,8 @@ func (a *DefaultAPIService) ListCommands(ctx context.Context, projectId string, 
 // Execute executes the request
 //
 //	@return GetCommandsResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListCommandsExecute(r ApiListCommandsRequest) (*GetCommandsResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
