@@ -1,7 +1,7 @@
 /*
 STACKIT Automation Service API
 
-API endpoints for automation management .
+# DEPRECATION NOTICE > **WARNING:** This API version (v1beta) is deprecated. Please migrate to the STACKIT Automation Service API v1 (GA).  API endpoints for automation management.
 
 API version: 1beta.0
 Contact: support@stackit.de
