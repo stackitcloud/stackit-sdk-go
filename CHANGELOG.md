@@ -99,6 +99,11 @@
   - [v1.14.1](services/mongodbflex/CHANGELOG.md#v1141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `objectstorage`:
+  - [v1.14.0](services/objectstorage/CHANGELOG.md#v1140)
+    - `v1api`:
+      - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model struct
+    - `v2api`:
+      - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model struct
   - [v1.13.1](services/objectstorage/CHANGELOG.md#v1131)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `observability`:
