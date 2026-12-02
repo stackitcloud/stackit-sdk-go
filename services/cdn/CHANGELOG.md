@@ -1,3 +1,7 @@
+## v1.23.0
+- `v1api`:
+  - **Feature:** Add fields `Custom404ErrorResponse` and `DefaultRootObject` to models `Config`, `ConfigPatch` and `CreateDistributionPayload`
+
 ## v1.22.1
 - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 

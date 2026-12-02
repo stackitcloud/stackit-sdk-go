@@ -16,6 +16,9 @@
   - [v0.2.2](services/automation/CHANGELOG.md#v022)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `cdn`:
+  - [v1.23.0](services/cdn/CHANGELOG.md#v1230)
+    - `v1api`:
+      - **Feature:** Add fields `Custom404ErrorResponse` and `DefaultRootObject` to models `Config`, `ConfigPatch` and `CreateDistributionPayload`
   - [v1.22.1](services/cdn/CHANGELOG.md#v1221)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `certificates`:
