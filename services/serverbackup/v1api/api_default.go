@@ -1,7 +1,7 @@
 /*
 STACKIT Server Backup Management API
 
-API endpoints for Server Backup Operations on STACKIT Servers.
+# DEPRECATION NOTICE > **WARNING:** This API version (v1) is deprecated. Please migrate to the STACKIT Server Backup API v2.  API endpoints for Server Backup Operations on STACKIT Servers.
 
 API version: 1.0
 Contact: support@stackit.de
@@ -31,11 +31,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiCreateBackupRequest
+
+		Deprecated
 	*/
 	CreateBackup(ctx context.Context, projectId string, serverId string) ApiCreateBackupRequest
 
 	// CreateBackupExecute executes the request
 	//  @return BackupJob
+	// Deprecated
 	CreateBackupExecute(r ApiCreateBackupRequest) (*BackupJob, error)
 
 	/*
@@ -45,11 +48,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiCreateBackupScheduleRequest
+
+		Deprecated
 	*/
 	CreateBackupSchedule(ctx context.Context, projectId string, serverId string) ApiCreateBackupScheduleRequest
 
 	// CreateBackupScheduleExecute executes the request
 	//  @return BackupSchedule
+	// Deprecated
 	CreateBackupScheduleExecute(r ApiCreateBackupScheduleRequest) (*BackupSchedule, error)
 
 	/*
@@ -60,10 +66,13 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupId id of the backup
 		@return ApiDeleteBackupRequest
+
+		Deprecated
 	*/
 	DeleteBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiDeleteBackupRequest
 
 	// DeleteBackupExecute executes the request
+	// Deprecated
 	DeleteBackupExecute(r ApiDeleteBackupRequest) error
 
 	/*
@@ -74,10 +83,13 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupScheduleId backup schedule id
 		@return ApiDeleteBackupScheduleRequest
+
+		Deprecated
 	*/
 	DeleteBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiDeleteBackupScheduleRequest
 
 	// DeleteBackupScheduleExecute executes the request
+	// Deprecated
 	DeleteBackupScheduleExecute(r ApiDeleteBackupScheduleRequest) error
 
 	/*
@@ -89,10 +101,13 @@ type DefaultAPI interface {
 		@param backupId id of the backup
 		@param volumeBackupId id of the volume backup
 		@return ApiDeleteVolumeBackupRequest
+
+		Deprecated
 	*/
 	DeleteVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiDeleteVolumeBackupRequest
 
 	// DeleteVolumeBackupExecute executes the request
+	// Deprecated
 	DeleteVolumeBackupExecute(r ApiDeleteVolumeBackupRequest) error
 
 	/*
@@ -118,10 +133,13 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiDisableServiceResourceRequest
+
+		Deprecated
 	*/
 	DisableServiceResource(ctx context.Context, projectId string, serverId string) ApiDisableServiceResourceRequest
 
 	// DisableServiceResourceExecute executes the request
+	// Deprecated
 	DisableServiceResourceExecute(r ApiDisableServiceResourceRequest) error
 
 	/*
@@ -147,10 +165,13 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiEnableServiceResourceRequest
+
+		Deprecated
 	*/
 	EnableServiceResource(ctx context.Context, projectId string, serverId string) ApiEnableServiceResourceRequest
 
 	// EnableServiceResourceExecute executes the request
+	// Deprecated
 	EnableServiceResourceExecute(r ApiEnableServiceResourceRequest) error
 
 	/*
@@ -161,11 +182,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupId id of the backup
 		@return ApiGetBackupRequest
+
+		Deprecated
 	*/
 	GetBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiGetBackupRequest
 
 	// GetBackupExecute executes the request
 	//  @return Backup
+	// Deprecated
 	GetBackupExecute(r ApiGetBackupRequest) (*Backup, error)
 
 	/*
@@ -176,11 +200,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupScheduleId backup schedule id
 		@return ApiGetBackupScheduleRequest
+
+		Deprecated
 	*/
 	GetBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiGetBackupScheduleRequest
 
 	// GetBackupScheduleExecute executes the request
 	//  @return BackupSchedule
+	// Deprecated
 	GetBackupScheduleExecute(r ApiGetBackupScheduleRequest) (*BackupSchedule, error)
 
 	/*
@@ -190,11 +217,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiGetServiceResourceRequest
+
+		Deprecated
 	*/
 	GetServiceResource(ctx context.Context, projectId string, serverId string) ApiGetServiceResourceRequest
 
 	// GetServiceResourceExecute executes the request
 	//  @return GetBackupServiceResponse
+	// Deprecated
 	GetServiceResourceExecute(r ApiGetServiceResourceRequest) (*GetBackupServiceResponse, error)
 
 	/*
@@ -203,11 +233,14 @@ type DefaultAPI interface {
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param projectId project id
 		@return ApiListBackupPoliciesRequest
+
+		Deprecated
 	*/
 	ListBackupPolicies(ctx context.Context, projectId string) ApiListBackupPoliciesRequest
 
 	// ListBackupPoliciesExecute executes the request
 	//  @return GetBackupPoliciesResponse
+	// Deprecated
 	ListBackupPoliciesExecute(r ApiListBackupPoliciesRequest) (*GetBackupPoliciesResponse, error)
 
 	/*
@@ -217,11 +250,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiListBackupSchedulesRequest
+
+		Deprecated
 	*/
 	ListBackupSchedules(ctx context.Context, projectId string, serverId string) ApiListBackupSchedulesRequest
 
 	// ListBackupSchedulesExecute executes the request
 	//  @return GetBackupSchedulesResponse
+	// Deprecated
 	ListBackupSchedulesExecute(r ApiListBackupSchedulesRequest) (*GetBackupSchedulesResponse, error)
 
 	/*
@@ -231,11 +267,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiListBackupsRequest
+
+		Deprecated
 	*/
 	ListBackups(ctx context.Context, projectId string, serverId string) ApiListBackupsRequest
 
 	// ListBackupsExecute executes the request
 	//  @return GetBackupsListResponse
+	// Deprecated
 	ListBackupsExecute(r ApiListBackupsRequest) (*GetBackupsListResponse, error)
 
 	/*
@@ -246,10 +285,13 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupId id of the backup
 		@return ApiRestoreBackupRequest
+
+		Deprecated
 	*/
 	RestoreBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiRestoreBackupRequest
 
 	// RestoreBackupExecute executes the request
+	// Deprecated
 	RestoreBackupExecute(r ApiRestoreBackupRequest) error
 
 	/*
@@ -261,10 +303,13 @@ type DefaultAPI interface {
 		@param backupId id of the backup
 		@param volumeBackupId id of the volume backup
 		@return ApiRestoreVolumeBackupRequest
+
+		Deprecated
 	*/
 	RestoreVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiRestoreVolumeBackupRequest
 
 	// RestoreVolumeBackupExecute executes the request
+	// Deprecated
 	RestoreVolumeBackupExecute(r ApiRestoreVolumeBackupRequest) error
 
 	/*
@@ -275,11 +320,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param backupScheduleId backup schedule id
 		@return ApiUpdateBackupScheduleRequest
+
+		Deprecated
 	*/
 	UpdateBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiUpdateBackupScheduleRequest
 
 	// UpdateBackupScheduleExecute executes the request
 	//  @return BackupSchedule
+	// Deprecated
 	UpdateBackupScheduleExecute(r ApiUpdateBackupScheduleRequest) (*BackupSchedule, error)
 }
 
@@ -310,6 +358,8 @@ CreateBackup create backup
 	@param projectId project id
 	@param serverId server id
 	@return ApiCreateBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateBackup(ctx context.Context, projectId string, serverId string) ApiCreateBackupRequest {
 	return ApiCreateBackupRequest{
@@ -323,6 +373,8 @@ func (a *DefaultAPIService) CreateBackup(ctx context.Context, projectId string, 
 // Execute executes the request
 //
 //	@return BackupJob
+//
+// Deprecated
 func (a *DefaultAPIService) CreateBackupExecute(r ApiCreateBackupRequest) (*BackupJob, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -435,6 +487,8 @@ CreateBackupSchedule create backup schedule
 	@param projectId project id
 	@param serverId server id
 	@return ApiCreateBackupScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateBackupSchedule(ctx context.Context, projectId string, serverId string) ApiCreateBackupScheduleRequest {
 	return ApiCreateBackupScheduleRequest{
@@ -448,6 +502,8 @@ func (a *DefaultAPIService) CreateBackupSchedule(ctx context.Context, projectId 
 // Execute executes the request
 //
 //	@return BackupSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) CreateBackupScheduleExecute(r ApiCreateBackupScheduleRequest) (*BackupSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -563,6 +619,8 @@ DeleteBackup delete backup
 	@param serverId server id
 	@param backupId id of the backup
 	@return ApiDeleteBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DeleteBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiDeleteBackupRequest {
 	return ApiDeleteBackupRequest{
@@ -575,6 +633,7 @@ func (a *DefaultAPIService) DeleteBackup(ctx context.Context, projectId string, 
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DeleteBackupExecute(r ApiDeleteBackupRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -674,6 +733,8 @@ DeleteBackupSchedule delete backup schedule
 	@param serverId server id
 	@param backupScheduleId backup schedule id
 	@return ApiDeleteBackupScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DeleteBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiDeleteBackupScheduleRequest {
 	return ApiDeleteBackupScheduleRequest{
@@ -686,6 +747,7 @@ func (a *DefaultAPIService) DeleteBackupSchedule(ctx context.Context, projectId 
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DeleteBackupScheduleExecute(r ApiDeleteBackupScheduleRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -791,6 +853,8 @@ DeleteVolumeBackup delete volume backup
 	@param backupId id of the backup
 	@param volumeBackupId id of the volume backup
 	@return ApiDeleteVolumeBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DeleteVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiDeleteVolumeBackupRequest {
 	return ApiDeleteVolumeBackupRequest{
@@ -804,6 +868,7 @@ func (a *DefaultAPIService) DeleteVolumeBackup(ctx context.Context, projectId st
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DeleteVolumeBackupExecute(r ApiDeleteVolumeBackupRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -1009,6 +1074,8 @@ DisableServiceResource disable backup service
 	@param projectId project id
 	@param serverId server id
 	@return ApiDisableServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DisableServiceResource(ctx context.Context, projectId string, serverId string) ApiDisableServiceResourceRequest {
 	return ApiDisableServiceResourceRequest{
@@ -1020,6 +1087,7 @@ func (a *DefaultAPIService) DisableServiceResource(ctx context.Context, projectI
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DisableServiceResourceExecute(r ApiDisableServiceResourceRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -1234,6 +1302,8 @@ EnableServiceResource enable backup service
 	@param projectId project id
 	@param serverId server id
 	@return ApiEnableServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) EnableServiceResource(ctx context.Context, projectId string, serverId string) ApiEnableServiceResourceRequest {
 	return ApiEnableServiceResourceRequest{
@@ -1245,6 +1315,7 @@ func (a *DefaultAPIService) EnableServiceResource(ctx context.Context, projectId
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) EnableServiceResourceExecute(r ApiEnableServiceResourceRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodPost
@@ -1342,6 +1413,8 @@ GetBackup get backup
 	@param serverId server id
 	@param backupId id of the backup
 	@return ApiGetBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiGetBackupRequest {
 	return ApiGetBackupRequest{
@@ -1356,6 +1429,8 @@ func (a *DefaultAPIService) GetBackup(ctx context.Context, projectId string, ser
 // Execute executes the request
 //
 //	@return Backup
+//
+// Deprecated
 func (a *DefaultAPIService) GetBackupExecute(r ApiGetBackupRequest) (*Backup, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1463,6 +1538,8 @@ GetBackupSchedule get single backup schedule details
 	@param serverId server id
 	@param backupScheduleId backup schedule id
 	@return ApiGetBackupScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiGetBackupScheduleRequest {
 	return ApiGetBackupScheduleRequest{
@@ -1477,6 +1554,8 @@ func (a *DefaultAPIService) GetBackupSchedule(ctx context.Context, projectId str
 // Execute executes the request
 //
 //	@return BackupSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) GetBackupScheduleExecute(r ApiGetBackupScheduleRequest) (*BackupSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1582,6 +1661,8 @@ GetServiceResource get backup service details
 	@param projectId project id
 	@param serverId server id
 	@return ApiGetServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetServiceResource(ctx context.Context, projectId string, serverId string) ApiGetServiceResourceRequest {
 	return ApiGetServiceResourceRequest{
@@ -1595,6 +1676,8 @@ func (a *DefaultAPIService) GetServiceResource(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return GetBackupServiceResponse
+//
+// Deprecated
 func (a *DefaultAPIService) GetServiceResourceExecute(r ApiGetServiceResourceRequest) (*GetBackupServiceResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1697,6 +1780,8 @@ ListBackupPolicies get list of backup policies
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectId project id
 	@return ApiListBackupPoliciesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListBackupPolicies(ctx context.Context, projectId string) ApiListBackupPoliciesRequest {
 	return ApiListBackupPoliciesRequest{
@@ -1709,6 +1794,8 @@ func (a *DefaultAPIService) ListBackupPolicies(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return GetBackupPoliciesResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListBackupPoliciesExecute(r ApiListBackupPoliciesRequest) (*GetBackupPoliciesResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1812,6 +1899,8 @@ ListBackupSchedules get list of backup schedules
 	@param projectId project id
 	@param serverId server id
 	@return ApiListBackupSchedulesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListBackupSchedules(ctx context.Context, projectId string, serverId string) ApiListBackupSchedulesRequest {
 	return ApiListBackupSchedulesRequest{
@@ -1825,6 +1914,8 @@ func (a *DefaultAPIService) ListBackupSchedules(ctx context.Context, projectId s
 // Execute executes the request
 //
 //	@return GetBackupSchedulesResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListBackupSchedulesExecute(r ApiListBackupSchedulesRequest) (*GetBackupSchedulesResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1929,6 +2020,8 @@ ListBackups get list of backups
 	@param projectId project id
 	@param serverId server id
 	@return ApiListBackupsRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListBackups(ctx context.Context, projectId string, serverId string) ApiListBackupsRequest {
 	return ApiListBackupsRequest{
@@ -1942,6 +2035,8 @@ func (a *DefaultAPIService) ListBackups(ctx context.Context, projectId string, s
 // Execute executes the request
 //
 //	@return GetBackupsListResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListBackupsExecute(r ApiListBackupsRequest) (*GetBackupsListResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -2054,6 +2149,8 @@ RestoreBackup trigger restore of the requested backup
 	@param serverId server id
 	@param backupId id of the backup
 	@return ApiRestoreBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) RestoreBackup(ctx context.Context, projectId string, serverId string, backupId string) ApiRestoreBackupRequest {
 	return ApiRestoreBackupRequest{
@@ -2066,6 +2163,7 @@ func (a *DefaultAPIService) RestoreBackup(ctx context.Context, projectId string,
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) RestoreBackupExecute(r ApiRestoreBackupRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodPost
@@ -2172,6 +2270,8 @@ RestoreVolumeBackup trigger restore of the requested volume backup
 	@param backupId id of the backup
 	@param volumeBackupId id of the volume backup
 	@return ApiRestoreVolumeBackupRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) RestoreVolumeBackup(ctx context.Context, projectId string, serverId string, backupId string, volumeBackupId string) ApiRestoreVolumeBackupRequest {
 	return ApiRestoreVolumeBackupRequest{
@@ -2185,6 +2285,7 @@ func (a *DefaultAPIService) RestoreVolumeBackup(ctx context.Context, projectId s
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) RestoreVolumeBackupExecute(r ApiRestoreVolumeBackupRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodPost
@@ -2290,6 +2391,8 @@ UpdateBackupSchedule update backup schedule
 	@param serverId server id
 	@param backupScheduleId backup schedule id
 	@return ApiUpdateBackupScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) UpdateBackupSchedule(ctx context.Context, projectId string, serverId string, backupScheduleId string) ApiUpdateBackupScheduleRequest {
 	return ApiUpdateBackupScheduleRequest{
@@ -2304,6 +2407,8 @@ func (a *DefaultAPIService) UpdateBackupSchedule(ctx context.Context, projectId 
 // Execute executes the request
 //
 //	@return BackupSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) UpdateBackupScheduleExecute(r ApiUpdateBackupScheduleRequest) (*BackupSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut

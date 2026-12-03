@@ -153,6 +153,9 @@
     - `v1api`:
       - **Breaking Change:** Change type of `SecretIdNumUses` in `Approle`, `CreateApprolePayload` and `UpdateApprolePayload`, `NumUses` and `Version` in `ApproleSecret` and `SecretCount` in `Instance` from `int32` to `int64`; the `secretIdVersion` parameter of `GetApproleSecretId`, `UpdateApproleSecretId` and `DeleteApproleSecretId` is now `int64` as well
 - `serverbackup`:
+  - [v1.9.0](services/serverbackup/CHANGELOG.md#v190)
+    - `v1api`:
+      - **Deprecated:** `v1api` is deprecated, use instead `v2api` 
   - [v1.8.1](services/serverbackup/CHANGELOG.md#v181)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serverupdate`:
