@@ -13,6 +13,9 @@
   - [v0.16.1](services/authorization/CHANGELOG.md#v0161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `automation`:
+  - [v0.3.0](services/automation/CHANGELOG.md#v030)
+    - `v1betaapi`:
+      - **Deprecated:** `v1betaapi` is deprecated. Please use instead `v1api`. 
   - [v0.2.2](services/automation/CHANGELOG.md#v022)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `cdn`:
