@@ -1,3 +1,6 @@
+## v0.8.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.8.0
 - `v1betaapi`:
   - **Breaking Change:** Switch from regional to global API server URL

@@ -1,3 +1,6 @@
+## v1.6.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.6.0
 - `v2api`:
   - **Feature:** Add endpoints to manage instance updates: `GetUpdates` (current update availability/settings), `TriggerUpdate` (start an update) and `UpdateUpdatesSettings` (configure automatic updates). Adds an `InstanceStatus` field (new `InstanceInstanceStatus` enum) to the `Instance` model

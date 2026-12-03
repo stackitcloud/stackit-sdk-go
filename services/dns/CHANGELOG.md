@@ -1,3 +1,6 @@
+## v0.26.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.26.0
 - `v1api`:
   - **Feature:** New `LookupDomain` operation to look up a domain on the STACKIT DNS resolvers, with new models `LookupDomainPayload`, `LookupDomainResponse`, `LookupResult` and `LookupRecord` and enums `LookupDomainPayloadType`, `LookupDomainPayloadRecordType` and `LookupRecordType`

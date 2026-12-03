@@ -1,3 +1,6 @@
+## v1.16.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.16.0
 - **Breaking change:** Removal of deprecated compatibility layer previously found in the root of the SDK module
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.0` to `v0.27.1`
