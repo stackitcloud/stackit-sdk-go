@@ -134,6 +134,14 @@
   - [v0.28.1](services/resourcemanager/CHANGELOG.md#v0281)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `runcommand`:
+  - [v1.12.0](services/runcommand/CHANGELOG.md#v1120)
+    - `v1api`:
+      - **Deprecation:** `v1api` is deprecated. Please use instead `v2api`.
+    - `v1betaapi`:
+      - **Deprecation:** `v1betaapi` is deprecated. Please use instead `v2api`.
+      - **Bugfix:** Rename field `ParameterSchema` to `ParametersSchema` in `CommandTemplateSchema` model to match the actually attribute sent by the api
+    - `v2betaapi`:
+      - **Deprecation:** `v2betaapi` is deprecated. Please use instead `v2api`.
   - [v1.11.1](services/runcommand/CHANGELOG.md#v1111)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sca`:
