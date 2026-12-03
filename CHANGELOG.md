@@ -167,6 +167,9 @@
   - [v1.8.1](services/serverbackup/CHANGELOG.md#v181)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serverupdate`:
+  - [v1.7.0](services/serverupdate/CHANGELOG.md#v170)
+    - `v1api`:
+      - **Deprecation:** `v1api` is deprecated. Please use instead `v2api`. 
   - [v1.6.1](services/serverupdate/CHANGELOG.md#v161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serviceaccount`:

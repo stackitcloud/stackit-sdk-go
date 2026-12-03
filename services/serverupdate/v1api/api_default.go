@@ -1,7 +1,7 @@
 /*
 STACKIT Server Update Management API
 
-API endpoints for Server Update Operations on STACKIT Servers.
+# DEPRECATION NOTICE > **WARNING:** This API version (v1) is deprecated. Please migrate to the STACKIT Server Update API v2.  API endpoints for Server Update Operations on STACKIT Servers.
 
 API version: 1.0
 Contact: support@stackit.de
@@ -31,11 +31,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiCreateUpdateRequest
+
+		Deprecated
 	*/
 	CreateUpdate(ctx context.Context, projectId string, serverId string) ApiCreateUpdateRequest
 
 	// CreateUpdateExecute executes the request
 	//  @return Update
+	// Deprecated
 	CreateUpdateExecute(r ApiCreateUpdateRequest) (*Update, error)
 
 	/*
@@ -45,11 +48,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiCreateUpdateScheduleRequest
+
+		Deprecated
 	*/
 	CreateUpdateSchedule(ctx context.Context, projectId string, serverId string) ApiCreateUpdateScheduleRequest
 
 	// CreateUpdateScheduleExecute executes the request
 	//  @return UpdateSchedule
+	// Deprecated
 	CreateUpdateScheduleExecute(r ApiCreateUpdateScheduleRequest) (*UpdateSchedule, error)
 
 	/*
@@ -60,10 +66,13 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param scheduleId update schedule id
 		@return ApiDeleteUpdateScheduleRequest
+
+		Deprecated
 	*/
 	DeleteUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiDeleteUpdateScheduleRequest
 
 	// DeleteUpdateScheduleExecute executes the request
+	// Deprecated
 	DeleteUpdateScheduleExecute(r ApiDeleteUpdateScheduleRequest) error
 
 	/*
@@ -89,10 +98,13 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiDisableServiceResourceRequest
+
+		Deprecated
 	*/
 	DisableServiceResource(ctx context.Context, projectId string, serverId string) ApiDisableServiceResourceRequest
 
 	// DisableServiceResourceExecute executes the request
+	// Deprecated
 	DisableServiceResourceExecute(r ApiDisableServiceResourceRequest) error
 
 	/*
@@ -118,10 +130,13 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiEnableServiceResourceRequest
+
+		Deprecated
 	*/
 	EnableServiceResource(ctx context.Context, projectId string, serverId string) ApiEnableServiceResourceRequest
 
 	// EnableServiceResourceExecute executes the request
+	// Deprecated
 	EnableServiceResourceExecute(r ApiEnableServiceResourceRequest) error
 
 	/*
@@ -131,11 +146,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiGetServiceResourceRequest
+
+		Deprecated
 	*/
 	GetServiceResource(ctx context.Context, projectId string, serverId string) ApiGetServiceResourceRequest
 
 	// GetServiceResourceExecute executes the request
 	//  @return GetUpdateServiceResponse
+	// Deprecated
 	GetServiceResourceExecute(r ApiGetServiceResourceRequest) (*GetUpdateServiceResponse, error)
 
 	/*
@@ -146,11 +164,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param updateId id of the update
 		@return ApiGetUpdateRequest
+
+		Deprecated
 	*/
 	GetUpdate(ctx context.Context, projectId string, serverId string, updateId string) ApiGetUpdateRequest
 
 	// GetUpdateExecute executes the request
 	//  @return Update
+	// Deprecated
 	GetUpdateExecute(r ApiGetUpdateRequest) (*Update, error)
 
 	/*
@@ -161,11 +182,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param scheduleId update schedule id
 		@return ApiGetUpdateScheduleRequest
+
+		Deprecated
 	*/
 	GetUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiGetUpdateScheduleRequest
 
 	// GetUpdateScheduleExecute executes the request
 	//  @return UpdateSchedule
+	// Deprecated
 	GetUpdateScheduleExecute(r ApiGetUpdateScheduleRequest) (*UpdateSchedule, error)
 
 	/*
@@ -174,11 +198,14 @@ type DefaultAPI interface {
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param projectId project id
 		@return ApiListUpdatePoliciesRequest
+
+		Deprecated
 	*/
 	ListUpdatePolicies(ctx context.Context, projectId string) ApiListUpdatePoliciesRequest
 
 	// ListUpdatePoliciesExecute executes the request
 	//  @return GetUpdatePoliciesResponse
+	// Deprecated
 	ListUpdatePoliciesExecute(r ApiListUpdatePoliciesRequest) (*GetUpdatePoliciesResponse, error)
 
 	/*
@@ -188,11 +215,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiListUpdateSchedulesRequest
+
+		Deprecated
 	*/
 	ListUpdateSchedules(ctx context.Context, projectId string, serverId string) ApiListUpdateSchedulesRequest
 
 	// ListUpdateSchedulesExecute executes the request
 	//  @return GetUpdateSchedulesResponse
+	// Deprecated
 	ListUpdateSchedulesExecute(r ApiListUpdateSchedulesRequest) (*GetUpdateSchedulesResponse, error)
 
 	/*
@@ -202,11 +232,14 @@ type DefaultAPI interface {
 		@param projectId project id
 		@param serverId server id
 		@return ApiListUpdatesRequest
+
+		Deprecated
 	*/
 	ListUpdates(ctx context.Context, projectId string, serverId string) ApiListUpdatesRequest
 
 	// ListUpdatesExecute executes the request
 	//  @return GetUpdatesListResponse
+	// Deprecated
 	ListUpdatesExecute(r ApiListUpdatesRequest) (*GetUpdatesListResponse, error)
 
 	/*
@@ -217,11 +250,14 @@ type DefaultAPI interface {
 		@param serverId server id
 		@param scheduleId update schedule id
 		@return ApiUpdateUpdateScheduleRequest
+
+		Deprecated
 	*/
 	UpdateUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiUpdateUpdateScheduleRequest
 
 	// UpdateUpdateScheduleExecute executes the request
 	//  @return UpdateSchedule
+	// Deprecated
 	UpdateUpdateScheduleExecute(r ApiUpdateUpdateScheduleRequest) (*UpdateSchedule, error)
 }
 
@@ -252,6 +288,8 @@ CreateUpdate create update
 	@param projectId project id
 	@param serverId server id
 	@return ApiCreateUpdateRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateUpdate(ctx context.Context, projectId string, serverId string) ApiCreateUpdateRequest {
 	return ApiCreateUpdateRequest{
@@ -265,6 +303,8 @@ func (a *DefaultAPIService) CreateUpdate(ctx context.Context, projectId string, 
 // Execute executes the request
 //
 //	@return Update
+//
+// Deprecated
 func (a *DefaultAPIService) CreateUpdateExecute(r ApiCreateUpdateRequest) (*Update, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -377,6 +417,8 @@ CreateUpdateSchedule create update schedule
 	@param projectId project id
 	@param serverId server id
 	@return ApiCreateUpdateScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) CreateUpdateSchedule(ctx context.Context, projectId string, serverId string) ApiCreateUpdateScheduleRequest {
 	return ApiCreateUpdateScheduleRequest{
@@ -390,6 +432,8 @@ func (a *DefaultAPIService) CreateUpdateSchedule(ctx context.Context, projectId 
 // Execute executes the request
 //
 //	@return UpdateSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) CreateUpdateScheduleExecute(r ApiCreateUpdateScheduleRequest) (*UpdateSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
@@ -498,6 +542,8 @@ DeleteUpdateSchedule delete update schedule
 	@param serverId server id
 	@param scheduleId update schedule id
 	@return ApiDeleteUpdateScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DeleteUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiDeleteUpdateScheduleRequest {
 	return ApiDeleteUpdateScheduleRequest{
@@ -510,6 +556,7 @@ func (a *DefaultAPIService) DeleteUpdateSchedule(ctx context.Context, projectId 
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DeleteUpdateScheduleExecute(r ApiDeleteUpdateScheduleRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -711,6 +758,8 @@ DisableServiceResource disable update service
 	@param projectId project id
 	@param serverId server id
 	@return ApiDisableServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) DisableServiceResource(ctx context.Context, projectId string, serverId string) ApiDisableServiceResourceRequest {
 	return ApiDisableServiceResourceRequest{
@@ -722,6 +771,7 @@ func (a *DefaultAPIService) DisableServiceResource(ctx context.Context, projectI
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) DisableServiceResourceExecute(r ApiDisableServiceResourceRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodDelete
@@ -936,6 +986,8 @@ EnableServiceResource enable update service
 	@param projectId project id
 	@param serverId server id
 	@return ApiEnableServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) EnableServiceResource(ctx context.Context, projectId string, serverId string) ApiEnableServiceResourceRequest {
 	return ApiEnableServiceResourceRequest{
@@ -947,6 +999,7 @@ func (a *DefaultAPIService) EnableServiceResource(ctx context.Context, projectId
 }
 
 // Execute executes the request
+// Deprecated
 func (a *DefaultAPIService) EnableServiceResourceExecute(r ApiEnableServiceResourceRequest) error {
 	var (
 		localVarHTTPMethod = http.MethodPost
@@ -1042,6 +1095,8 @@ GetServiceResource get update service details
 	@param projectId project id
 	@param serverId server id
 	@return ApiGetServiceResourceRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetServiceResource(ctx context.Context, projectId string, serverId string) ApiGetServiceResourceRequest {
 	return ApiGetServiceResourceRequest{
@@ -1055,6 +1110,8 @@ func (a *DefaultAPIService) GetServiceResource(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return GetUpdateServiceResponse
+//
+// Deprecated
 func (a *DefaultAPIService) GetServiceResourceExecute(r ApiGetServiceResourceRequest) (*GetUpdateServiceResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1161,6 +1218,8 @@ GetUpdate get update
 	@param serverId server id
 	@param updateId id of the update
 	@return ApiGetUpdateRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetUpdate(ctx context.Context, projectId string, serverId string, updateId string) ApiGetUpdateRequest {
 	return ApiGetUpdateRequest{
@@ -1175,6 +1234,8 @@ func (a *DefaultAPIService) GetUpdate(ctx context.Context, projectId string, ser
 // Execute executes the request
 //
 //	@return Update
+//
+// Deprecated
 func (a *DefaultAPIService) GetUpdateExecute(r ApiGetUpdateRequest) (*Update, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1282,6 +1343,8 @@ GetUpdateSchedule get single update schedule details
 	@param serverId server id
 	@param scheduleId update schedule id
 	@return ApiGetUpdateScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) GetUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiGetUpdateScheduleRequest {
 	return ApiGetUpdateScheduleRequest{
@@ -1296,6 +1359,8 @@ func (a *DefaultAPIService) GetUpdateSchedule(ctx context.Context, projectId str
 // Execute executes the request
 //
 //	@return UpdateSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) GetUpdateScheduleExecute(r ApiGetUpdateScheduleRequest) (*UpdateSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1399,6 +1464,8 @@ ListUpdatePolicies get list of update policies
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectId project id
 	@return ApiListUpdatePoliciesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListUpdatePolicies(ctx context.Context, projectId string) ApiListUpdatePoliciesRequest {
 	return ApiListUpdatePoliciesRequest{
@@ -1411,6 +1478,8 @@ func (a *DefaultAPIService) ListUpdatePolicies(ctx context.Context, projectId st
 // Execute executes the request
 //
 //	@return GetUpdatePoliciesResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListUpdatePoliciesExecute(r ApiListUpdatePoliciesRequest) (*GetUpdatePoliciesResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1514,6 +1583,8 @@ ListUpdateSchedules get list of update schedules
 	@param projectId project id
 	@param serverId server id
 	@return ApiListUpdateSchedulesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListUpdateSchedules(ctx context.Context, projectId string, serverId string) ApiListUpdateSchedulesRequest {
 	return ApiListUpdateSchedulesRequest{
@@ -1527,6 +1598,8 @@ func (a *DefaultAPIService) ListUpdateSchedules(ctx context.Context, projectId s
 // Execute executes the request
 //
 //	@return GetUpdateSchedulesResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListUpdateSchedulesExecute(r ApiListUpdateSchedulesRequest) (*GetUpdateSchedulesResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1631,6 +1704,8 @@ ListUpdates get list of updates
 	@param projectId project id
 	@param serverId server id
 	@return ApiListUpdatesRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) ListUpdates(ctx context.Context, projectId string, serverId string) ApiListUpdatesRequest {
 	return ApiListUpdatesRequest{
@@ -1644,6 +1719,8 @@ func (a *DefaultAPIService) ListUpdates(ctx context.Context, projectId string, s
 // Execute executes the request
 //
 //	@return GetUpdatesListResponse
+//
+// Deprecated
 func (a *DefaultAPIService) ListUpdatesExecute(r ApiListUpdatesRequest) (*GetUpdatesListResponse, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
@@ -1756,6 +1833,8 @@ UpdateUpdateSchedule update update schedule
 	@param serverId server id
 	@param scheduleId update schedule id
 	@return ApiUpdateUpdateScheduleRequest
+
+Deprecated
 */
 func (a *DefaultAPIService) UpdateUpdateSchedule(ctx context.Context, projectId string, serverId string, scheduleId string) ApiUpdateUpdateScheduleRequest {
 	return ApiUpdateUpdateScheduleRequest{
@@ -1770,6 +1849,8 @@ func (a *DefaultAPIService) UpdateUpdateSchedule(ctx context.Context, projectId 
 // Execute executes the request
 //
 //	@return UpdateSchedule
+//
+// Deprecated
 func (a *DefaultAPIService) UpdateUpdateScheduleExecute(r ApiUpdateUpdateScheduleRequest) (*UpdateSchedule, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
