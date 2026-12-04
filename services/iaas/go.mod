@@ -4,8 +4,8 @@ go 1.25
 
 require (
 	github.com/google/go-cmp v0.7.0
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1
-	github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.0
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
+	github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.1
 )
 
 require (
