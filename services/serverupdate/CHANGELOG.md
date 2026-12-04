@@ -1,3 +1,6 @@
+## v1.7.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
 ## v1.7.0
 - `v1api`:
   - **Deprecation:** `v1api` is deprecated. Please use instead `v2api`.

@@ -1,3 +1,6 @@
+## v1.23.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
 ## v1.23.0
 - `v1api`:
   - **Feature:** Add fields `Custom404ErrorResponse` and `DefaultRootObject` to models `Config`, `ConfigPatch` and `CreateDistributionPayload`
