@@ -4,7 +4,7 @@ go 1.25.9
 
 // This is not needed in production. This is only here to point the golangci linter to the local versions instead of the last release on GitHub.
 replace (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1 => ../../core
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2 => ../../core
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0 => ../../services/authorization
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1 => ../../services/automation
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3 => ../../services/cost
@@ -44,7 +44,7 @@ replace (
 )
 
 require (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3

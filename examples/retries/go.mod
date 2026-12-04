@@ -6,7 +6,7 @@ go 1.25
 replace github.com/stackitcloud/stackit-sdk-go/services/objectstorage => ../../services/objectstorage
 
 require (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
 	github.com/stackitcloud/stackit-sdk-go/services/objectstorage v1.12.0
 )
 
