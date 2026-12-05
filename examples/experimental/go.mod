@@ -10,9 +10,9 @@ replace (
 )
 
 require (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1
-	github.com/stackitcloud/stackit-sdk-go/services/albwaf v0.13.4
-	github.com/stackitcloud/stackit-sdk-go/services/automation v0.1.1
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
+	github.com/stackitcloud/stackit-sdk-go/services/albwaf v0.13.6
+	github.com/stackitcloud/stackit-sdk-go/services/automation v0.3.0
 )
 
 require (
