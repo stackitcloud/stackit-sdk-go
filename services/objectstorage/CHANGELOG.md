@@ -1,3 +1,6 @@
+## v1.14.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
 ## v1.14.0
 - `v1api`:
   - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model struct
