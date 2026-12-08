@@ -1,3 +1,6 @@
+## v0.13.8
+- **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
 ## v0.13.7
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
 

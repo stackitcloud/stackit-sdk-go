@@ -4,21 +4,29 @@
   - [v0.27.2](core/CHANGELOG.md#v0272)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `alb`:
+  - [v0.20.3](services/alb/CHANGELOG.md#v0203)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.20.2](services/alb/CHANGELOG.md#v0202)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.20.1](services/alb/CHANGELOG.md#v0201)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `albwaf`:
+  - [v0.13.8](services/albwaf/CHANGELOG.md#v0138)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.13.7](services/albwaf/CHANGELOG.md#v0137)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.13.6](services/albwaf/CHANGELOG.md#v0136)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `authorization`:
+  - [v0.16.3](services/authorization/CHANGELOG.md#v0163)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.16.2](services/authorization/CHANGELOG.md#v0162)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.16.1](services/authorization/CHANGELOG.md#v0161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `automation`:
+  - [v0.3.2](services/automation/CHANGELOG.md#v032)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.3.1](services/automation/CHANGELOG.md#v031)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.3.0](services/automation/CHANGELOG.md#v030)
@@ -27,6 +35,8 @@
   - [v0.2.2](services/automation/CHANGELOG.md#v022)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `cdn`:
+  - [v1.23.2](services/cdn/CHANGELOG.md#v1232)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.23.1](services/cdn/CHANGELOG.md#v1231)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.23.0](services/cdn/CHANGELOG.md#v1230)
@@ -35,21 +45,29 @@
   - [v1.22.1](services/cdn/CHANGELOG.md#v1221)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `certificates`:
+  - [v1.10.3](services/certificates/CHANGELOG.md#v1103)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.10.2](services/certificates/CHANGELOG.md#v1102)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.10.1](services/certificates/CHANGELOG.md#v1101)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `cost`:
+  - [v0.5.6](services/cost/CHANGELOG.md#v056)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.5.5](services/cost/CHANGELOG.md#v055)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.5.4](services/cost/CHANGELOG.md#v054)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `dns`:
+  - [v0.26.3](services/dns/CHANGELOG.md#v0263)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.26.2](services/dns/CHANGELOG.md#v0262)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.26.1](services/dns/CHANGELOG.md#v0261)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `dremio`:
+  - [v0.8.3](services/dremio/CHANGELOG.md#v083)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.8.2](services/dremio/CHANGELOG.md#v082)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.8.1](services/dremio/CHANGELOG.md#v081)
@@ -58,21 +76,34 @@
     - `v1betaapi`:
       - **Breaking Change:** Switch from regional to global API server URL
 - `edge`:
+  - [v0.14.3](services/edge/CHANGELOG.md#v0143)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.14.2](services/edge/CHANGELOG.md#v0142)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.14.1](services/edge/CHANGELOG.md#v0141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `functions`:
+  - [v0.2.3](services/functions/CHANGELOG.md#v023)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.2.2](services/functions/CHANGELOG.md#v022)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.2.1](services/functions/CHANGELOG.md#v021)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `git`:
+  - [v0.16.3](services/git/CHANGELOG.md#v0163)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.16.2](services/git/CHANGELOG.md#v0162)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.16.1](services/git/CHANGELOG.md#v0161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `iaas`:
+  - [v1.16.3](services/iaas/CHANGELOG.md#v1163)
+    - `v1api`:
+      - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+    - `v2api`:
+      - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+    - `v2beta1api`:
+      - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.16.2](services/iaas/CHANGELOG.md#v1162)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.16.1](services/iaas/CHANGELOG.md#v1161)
@@ -95,21 +126,29 @@
       - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
       - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
 - `intake`:
+  - [v0.12.3](services/intake/CHANGELOG.md#v0123)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.12.2](services/intake/CHANGELOG.md#v0122)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.12.1](services/intake/CHANGELOG.md#v0121)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `kms`:
+  - [v1.14.3](services/kms/CHANGELOG.md#v1143)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.14.2](services/kms/CHANGELOG.md#v1142)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.14.1](services/kms/CHANGELOG.md#v1141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `lbiplists`:
+  - [v0.1.3](services/lbiplists/CHANGELOG.md#v013)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.1.2](services/lbiplists/CHANGELOG.md#v012)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.1.1](services/lbiplists/CHANGELOG.md#v011)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `loadbalancer`:
+  - [v1.17.3](services/loadbalancer/CHANGELOG.md#v1173)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.17.2](services/loadbalancer/CHANGELOG.md#v1172)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.17.1](services/loadbalancer/CHANGELOG.md#v1171)
@@ -120,6 +159,8 @@
   - [v1.6.1](services/logme/CHANGELOG.md#v161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `logs`:
+  - [v0.13.3](services/logs/CHANGELOG.md#v0133)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.13.2](services/logs/CHANGELOG.md#v0132)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.13.1](services/logs/CHANGELOG.md#v0131)
@@ -133,21 +174,29 @@
   - [v1.4.1](services/mariadb/CHANGELOG.md#v141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `modelexperiments`:
+  - [v0.3.5](services/modelexperiments/CHANGELOG.md#v035)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.3.4](services/modelexperiments/CHANGELOG.md#v034)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.3.3](services/modelexperiments/CHANGELOG.md#v033)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `modelserving`:
+  - [v0.14.3](services/modelserving/CHANGELOG.md#v0143)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.14.2](services/modelserving/CHANGELOG.md#v0142)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.14.1](services/modelserving/CHANGELOG.md#v0141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `mongodbflex`:
+  - [v1.14.3](services/mongodbflex/CHANGELOG.md#v1143)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.14.2](services/mongodbflex/CHANGELOG.md#v1142)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.14.1](services/mongodbflex/CHANGELOG.md#v1141)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `objectstorage`:
+  - [v1.14.2](services/objectstorage/CHANGELOG.md#v1142)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.14.1](services/objectstorage/CHANGELOG.md#v1141)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.14.0](services/objectstorage/CHANGELOG.md#v1140)
@@ -158,6 +207,8 @@
   - [v1.13.1](services/objectstorage/CHANGELOG.md#v1131)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `observability`:
+  - [v0.26.3](services/observability/CHANGELOG.md#v0263)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.26.2](services/observability/CHANGELOG.md#v0262)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.26.1](services/observability/CHANGELOG.md#v0261)
@@ -168,6 +219,8 @@
   - [v1.5.1](services/opensearch/CHANGELOG.md#v151)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `postgresflex`:
+  - [v1.16.3](services/postgresflex/CHANGELOG.md#v1163)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.16.2](services/postgresflex/CHANGELOG.md#v1162)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.16.1](services/postgresflex/CHANGELOG.md#v1161)
@@ -183,6 +236,8 @@
   - [v1.6.1](services/redis/CHANGELOG.md#v161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `registry`:
+  - [v0.3.3](services/registry/CHANGELOG.md#v033)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.3.2](services/registry/CHANGELOG.md#v032)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.3.1](services/registry/CHANGELOG.md#v031)
@@ -191,11 +246,15 @@
     - **Bugfix:** Waiter `DeleteArtifactoryWaitHandler` allow hard delete on ERROR state
     - **Feature:** Add `ErrorDescription` information to `CreateArtifactoryWaitHandler` and `UpdateArtifactoryWaitHandler`
 - `resourcemanager`:
+  - [v0.28.3](services/resourcemanager/CHANGELOG.md#v0283)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.28.2](services/resourcemanager/CHANGELOG.md#v0282)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.28.1](services/resourcemanager/CHANGELOG.md#v0281)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `runcommand`:
+  - [v1.12.2](services/runcommand/CHANGELOG.md#v1122)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.12.1](services/runcommand/CHANGELOG.md#v1121)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.12.0](services/runcommand/CHANGELOG.md#v1120)
@@ -209,6 +268,8 @@
   - [v1.11.1](services/runcommand/CHANGELOG.md#v1111)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sca`:
+  - [v0.4.3](services/sca/CHANGELOG.md#v043)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.4.2](services/sca/CHANGELOG.md#v042)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.4.1](services/sca/CHANGELOG.md#v041)
@@ -218,11 +279,15 @@
   - [v0.3.0](services/sca/CHANGELOG.md#v030)
     - `v1alphaapi`: Align package to latest API specification
 - `scf`:
+  - [v0.11.3](services/scf/CHANGELOG.md#v0113)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.11.2](services/scf/CHANGELOG.md#v0112)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.11.1](services/scf/CHANGELOG.md#v0111)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `secretsmanager`:
+  - [v0.21.3](services/secretsmanager/CHANGELOG.md#v0213)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.21.2](services/secretsmanager/CHANGELOG.md#v0212)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.21.1](services/secretsmanager/CHANGELOG.md#v0211)
@@ -231,6 +296,8 @@
     - `v1api`:
       - **Breaking Change:** Change type of `SecretIdNumUses` in `Approle`, `CreateApprolePayload` and `UpdateApprolePayload`, `NumUses` and `Version` in `ApproleSecret` and `SecretCount` in `Instance` from `int32` to `int64`; the `secretIdVersion` parameter of `GetApproleSecretId`, `UpdateApproleSecretId` and `DeleteApproleSecretId` is now `int64` as well
 - `serverbackup`:
+  - [v1.9.2](services/serverbackup/CHANGELOG.md#v192)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.9.1](services/serverbackup/CHANGELOG.md#v191)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.9.0](services/serverbackup/CHANGELOG.md#v190)
@@ -239,6 +306,8 @@
   - [v1.8.1](services/serverbackup/CHANGELOG.md#v181)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serverupdate`:
+  - [v1.7.2](services/serverupdate/CHANGELOG.md#v172)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.7.1](services/serverupdate/CHANGELOG.md#v171)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.7.0](services/serverupdate/CHANGELOG.md#v170)
@@ -247,31 +316,43 @@
   - [v1.6.1](services/serverupdate/CHANGELOG.md#v161)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serviceaccount`:
+  - [v0.22.3](services/serviceaccount/CHANGELOG.md#v0223)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.22.2](services/serviceaccount/CHANGELOG.md#v0222)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.22.1](services/serviceaccount/CHANGELOG.md#v0221)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `serviceenablement`:
+  - [v1.8.3](services/serviceenablement/CHANGELOG.md#v183)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.8.2](services/serviceenablement/CHANGELOG.md#v182)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.8.1](services/serviceenablement/CHANGELOG.md#v181)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sfs`:
+  - [v0.13.4](services/sfs/CHANGELOG.md#v0134)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.13.3](services/sfs/CHANGELOG.md#v0133)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.13.2](services/sfs/CHANGELOG.md#v0132)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `ske`:
+  - [v1.23.3](services/ske/CHANGELOG.md#v1233)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.23.2](services/ske/CHANGELOG.md#v1232)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.23.1](services/ske/CHANGELOG.md#v1231)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sqlserverflex`:
+  - [v1.20.3](services/sqlserverflex/CHANGELOG.md#v1203)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.20.2](services/sqlserverflex/CHANGELOG.md#v1202)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.20.1](services/sqlserverflex/CHANGELOG.md#v1201)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `stackitmarketplace`:
+  - [v1.20.2](services/stackitmarketplace/CHANGELOG.md#v1202)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v1.20.1](services/stackitmarketplace/CHANGELOG.md#v1201)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v1.20.0](services/stackitmarketplace/CHANGELOG.md#v1200)
@@ -280,6 +361,8 @@
   - [v1.19.1](services/stackitmarketplace/CHANGELOG.md#v1191)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `telemetrylink`:
+  - [v0.7.3](services/telemetrylink/CHANGELOG.md#v073)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.7.2](services/telemetrylink/CHANGELOG.md#v072)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.7.1](services/telemetrylink/CHANGELOG.md#v071)
@@ -291,6 +374,8 @@
       - **Feature:** Add optional `ResourceLabels` field to `CreateOrUpdateOrganizationTelemetryLinkPayload`, `CreateOrUpdateFolderTelemetryLinkPayload`, `CreateOrUpdateProjectTelemetryLinkPayload`, `PartialUpdateOrganizationTelemetryLinkPayload`, `PartialUpdateFolderTelemetryLinkPayload`, `PartialUpdateProjectTelemetryLinkPayload` and `TelemetryLinkResponse`
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.0` to `v0.27.1`
 - `telemetryrouter`:
+  - [v0.7.3](services/telemetryrouter/CHANGELOG.md#v073)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.7.2](services/telemetryrouter/CHANGELOG.md#v072)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.7.1](services/telemetryrouter/CHANGELOG.md#v071)
@@ -307,6 +392,8 @@
       - **Breaking change:** Add regex validation to the `Bucket` and `Endpoint` fields of `DestinationConfigS3`: `Bucket` may only contain lowercase letters, digits and hyphens, `Endpoint` must be non-empty and must not contain control characters
       - **Breaking change:** Add regex validation to the `Id` and `Secret` fields of `DestinationConfigS3AccessKey`, which now must be non-empty and must not contain control characters
 - `ufw`:
+  - [v0.3.3](services/ufw/CHANGELOG.md#v033)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.3.2](services/ufw/CHANGELOG.md#v032)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.3.1](services/ufw/CHANGELOG.md#v031)
@@ -320,6 +407,8 @@
   - [v0.4.1](services/valkey/CHANGELOG.md#v041)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `vpn`:
+  - [v0.16.3](services/vpn/CHANGELOG.md#v0163)
+    - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.16.2](services/vpn/CHANGELOG.md#v0162)
     - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
   - [v0.16.1](services/vpn/CHANGELOG.md#v0161)
