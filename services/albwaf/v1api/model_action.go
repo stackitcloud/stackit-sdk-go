@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// Action The protective stance action. ACTION_DENY forces a 403 status response code.
+// Action The disruptive action the WAF applies when the rule matches. One of:   * `ACTION_DENY`  - block the request and return HTTP 403 to the client. Request processing stops; no subsequent WAF rule or upstream backend is reached.   * `ACTION_PASS`  - allow the request to continue through the remaining WAF rule chain. This rule's match is still recorded (see `log`) but no block is issued; later rules may still deny the request.   * `ACTION_ALLOW` - whitelist the request: skip all remaining WAF custom rules and forward it to the upstream backend as-is. Use sparingly - this bypasses every downstream protection.
 type Action string
 
 // List of Action
