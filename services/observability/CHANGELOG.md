@@ -1,3 +1,8 @@
+## v0.27.0
+- `v2alphaapi`:
+  - **New:** New package which can be used for communication with the observability v2 alpha API
+  - **Feature:** Add wait handlers `CreateInstanceWaitHandler`, `PartialUpdateInstanceWaitHandler`, `DeleteInstanceWaitHandler`, `CreateScrapeConfigWaitHandler` and `DeleteScrapeConfigWaitHandler`
+
 ## v0.26.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 

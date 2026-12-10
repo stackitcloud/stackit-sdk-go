@@ -207,6 +207,10 @@
   - [v1.13.1](services/objectstorage/CHANGELOG.md#v1131)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `observability`:
+  - [v0.27.0](services/observability/CHANGELOG.md#v0270)
+    - `v2alphaapi`:
+      - **New:** New package which can be used for communication with the observability v2 alpha API
+      - **Feature:** Add wait handlers `CreateInstanceWaitHandler`, `PartialUpdateInstanceWaitHandler`, `DeleteInstanceWaitHandler`, `CreateScrapeConfigWaitHandler` and `DeleteScrapeConfigWaitHandler`
   - [v0.26.3](services/observability/CHANGELOG.md#v0263)
     - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.26.2](services/observability/CHANGELOG.md#v0262)
