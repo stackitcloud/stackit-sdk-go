@@ -18,9 +18,13 @@ jobs:
           ssh-key: ${{ secrets.SSH_KEY }}
           persist-credentials: true # update-service-tags.sh needs checkout credentials to push tags.
       
-      - name: Push tag for each updated package
+      - name: Configure git
         run: |
           git config --global user.name "SDK Releaser Bot"
           git config --global user.email "noreply@stackit.de"
 
-          scripts/update-service-tags.sh
+      - name: Push tag for each updated service module
+        run: scripts/update-service-tags.sh
+      
+      - name: Push tag for global release
+        run: scripts/update-release-git-tag.sh
