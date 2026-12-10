@@ -19,10 +19,12 @@ var _ MappedNullable = &HttpHealthChecks{}
 
 // HttpHealthChecks Options for the HTTP health checking.
 type HttpHealthChecks struct {
+	// If true, each HTTP health check probe opens a new TCP connection instead of reusing an existing one. Defaults to false (connections are reused across consecutive probes).
+	DisableConnectionReuse *bool `json:"disableConnectionReuse,omitempty"`
 	// List of HTTP status codes that indicate a healthy response
 	OkStatuses []string `json:"okStatuses,omitempty"`
 	// Path to send the health check request to
-	Path                 *string    `json:"path,omitempty"`
+	Path                 *string    `json:"path,omitempty" validate:"regexp=^(?:/[a-zA-Z0-9\\-._]+)*_/?$"`
 	Tls                  *TlsConfig `json:"tls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -44,6 +46,38 @@ func NewHttpHealthChecks() *HttpHealthChecks {
 func NewHttpHealthChecksWithDefaults() *HttpHealthChecks {
 	this := HttpHealthChecks{}
 	return &this
+}
+
+// GetDisableConnectionReuse returns the DisableConnectionReuse field value if set, zero value otherwise.
+func (o *HttpHealthChecks) GetDisableConnectionReuse() bool {
+	if o == nil || IsNil(o.DisableConnectionReuse) {
+		var ret bool
+		return ret
+	}
+	return *o.DisableConnectionReuse
+}
+
+// GetDisableConnectionReuseOk returns a tuple with the DisableConnectionReuse field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HttpHealthChecks) GetDisableConnectionReuseOk() (*bool, bool) {
+	if o == nil || IsNil(o.DisableConnectionReuse) {
+		return nil, false
+	}
+	return o.DisableConnectionReuse, true
+}
+
+// HasDisableConnectionReuse returns a boolean if a field has been set.
+func (o *HttpHealthChecks) HasDisableConnectionReuse() bool {
+	if o != nil && !IsNil(o.DisableConnectionReuse) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisableConnectionReuse gets a reference to the given bool and assigns it to the DisableConnectionReuse field.
+func (o *HttpHealthChecks) SetDisableConnectionReuse(v bool) {
+	o.DisableConnectionReuse = &v
 }
 
 // GetOkStatuses returns the OkStatuses field value if set, zero value otherwise.
@@ -152,6 +186,9 @@ func (o HttpHealthChecks) MarshalJSON() ([]byte, error) {
 
 func (o HttpHealthChecks) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DisableConnectionReuse) {
+		toSerialize["disableConnectionReuse"] = o.DisableConnectionReuse
+	}
 	if !IsNil(o.OkStatuses) {
 		toSerialize["okStatuses"] = o.OkStatuses
 	}
@@ -183,6 +220,7 @@ func (o *HttpHealthChecks) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "disableConnectionReuse")
 		delete(additionalProperties, "okStatuses")
 		delete(additionalProperties, "path")
 		delete(additionalProperties, "tls")
