@@ -1,4 +1,4 @@
-## Release (2026-MM-DD)
+## Release (2026-12-10)
 
 - `core`:
   - [v0.27.2](core/CHANGELOG.md#v0272)
