@@ -1,3 +1,16 @@
+## v1.9.2
+- **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
+## v1.9.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
+## v1.9.0
+- `v1api`:
+  - **Deprecated:** `v1api` is deprecated, use instead `v2api`
+
+## v1.8.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.8.0
 - **Breaking change:** Removal of deprecated compatibility layer previously found in the root of the SDK module
 

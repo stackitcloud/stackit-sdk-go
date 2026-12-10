@@ -1,3 +1,18 @@
+## v1.14.2
+- **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
+## v1.14.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
+## v1.14.0
+- `v1api`:
+  - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model struct
+- `v2api`:
+  - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model struct
+
+## v1.13.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v1.13.0
 - `v1api`:
   - **Deprecation:** The `v1api` is deprecated and is planned to retire in one year. Use the regional v2 api.

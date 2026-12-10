@@ -1,3 +1,12 @@
+## v0.13.4
+- **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
+## v0.13.3
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
+## v0.13.2
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
 ## v0.13.1
 - `v1api`:
   - **Improvement:** Increase default timeout to 30 minutes for `CreateResourcePoolWaitHandler`,  `UpdateResourcePoolWaitHandler` and `DeleteResourcePoolWaitHandler`

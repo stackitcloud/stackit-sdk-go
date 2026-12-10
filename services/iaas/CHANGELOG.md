@@ -1,3 +1,35 @@
+## v1.16.3
+- `v1api`:
+  - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+- `v2api`:
+  - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+- `v2beta1api`:
+  - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
+## v1.16.2
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
+## v1.16.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
+## v1.16.0
+- **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.26.1` to `v0.28.0`
+- `v1api`:
+  - **Feature:** Add `Encrypted` field in `CreateSnapshotPayload` and `Snapshot` model
+  - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+- `v2api`:
+  - **Feature:** Add `Encrypted` field in `CreateSnapshotPayload` and `Snapshot` model
+  - **Feature:** Add `DestinationPrefixList` model
+  - **Feature:** Add `DestinationPrefixListType` enum
+  - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
+  - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+- `v2beta1api`:
+  - **Feature:** Add `Encrypted` field in `V2beta1CreateSnapshotPayload` and `Snapshot` model
+  - **Feature:** Add `DestinationPrefixList` model
+  - **Feature:** Add `DestinationPrefixListType` enum
+  - **Feature:** Add `DestinationPrefixList` field to oneOf model `RouteDestination`
+  - **Feature:** Add `VmMonitoring` field in `ServerAgent` model
+
 ## v1.15.1
 - **Bugfix:** Waiter `ResizeServerWaitHandler` continued waiting when server is inactive
 

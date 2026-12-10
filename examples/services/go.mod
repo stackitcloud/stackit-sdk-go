@@ -4,7 +4,7 @@ go 1.25.9
 
 // This is not needed in production. This is only here to point the golangci linter to the local versions instead of the last release on GitHub.
 replace (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1 => ../../core
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2 => ../../core
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0 => ../../services/authorization
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1 => ../../services/automation
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3 => ../../services/cost
@@ -36,7 +36,7 @@ replace (
 	github.com/stackitcloud/stackit-sdk-go/services/sfs v0.13.1 => ../../services/sfs
 	github.com/stackitcloud/stackit-sdk-go/services/ske v1.22.0 => ../../services/ske
 	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.19.0 => ../../services/sqlserverflex
-	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.6.0 => ../../services/telemetrylink
+	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.7.0 => ../../services/telemetrylink
 	github.com/stackitcloud/stackit-sdk-go/services/telemetryrouter v0.6.1 => ../../services/telemetryrouter
 	github.com/stackitcloud/stackit-sdk-go/services/ufw v0.2.0 => ../../services/ufw
 	github.com/stackitcloud/stackit-sdk-go/services/valkey v0.4.0 => ../../services/valkey
@@ -44,7 +44,7 @@ replace (
 )
 
 require (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.1
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3
@@ -76,7 +76,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/sfs v0.13.1
 	github.com/stackitcloud/stackit-sdk-go/services/ske v1.22.0
 	github.com/stackitcloud/stackit-sdk-go/services/sqlserverflex v1.19.0
-	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.6.0
+	github.com/stackitcloud/stackit-sdk-go/services/telemetrylink v0.7.0
 	github.com/stackitcloud/stackit-sdk-go/services/telemetryrouter v0.6.1
 	github.com/stackitcloud/stackit-sdk-go/services/ufw v0.2.0
 	github.com/stackitcloud/stackit-sdk-go/services/valkey v0.4.0
@@ -85,6 +85,6 @@ require (
 )
 
 require (
-	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 )

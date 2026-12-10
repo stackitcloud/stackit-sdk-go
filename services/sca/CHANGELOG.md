@@ -1,5 +1,17 @@
-## v0.3.1
-- `v1betaapi`: New package which can be used for communication with the sca v1 beta API
+## v0.4.4
+- `v1betaapi`: Add waiters and examples to v1beta
+
+## v0.4.3
+- **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
+
+## v0.4.2
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
+
+## v0.4.1
+- **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
+
+## v0.4.0
+- `v1betaapi`: Align package to latest API specification
 
 ## v0.3.0
 - `v1alphaapi`: Align package to latest API specification
