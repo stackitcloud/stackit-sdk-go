@@ -28,6 +28,8 @@ type DefaultAPIServiceMock struct {
 	CreateComplianceLockExecuteMock *func(r ApiCreateComplianceLockRequest) (*ComplianceLockResponse, error)
 	// CreateCredentialsGroupExecuteMock can be populated to implement the behavior of the CreateCredentialsGroupExecute function of this mock
 	CreateCredentialsGroupExecuteMock *func(r ApiCreateCredentialsGroupRequest) (*CreateCredentialsGroupResponse, error)
+	// CreateTrustPolicyExecuteMock can be populated to implement the behavior of the CreateTrustPolicyExecute function of this mock
+	CreateTrustPolicyExecuteMock *func(r ApiCreateTrustPolicyRequest) (*TrustPolicyResponse, error)
 	// DeleteAccessKeyExecuteMock can be populated to implement the behavior of the DeleteAccessKeyExecute function of this mock
 	DeleteAccessKeyExecuteMock *func(r ApiDeleteAccessKeyRequest) (*DeleteAccessKeyResponse, error)
 	// DeleteBucketExecuteMock can be populated to implement the behavior of the DeleteBucketExecute function of this mock
@@ -38,6 +40,8 @@ type DefaultAPIServiceMock struct {
 	DeleteCredentialsGroupExecuteMock *func(r ApiDeleteCredentialsGroupRequest) (*DeleteCredentialsGroupResponse, error)
 	// DeleteDefaultRetentionExecuteMock can be populated to implement the behavior of the DeleteDefaultRetentionExecute function of this mock
 	DeleteDefaultRetentionExecuteMock *func(r ApiDeleteDefaultRetentionRequest) (*DeleteDefaultRetentionResponse, error)
+	// DeleteTrustPolicyExecuteMock can be populated to implement the behavior of the DeleteTrustPolicyExecute function of this mock
+	DeleteTrustPolicyExecuteMock *func(r ApiDeleteTrustPolicyRequest) (*TrustPolicyResponse, error)
 	// DisableServiceExecuteMock can be populated to implement the behavior of the DisableServiceExecute function of this mock
 	DisableServiceExecuteMock *func(r ApiDisableServiceRequest) (*ProjectStatus, error)
 	// EnableServiceExecuteMock can be populated to implement the behavior of the EnableServiceExecute function of this mock
@@ -52,6 +56,8 @@ type DefaultAPIServiceMock struct {
 	GetDefaultRetentionExecuteMock *func(r ApiGetDefaultRetentionRequest) (*DefaultRetentionResponse, error)
 	// GetServiceStatusExecuteMock can be populated to implement the behavior of the GetServiceStatusExecute function of this mock
 	GetServiceStatusExecuteMock *func(r ApiGetServiceStatusRequest) (*ProjectStatus, error)
+	// GetTrustPolicyExecuteMock can be populated to implement the behavior of the GetTrustPolicyExecute function of this mock
+	GetTrustPolicyExecuteMock *func(r ApiGetTrustPolicyRequest) (*GetTrustPolicyResponse, error)
 	// ListAccessKeysExecuteMock can be populated to implement the behavior of the ListAccessKeysExecute function of this mock
 	ListAccessKeysExecuteMock *func(r ApiListAccessKeysRequest) (*ListAccessKeysResponse, error)
 	// ListBucketsExecuteMock can be populated to implement the behavior of the ListBucketsExecute function of this mock
@@ -62,6 +68,8 @@ type DefaultAPIServiceMock struct {
 	SetDefaultRetentionExecuteMock *func(r ApiSetDefaultRetentionRequest) (*DefaultRetentionResponse, error)
 	// UpdateServiceExecuteMock can be populated to implement the behavior of the UpdateServiceExecute function of this mock
 	UpdateServiceExecuteMock *func(r ApiUpdateServiceRequest) (*ProjectStatus, error)
+	// UpdateTrustPolicyExecuteMock can be populated to implement the behavior of the UpdateTrustPolicyExecute function of this mock
+	UpdateTrustPolicyExecuteMock *func(r ApiUpdateTrustPolicyRequest) (*TrustPolicyResponse, error)
 }
 
 func (a DefaultAPIServiceMock) CreateAccessKey(ctx context.Context, projectId string, region string) ApiCreateAccessKeyRequest {
@@ -139,6 +147,26 @@ func (a DefaultAPIServiceMock) CreateCredentialsGroupExecute(r ApiCreateCredenti
 	}
 
 	return (*a.CreateCredentialsGroupExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) CreateTrustPolicy(ctx context.Context, projectId string, region string, groupId string) ApiCreateTrustPolicyRequest {
+	return ApiCreateTrustPolicyRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		region:     region,
+		groupId:    groupId,
+	}
+}
+
+// CreateTrustPolicyExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateTrustPolicyExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) CreateTrustPolicyExecute(r ApiCreateTrustPolicyRequest) (*TrustPolicyResponse, error) {
+	if a.CreateTrustPolicyExecuteMock == nil {
+		var localVarReturnValue *TrustPolicyResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.CreateTrustPolicyExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) DeleteAccessKey(ctx context.Context, projectId string, region string, keyId string) ApiDeleteAccessKeyRequest {
@@ -238,6 +266,26 @@ func (a DefaultAPIServiceMock) DeleteDefaultRetentionExecute(r ApiDeleteDefaultR
 	}
 
 	return (*a.DeleteDefaultRetentionExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) DeleteTrustPolicy(ctx context.Context, projectId string, region string, groupId string) ApiDeleteTrustPolicyRequest {
+	return ApiDeleteTrustPolicyRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		region:     region,
+		groupId:    groupId,
+	}
+}
+
+// DeleteTrustPolicyExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteTrustPolicyExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) DeleteTrustPolicyExecute(r ApiDeleteTrustPolicyRequest) (*TrustPolicyResponse, error) {
+	if a.DeleteTrustPolicyExecuteMock == nil {
+		var localVarReturnValue *TrustPolicyResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.DeleteTrustPolicyExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) DisableService(ctx context.Context, projectId string, region string) ApiDisableServiceRequest {
@@ -376,6 +424,26 @@ func (a DefaultAPIServiceMock) GetServiceStatusExecute(r ApiGetServiceStatusRequ
 	return (*a.GetServiceStatusExecuteMock)(r)
 }
 
+func (a DefaultAPIServiceMock) GetTrustPolicy(ctx context.Context, projectId string, region string, groupId string) ApiGetTrustPolicyRequest {
+	return ApiGetTrustPolicyRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		region:     region,
+		groupId:    groupId,
+	}
+}
+
+// GetTrustPolicyExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetTrustPolicyExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetTrustPolicyExecute(r ApiGetTrustPolicyRequest) (*GetTrustPolicyResponse, error) {
+	if a.GetTrustPolicyExecuteMock == nil {
+		var localVarReturnValue *GetTrustPolicyResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetTrustPolicyExecuteMock)(r)
+}
+
 func (a DefaultAPIServiceMock) ListAccessKeys(ctx context.Context, projectId string, region string) ApiListAccessKeysRequest {
 	return ApiListAccessKeysRequest{
 		ApiService: a,
@@ -470,4 +538,24 @@ func (a DefaultAPIServiceMock) UpdateServiceExecute(r ApiUpdateServiceRequest) (
 	}
 
 	return (*a.UpdateServiceExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) UpdateTrustPolicy(ctx context.Context, projectId string, region string, groupId string) ApiUpdateTrustPolicyRequest {
+	return ApiUpdateTrustPolicyRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		region:     region,
+		groupId:    groupId,
+	}
+}
+
+// UpdateTrustPolicyExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the UpdateTrustPolicyExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) UpdateTrustPolicyExecute(r ApiUpdateTrustPolicyRequest) (*TrustPolicyResponse, error) {
+	if a.UpdateTrustPolicyExecuteMock == nil {
+		var localVarReturnValue *TrustPolicyResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.UpdateTrustPolicyExecuteMock)(r)
 }
