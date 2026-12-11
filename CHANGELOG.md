@@ -1,5 +1,10 @@
 ## Release (2026-MM-DD)
 
+- `alb`:
+  - [v0.21.0](services/alb/CHANGELOG.md#v0210)
+    - `v2api`:
+      - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
+      - **Improvement:** Update HTTP health-check path validation regex and access-log documentation
 - `automation`:
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
