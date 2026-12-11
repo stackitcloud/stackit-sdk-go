@@ -1,3 +1,6 @@
+## v0.4.0
+- **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
+
 ## v0.3.2
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
