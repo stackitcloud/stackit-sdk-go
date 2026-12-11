@@ -265,7 +265,7 @@ func main() {
 
 	fmt.Printf("Got %d secrets\n", len(secrets.GetSecrets()))
 
-	// Update environment registries with nil to delete existing secrets
+	// Update environment secrets with nil to delete existing secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
 		Secrets: nil,
 	}).Execute()
