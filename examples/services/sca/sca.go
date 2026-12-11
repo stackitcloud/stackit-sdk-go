@@ -128,6 +128,7 @@ func main() {
 
 	fmt.Printf("Number of applications in environment: %d\n", len(listEnvAppsResp.Items))
 
+	// Get application logs
 	logs, err := scaClient.DefaultAPI.GetApplicationLogs(context.Background(), projectID, region, env.GetId(), app.GetId()).
 		Instance(getAppResp.Status.Instances[0].GetName()).
 		Container(getAppResp.Containers[0].GetName()).
@@ -139,6 +140,7 @@ func main() {
 
 	fmt.Printf("Found %d logs for application %q\n", len(logs.GetLogs()), app.GetId())
 
+	// Get application events
 	events, err := scaClient.DefaultAPI.GetApplicationEvents(context.Background(), projectID, region, env.GetId(), app.GetId()).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GetApplicationEvents`: %v\n", err)
@@ -183,6 +185,7 @@ func main() {
 
 	fmt.Printf("Updated application with id %q\n", updateAppResp.GetId())
 
+	// Delete application
 	deleteApplicationResp, err := scaClient.DefaultAPI.DeleteApplication(context.Background(), projectID, region, env.GetId(), app.GetId()).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeleteApplication`: %v\n", err)
@@ -199,6 +202,7 @@ func main() {
 
 	fmt.Printf("Application deleted with id %q\n", app.GetId())
 
+	// Get project overview
 	overview, err := scaClient.DefaultAPI.GetOverview(context.Background(), projectID, region).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GetOverview`: %v\n", err)
@@ -209,6 +213,7 @@ func main() {
 	fmt.Printf("Number of applications in project %q: %d\n", projectID, *overview.GetSummary().ApplicationsTotal)
 	fmt.Printf("Number of running applications in project %q: %d\n", projectID, *overview.GetSummary().ApplicationsRunning)
 
+	// Create/Update environment registries
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentRegistriesPayload(sca.UpdateEnvironmentRegistriesPayload{
 		Registries: []sca.EnvironmentRegistry{{
 			Server:   "index.docker.io",
@@ -221,6 +226,7 @@ func main() {
 		os.Exit(1)
 	}
 
+	// List environment registries
 	registries, err := scaClient.DefaultAPI.ListEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ListEnvironmentRegistries`: %v\n", err)
@@ -229,6 +235,7 @@ func main() {
 
 	fmt.Printf("Got %d registries\n", len(registries.GetRegistries()))
 
+	// Update environment registries with nil to delete existing registries
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentRegistriesPayload(sca.UpdateEnvironmentRegistriesPayload{
 		Registries: nil,
 	}).Execute()
@@ -237,6 +244,7 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Create/Update environment secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
 		Secrets: []sca.EnvironmentSecret{{
 			Key:   "secret-key",
@@ -248,6 +256,7 @@ func main() {
 		os.Exit(1)
 	}
 
+	// List environment secrets
 	secrets, err := scaClient.DefaultAPI.ListEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ListEnvironmentSecrets`: %v\n", err)
@@ -256,6 +265,7 @@ func main() {
 
 	fmt.Printf("Got %d secrets\n", len(secrets.GetSecrets()))
 
+	// Update environment registries with nil to delete existing secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
 		Secrets: nil,
 	}).Execute()
