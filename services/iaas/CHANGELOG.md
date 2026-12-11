@@ -1,3 +1,6 @@
+## v1.16.4
+- **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
+
 ## v1.16.3
 - `v1api`:
   - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
