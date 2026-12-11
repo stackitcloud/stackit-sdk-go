@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/google/uuid"
 	"github.com/stackitcloud/stackit-sdk-go/core/config"
 	sca "github.com/stackitcloud/stackit-sdk-go/services/sca/v1betaapi"
 	"github.com/stackitcloud/stackit-sdk-go/services/sca/v1betaapi/wait"
@@ -24,7 +25,7 @@ func main() {
 	// Create environment
 	// WARNING: Keep in mind that there is no endpoint to delete environments right now.
 	createEnvironmentPayload := sca.CreateEnvironmentPayload{
-		DisplayName: "environment-name",
+		DisplayName: "environment-name-" + uuid.NewString(),
 	}
 	env, err := scaClient.DefaultAPI.CreateEnvironment(context.Background(), projectID, region).
 		CreateEnvironmentPayload(createEnvironmentPayload).Execute()
