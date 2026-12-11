@@ -24,6 +24,7 @@ type VolumeRecoveryPointManagementInput struct {
 	InheritVolumeLabels     *bool                   `json:"inheritVolumeLabels,omitempty"`
 	Kind                    string                  `json:"kind"`
 	RecoveryPointLabels     *map[string]string      `json:"recoveryPointLabels,omitempty"`
+	RecoveryPointName       *string                 `json:"recoveryPointName,omitempty" validate:"regexp=^[A-Za-z0-9]+([ /._-]*[A-Za-z0-9]+)*$"`
 	SnapshotRetentionPolicy SnapshotRetentionPolicy `json:"snapshotRetentionPolicy"`
 	VolumeLabelSelector     *string                 `json:"volumeLabelSelector,omitempty"`
 	AdditionalProperties    map[string]interface{}
@@ -142,6 +143,38 @@ func (o *VolumeRecoveryPointManagementInput) SetRecoveryPointLabels(v map[string
 	o.RecoveryPointLabels = &v
 }
 
+// GetRecoveryPointName returns the RecoveryPointName field value if set, zero value otherwise.
+func (o *VolumeRecoveryPointManagementInput) GetRecoveryPointName() string {
+	if o == nil || IsNil(o.RecoveryPointName) {
+		var ret string
+		return ret
+	}
+	return *o.RecoveryPointName
+}
+
+// GetRecoveryPointNameOk returns a tuple with the RecoveryPointName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VolumeRecoveryPointManagementInput) GetRecoveryPointNameOk() (*string, bool) {
+	if o == nil || IsNil(o.RecoveryPointName) {
+		return nil, false
+	}
+	return o.RecoveryPointName, true
+}
+
+// HasRecoveryPointName returns a boolean if a field has been set.
+func (o *VolumeRecoveryPointManagementInput) HasRecoveryPointName() bool {
+	if o != nil && !IsNil(o.RecoveryPointName) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecoveryPointName gets a reference to the given string and assigns it to the RecoveryPointName field.
+func (o *VolumeRecoveryPointManagementInput) SetRecoveryPointName(v string) {
+	o.RecoveryPointName = &v
+}
+
 // GetSnapshotRetentionPolicy returns the SnapshotRetentionPolicy field value
 func (o *VolumeRecoveryPointManagementInput) GetSnapshotRetentionPolicy() SnapshotRetentionPolicy {
 	if o == nil {
@@ -215,6 +248,9 @@ func (o VolumeRecoveryPointManagementInput) ToMap() (map[string]interface{}, err
 	if !IsNil(o.RecoveryPointLabels) {
 		toSerialize["recoveryPointLabels"] = o.RecoveryPointLabels
 	}
+	if !IsNil(o.RecoveryPointName) {
+		toSerialize["recoveryPointName"] = o.RecoveryPointName
+	}
 	toSerialize["snapshotRetentionPolicy"] = o.SnapshotRetentionPolicy
 	if !IsNil(o.VolumeLabelSelector) {
 		toSerialize["volumeLabelSelector"] = o.VolumeLabelSelector
@@ -266,6 +302,7 @@ func (o *VolumeRecoveryPointManagementInput) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "inheritVolumeLabels")
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "recoveryPointLabels")
+		delete(additionalProperties, "recoveryPointName")
 		delete(additionalProperties, "snapshotRetentionPolicy")
 		delete(additionalProperties, "volumeLabelSelector")
 		o.AdditionalProperties = additionalProperties
