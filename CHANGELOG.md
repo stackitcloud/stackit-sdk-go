@@ -11,6 +11,12 @@
     - `v2api`:
       - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)
         The type now matches `Storage.Size`, which was already `*int64`.
+- `objectstorage`:
+  - [v1.15.0](services/objectstorage/CHANGELOG.md#v1150)
+    - `v1api`:
+      - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+    - `v2api`:
+      - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
 
 ## Release (2026-12-10)
 
