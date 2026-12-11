@@ -1,5 +1,8 @@
 ## Release (2026-MM-DD)
 
+- `automation`:
+  - [v0.4.0](services/automation/CHANGELOG.md#v040)
+    - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
 - `mongodbflex`:
   - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
     - `v2api`:
