@@ -1,3 +1,11 @@
+## Release (2026-MM-DD)
+
+- `mongodbflex`:
+  - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
+    - `v2api`:
+      - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)
+        The type now matches `Storage.Size`, which was already `*int64`.
+
 ## Release (2026-12-10)
 
 - `core`:
