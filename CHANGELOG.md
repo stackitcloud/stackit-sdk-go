@@ -17,6 +17,10 @@
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
     - `v2api`:
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+- `sca`:
+  - [v0.4.4](services/sca/CHANGELOG.md#v044)
+    - `v1betaapi`:
+        - **Feature**: Add waiters and examples to v1beta
 
 ## Release (2026-12-10)
 
