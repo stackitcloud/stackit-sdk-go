@@ -292,8 +292,6 @@
   - [v1.11.1](services/runcommand/CHANGELOG.md#v1111)
     - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 - `sca`:
-  - [v0.4.4](services/sca/CHANGELOG.md#v044)
-    - `v1betaapi`: Add waiters and examples to v1beta
   - [v0.4.3](services/sca/CHANGELOG.md#v043)
     - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
   - [v0.4.2](services/sca/CHANGELOG.md#v042)
