@@ -6,6 +6,10 @@
 - `iaas`:
   - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
+- `lbiplists`:
+  - [v0.1.4](services/lbiplists/CHANGELOG.md#v014)
+    - `v1alphaapi`:
+      - **Improvement:** Update `UploadIPListPayload` documentation with the supported TXT/CSV formats and request rate limit
 - `mongodbflex`:
   - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
     - `v2api`:
