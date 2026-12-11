@@ -67,7 +67,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/rabbitmq v1.5.0
 	github.com/stackitcloud/stackit-sdk-go/services/redis v1.6.0
 	github.com/stackitcloud/stackit-sdk-go/services/registry v0.1.0
-	github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.0
+	github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.3
 	github.com/stackitcloud/stackit-sdk-go/services/runcommand v1.11.0
 	github.com/stackitcloud/stackit-sdk-go/services/sca v0.2.1
 	github.com/stackitcloud/stackit-sdk-go/services/secretsmanager v0.20.0

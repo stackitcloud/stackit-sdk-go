@@ -1,3 +1,23 @@
+## Release (2026-MM-DD)
+
+- `automation`:
+  - [v0.4.0](services/automation/CHANGELOG.md#v040)
+    - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
+- `iaas`:
+  - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
+    - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
+- `mongodbflex`:
+  - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
+    - `v2api`:
+      - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)
+        The type now matches `Storage.Size`, which was already `*int64`.
+- `objectstorage`:
+  - [v1.15.0](services/objectstorage/CHANGELOG.md#v1150)
+    - `v1api`:
+      - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+    - `v2api`:
+      - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+
 ## Release (2026-12-10)
 
 - `core`:

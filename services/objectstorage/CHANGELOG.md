@@ -1,3 +1,9 @@
+## v1.15.0
+- `v1api`:
+  - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+- `v2api`:
+  - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+
 ## v1.14.2
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
