@@ -1,3 +1,8 @@
+## v0.21.0
+- `v2api`:
+  - **Feature:** Add `DisableConnectionReuse` field to `HttpHealthChecks` to control TCP connection reuse for HTTP health probes
+  - **Improvement:** Update `HttpHealthChecks.Path` validation regex and update docs to clarify that access logs require a STACKIT Telemetry Router
+
 ## v0.20.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
