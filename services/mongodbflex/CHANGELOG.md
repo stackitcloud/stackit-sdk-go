@@ -1,3 +1,8 @@
+## v1.15.0
+- `v2api`:
+  - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)
+    The type now matches `Storage.Size`, which was already `*int64`.
+
 ## v1.14.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
