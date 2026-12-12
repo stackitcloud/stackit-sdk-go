@@ -4,3 +4,7 @@ github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/stackitcloud/stackit-sdk-go/services/albwaf v0.13.8 h1:H8qE2ixaKdWcYALjSlS+14cBec5pWRTfAmQ0Ax5hIwM=
+github.com/stackitcloud/stackit-sdk-go/services/albwaf v0.13.8/go.mod h1:TGYEnqrflcdv/Ms0UO+geCuqn2rTk3hXshwVz/L3SVA=
+github.com/stackitcloud/stackit-sdk-go/services/automation v0.4.0 h1:Qx2vXuufjYH+8yhmK0ONp5rqsPXRxFW6+JFSVDOslNg=
+github.com/stackitcloud/stackit-sdk-go/services/automation v0.4.0/go.mod h1:nqOkYQbX3p3X3yE2W68EwD+aW+nUdz18IrnmgtZAaDc=
