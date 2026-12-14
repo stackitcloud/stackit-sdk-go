@@ -1,3 +1,7 @@
+## v1.17.0
+- `v2alpha1api`:
+  - Align package to latest API specification
+
 ## v1.16.4
 - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
 
