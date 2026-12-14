@@ -9,6 +9,9 @@
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
 - `iaas`:
+  - [v1.17.0](services/iaas/CHANGELOG.md#v1170)
+    - `v2alpha1api`:
+      - Align package to latest API specification
   - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
 - `lbiplists`:
