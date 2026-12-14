@@ -1,3 +1,7 @@
+## v0.4.4
+- `v1betaapi`:
+    - **Feature:** Add waiters and examples to v1beta
+
 ## v0.4.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
