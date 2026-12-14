@@ -23,13 +23,19 @@ var _ MappedNullable = &Authentication{}
 // Authentication Describes an authentication definition associated to a STACKIT Git instance. The provider type will be an openidConnect type.
 type Authentication struct {
 	// The well-known configuration url to use for this authentication definition.
-	AutoDiscoverUrl string `json:"auto_discover_url" validate:"regexp=^https:\\/\\/[a-zA-Z0-9\\\\-\\\\.]+(\\\\.[a-zA-Z]{2,})+(\\/.*)?$"`
+	AutoDiscoverUrl string `json:"auto_discover_url" validate:"regexp=^https://[a-zA-Z0-9\\-\\.]+(\\.[a-zA-Z]{2\\,})+(/.*)?$"`
+	// Whether to automatically remove users from teams when group membership is revoked.
+	AutoTeamRemoval *bool `json:"auto_team_removal,omitempty"`
 	// The IDP client id to use.
 	ClientId string `json:"client_id"`
 	// The date and time the creation of the authentication definition was triggered.
 	CreatedAt time.Time `json:"created_at"`
+	// The name of the JWT claim used to identify group memberships.
+	GroupClaimName *string `json:"group_claim_name,omitempty"`
+	// Effective group definitions mapping IdP groups to STACKIT Git teams.
+	Groups []GroupDefinition `json:"groups,omitempty"`
 	// The url of the icon to use for this authentication definition.
-	IconUrl string `json:"icon_url" validate:"regexp=^https:\\/\\/[a-zA-Z0-9\\\\-\\\\.]+(\\\\.[a-zA-Z]{2,})+(\\/.*)?$"`
+	IconUrl string `json:"icon_url" validate:"regexp=^https://[a-zA-Z0-9\\-\\.]+(\\.[a-zA-Z]{2\\,})+(/.*)?$"`
 	// An auto generated unique uuid which identifies the authentication definition in STACKIT Git instances.
 	Id string `json:"id"`
 	// The name to identify an authentication definition associated with a STACKIT Git instance.
@@ -37,9 +43,10 @@ type Authentication struct {
 	// The Oauth2 provider to use.
 	Provider string `json:"provider"`
 	// Scopes defines the OIDC scopes to request.
-	Scopes string `json:"scopes"`
-	// The current status of the authentication definition.
-	Status               string `json:"status"`
+	Scopes string               `json:"scopes"`
+	Status AuthenticationStatus `json:"status"`
+	// Provides additional information or error details when the status is 'Error'.
+	StatusMessage        *string `json:"status_message,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,7 +56,7 @@ type _Authentication Authentication
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAuthentication(autoDiscoverUrl string, clientId string, createdAt time.Time, iconUrl string, id string, name string, provider string, scopes string, status string) *Authentication {
+func NewAuthentication(autoDiscoverUrl string, clientId string, createdAt time.Time, iconUrl string, id string, name string, provider string, scopes string, status AuthenticationStatus) *Authentication {
 	this := Authentication{}
 	this.AutoDiscoverUrl = autoDiscoverUrl
 	this.ClientId = clientId
@@ -93,6 +100,38 @@ func (o *Authentication) GetAutoDiscoverUrlOk() (*string, bool) {
 // SetAutoDiscoverUrl sets field value
 func (o *Authentication) SetAutoDiscoverUrl(v string) {
 	o.AutoDiscoverUrl = v
+}
+
+// GetAutoTeamRemoval returns the AutoTeamRemoval field value if set, zero value otherwise.
+func (o *Authentication) GetAutoTeamRemoval() bool {
+	if o == nil || IsNil(o.AutoTeamRemoval) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoTeamRemoval
+}
+
+// GetAutoTeamRemovalOk returns a tuple with the AutoTeamRemoval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Authentication) GetAutoTeamRemovalOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoTeamRemoval) {
+		return nil, false
+	}
+	return o.AutoTeamRemoval, true
+}
+
+// HasAutoTeamRemoval returns a boolean if a field has been set.
+func (o *Authentication) HasAutoTeamRemoval() bool {
+	if o != nil && !IsNil(o.AutoTeamRemoval) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoTeamRemoval gets a reference to the given bool and assigns it to the AutoTeamRemoval field.
+func (o *Authentication) SetAutoTeamRemoval(v bool) {
+	o.AutoTeamRemoval = &v
 }
 
 // GetClientId returns the ClientId field value
@@ -141,6 +180,70 @@ func (o *Authentication) GetCreatedAtOk() (*time.Time, bool) {
 // SetCreatedAt sets field value
 func (o *Authentication) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
+}
+
+// GetGroupClaimName returns the GroupClaimName field value if set, zero value otherwise.
+func (o *Authentication) GetGroupClaimName() string {
+	if o == nil || IsNil(o.GroupClaimName) {
+		var ret string
+		return ret
+	}
+	return *o.GroupClaimName
+}
+
+// GetGroupClaimNameOk returns a tuple with the GroupClaimName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Authentication) GetGroupClaimNameOk() (*string, bool) {
+	if o == nil || IsNil(o.GroupClaimName) {
+		return nil, false
+	}
+	return o.GroupClaimName, true
+}
+
+// HasGroupClaimName returns a boolean if a field has been set.
+func (o *Authentication) HasGroupClaimName() bool {
+	if o != nil && !IsNil(o.GroupClaimName) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupClaimName gets a reference to the given string and assigns it to the GroupClaimName field.
+func (o *Authentication) SetGroupClaimName(v string) {
+	o.GroupClaimName = &v
+}
+
+// GetGroups returns the Groups field value if set, zero value otherwise.
+func (o *Authentication) GetGroups() []GroupDefinition {
+	if o == nil || IsNil(o.Groups) {
+		var ret []GroupDefinition
+		return ret
+	}
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Authentication) GetGroupsOk() ([]GroupDefinition, bool) {
+	if o == nil || IsNil(o.Groups) {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// HasGroups returns a boolean if a field has been set.
+func (o *Authentication) HasGroups() bool {
+	if o != nil && !IsNil(o.Groups) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroups gets a reference to the given []GroupDefinition and assigns it to the Groups field.
+func (o *Authentication) SetGroups(v []GroupDefinition) {
+	o.Groups = v
 }
 
 // GetIconUrl returns the IconUrl field value
@@ -264,9 +367,9 @@ func (o *Authentication) SetScopes(v string) {
 }
 
 // GetStatus returns the Status field value
-func (o *Authentication) GetStatus() string {
+func (o *Authentication) GetStatus() AuthenticationStatus {
 	if o == nil {
-		var ret string
+		var ret AuthenticationStatus
 		return ret
 	}
 
@@ -275,7 +378,7 @@ func (o *Authentication) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *Authentication) GetStatusOk() (*string, bool) {
+func (o *Authentication) GetStatusOk() (*AuthenticationStatus, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -283,8 +386,40 @@ func (o *Authentication) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *Authentication) SetStatus(v string) {
+func (o *Authentication) SetStatus(v AuthenticationStatus) {
 	o.Status = v
+}
+
+// GetStatusMessage returns the StatusMessage field value if set, zero value otherwise.
+func (o *Authentication) GetStatusMessage() string {
+	if o == nil || IsNil(o.StatusMessage) {
+		var ret string
+		return ret
+	}
+	return *o.StatusMessage
+}
+
+// GetStatusMessageOk returns a tuple with the StatusMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Authentication) GetStatusMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.StatusMessage) {
+		return nil, false
+	}
+	return o.StatusMessage, true
+}
+
+// HasStatusMessage returns a boolean if a field has been set.
+func (o *Authentication) HasStatusMessage() bool {
+	if o != nil && !IsNil(o.StatusMessage) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusMessage gets a reference to the given string and assigns it to the StatusMessage field.
+func (o *Authentication) SetStatusMessage(v string) {
+	o.StatusMessage = &v
 }
 
 func (o Authentication) MarshalJSON() ([]byte, error) {
@@ -298,14 +433,26 @@ func (o Authentication) MarshalJSON() ([]byte, error) {
 func (o Authentication) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["auto_discover_url"] = o.AutoDiscoverUrl
+	if !IsNil(o.AutoTeamRemoval) {
+		toSerialize["auto_team_removal"] = o.AutoTeamRemoval
+	}
 	toSerialize["client_id"] = o.ClientId
 	toSerialize["created_at"] = o.CreatedAt
+	if !IsNil(o.GroupClaimName) {
+		toSerialize["group_claim_name"] = o.GroupClaimName
+	}
+	if !IsNil(o.Groups) {
+		toSerialize["groups"] = o.Groups
+	}
 	toSerialize["icon_url"] = o.IconUrl
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["provider"] = o.Provider
 	toSerialize["scopes"] = o.Scopes
 	toSerialize["status"] = o.Status
+	if !IsNil(o.StatusMessage) {
+		toSerialize["status_message"] = o.StatusMessage
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -358,14 +505,18 @@ func (o *Authentication) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "auto_discover_url")
+		delete(additionalProperties, "auto_team_removal")
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "group_claim_name")
+		delete(additionalProperties, "groups")
 		delete(additionalProperties, "icon_url")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "scopes")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "status_message")
 		o.AdditionalProperties = additionalProperties
 	}
 
