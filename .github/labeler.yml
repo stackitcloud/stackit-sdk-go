@@ -82,6 +82,7 @@
     - "services/serviceaccount/*"
     - "services/serviceenablement/*"
     - "services/cost/*"
+    - "services/identity/*"
 # marketplace
 "domain:Marketplace":
 - changed-files:

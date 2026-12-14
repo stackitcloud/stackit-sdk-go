@@ -1,11 +1,20 @@
 ## Release (2026-MM-DD)
 
+- `alb`:
+  - [v0.21.0](services/alb/CHANGELOG.md#v0210)
+    - `v2api`:
+      - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
+      - **Improvement:** Update HTTP health-check path validation regex and access-log documentation
 - `automation`:
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
 - `iaas`:
   - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
+- `lbiplists`:
+  - [v0.1.4](services/lbiplists/CHANGELOG.md#v014)
+    - `v1alphaapi`:
+      - **Improvement:** Update `UploadIPListPayload` documentation with the supported TXT/CSV formats and request rate limit
 - `mongodbflex`:
   - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
     - `v2api`:

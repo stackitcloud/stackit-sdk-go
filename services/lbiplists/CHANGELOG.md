@@ -1,3 +1,7 @@
+## v0.1.4
+- `v1alphaapi`:
+  - **Improvement:** Update `UploadIPListPayload` documentation with the 20 requests-per-minute rate limit and supported TXT/CSV formats
+
 ## v0.1.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
