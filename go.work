@@ -9,6 +9,7 @@ use (
 	./examples/experimental
 	./examples/middleware
 	./examples/retries
+	./examples/runtime
 	./examples/services
 	./examples/waiter
 	./services/alb
@@ -54,6 +55,7 @@ use (
 	./services/ske
 	./services/sqlserverflex
 	./services/stackitmarketplace
+	./services/supportbooking
 	./services/telemetrylink
 	./services/telemetryrouter
 	./services/ufw
