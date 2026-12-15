@@ -17,7 +17,7 @@ import (
 // checks if the CiliumConfig type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CiliumConfig{}
 
-// CiliumConfig Configuration options for the Cilium CNI ⚠️ Note: This feature is in private preview. Enabling Cilium is only possible for enabled accounts. If your account does not have access, the request will be rejected.
+// CiliumConfig struct for CiliumConfig
 type CiliumConfig struct {
 	Hubble               *CiliumHubble `json:"hubble,omitempty"`
 	AdditionalProperties map[string]interface{}
