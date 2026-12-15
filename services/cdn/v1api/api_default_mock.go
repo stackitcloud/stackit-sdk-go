@@ -22,10 +22,14 @@ var _ DefaultAPI = &DefaultAPIServiceMock{}
 type DefaultAPIServiceMock struct {
 	// CreateDistributionExecuteMock can be populated to implement the behavior of the CreateDistributionExecute function of this mock
 	CreateDistributionExecuteMock *func(r ApiCreateDistributionRequest) (*CreateDistributionResponse, error)
+	// CreateWafCustomRuleExecuteMock can be populated to implement the behavior of the CreateWafCustomRuleExecute function of this mock
+	CreateWafCustomRuleExecuteMock *func(r ApiCreateWafCustomRuleRequest) (*CreateWafCustomRuleResponse, error)
 	// DeleteCustomDomainExecuteMock can be populated to implement the behavior of the DeleteCustomDomainExecute function of this mock
 	DeleteCustomDomainExecuteMock *func(r ApiDeleteCustomDomainRequest) (*DeleteCustomDomainResponse, error)
 	// DeleteDistributionExecuteMock can be populated to implement the behavior of the DeleteDistributionExecute function of this mock
 	DeleteDistributionExecuteMock *func(r ApiDeleteDistributionRequest) (*DeleteDistributionResponse, error)
+	// DeleteWafCustomRuleExecuteMock can be populated to implement the behavior of the DeleteWafCustomRuleExecute function of this mock
+	DeleteWafCustomRuleExecuteMock *func(r ApiDeleteWafCustomRuleRequest) (map[string]interface{}, error)
 	// FindCachePathsExecuteMock can be populated to implement the behavior of the FindCachePathsExecute function of this mock
 	FindCachePathsExecuteMock *func(r ApiFindCachePathsRequest) (*FindCachePathsResponse, error)
 	// GetCacheInfoExecuteMock can be populated to implement the behavior of the GetCacheInfoExecute function of this mock
@@ -40,12 +44,18 @@ type DefaultAPIServiceMock struct {
 	GetLogsSearchFiltersExecuteMock *func(r ApiGetLogsSearchFiltersRequest) (*GetLogsSearchFiltersResponse, error)
 	// GetStatisticsExecuteMock can be populated to implement the behavior of the GetStatisticsExecute function of this mock
 	GetStatisticsExecuteMock *func(r ApiGetStatisticsRequest) (*GetStatisticsResponse, error)
+	// GetWafCustomRuleExecuteMock can be populated to implement the behavior of the GetWafCustomRuleExecute function of this mock
+	GetWafCustomRuleExecuteMock *func(r ApiGetWafCustomRuleRequest) (*GetWafCustomRuleResponse, error)
 	// ListDistributionsExecuteMock can be populated to implement the behavior of the ListDistributionsExecute function of this mock
 	ListDistributionsExecuteMock *func(r ApiListDistributionsRequest) (*ListDistributionsResponse, error)
 	// ListWafCollectionsExecuteMock can be populated to implement the behavior of the ListWafCollectionsExecute function of this mock
 	ListWafCollectionsExecuteMock *func(r ApiListWafCollectionsRequest) (*ListWafCollectionsResponse, error)
+	// ListWafCustomRulesExecuteMock can be populated to implement the behavior of the ListWafCustomRulesExecute function of this mock
+	ListWafCustomRulesExecuteMock *func(r ApiListWafCustomRulesRequest) (*ListWafCustomRulesResponse, error)
 	// PatchDistributionExecuteMock can be populated to implement the behavior of the PatchDistributionExecute function of this mock
 	PatchDistributionExecuteMock *func(r ApiPatchDistributionRequest) (*PatchDistributionResponse, error)
+	// PatchWafCustomRuleExecuteMock can be populated to implement the behavior of the PatchWafCustomRuleExecute function of this mock
+	PatchWafCustomRuleExecuteMock *func(r ApiPatchWafCustomRuleRequest) (*PatchWafCustomRuleResponse, error)
 	// PurgeCacheExecuteMock can be populated to implement the behavior of the PurgeCacheExecute function of this mock
 	PurgeCacheExecuteMock *func(r ApiPurgeCacheRequest) (map[string]interface{}, error)
 	// PutCustomDomainExecuteMock can be populated to implement the behavior of the PutCustomDomainExecute function of this mock
@@ -68,6 +78,24 @@ func (a DefaultAPIServiceMock) CreateDistributionExecute(r ApiCreateDistribution
 	}
 
 	return (*a.CreateDistributionExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) CreateWafCustomRule(ctx context.Context, projectId string) ApiCreateWafCustomRuleRequest {
+	return ApiCreateWafCustomRuleRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+	}
+}
+
+// CreateWafCustomRuleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the CreateWafCustomRuleExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) CreateWafCustomRuleExecute(r ApiCreateWafCustomRuleRequest) (*CreateWafCustomRuleResponse, error) {
+	if a.CreateWafCustomRuleExecuteMock == nil {
+		var localVarReturnValue *CreateWafCustomRuleResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.CreateWafCustomRuleExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) DeleteCustomDomain(ctx context.Context, projectId string, distributionId string, domain string) ApiDeleteCustomDomainRequest {
@@ -107,6 +135,25 @@ func (a DefaultAPIServiceMock) DeleteDistributionExecute(r ApiDeleteDistribution
 	}
 
 	return (*a.DeleteDistributionExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) DeleteWafCustomRule(ctx context.Context, projectId string, ruleId string) ApiDeleteWafCustomRuleRequest {
+	return ApiDeleteWafCustomRuleRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		ruleId:     ruleId,
+	}
+}
+
+// DeleteWafCustomRuleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteWafCustomRuleExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) DeleteWafCustomRuleExecute(r ApiDeleteWafCustomRuleRequest) (map[string]interface{}, error) {
+	if a.DeleteWafCustomRuleExecuteMock == nil {
+		var localVarReturnValue map[string]interface{}
+		return localVarReturnValue, nil
+	}
+
+	return (*a.DeleteWafCustomRuleExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) FindCachePaths(ctx context.Context, projectId string, distributionId string) ApiFindCachePathsRequest {
@@ -243,6 +290,25 @@ func (a DefaultAPIServiceMock) GetStatisticsExecute(r ApiGetStatisticsRequest) (
 	return (*a.GetStatisticsExecuteMock)(r)
 }
 
+func (a DefaultAPIServiceMock) GetWafCustomRule(ctx context.Context, projectId string, ruleId string) ApiGetWafCustomRuleRequest {
+	return ApiGetWafCustomRuleRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		ruleId:     ruleId,
+	}
+}
+
+// GetWafCustomRuleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the GetWafCustomRuleExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) GetWafCustomRuleExecute(r ApiGetWafCustomRuleRequest) (*GetWafCustomRuleResponse, error) {
+	if a.GetWafCustomRuleExecuteMock == nil {
+		var localVarReturnValue *GetWafCustomRuleResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.GetWafCustomRuleExecuteMock)(r)
+}
+
 func (a DefaultAPIServiceMock) ListDistributions(ctx context.Context, projectId string) ApiListDistributionsRequest {
 	return ApiListDistributionsRequest{
 		ApiService: a,
@@ -279,6 +345,24 @@ func (a DefaultAPIServiceMock) ListWafCollectionsExecute(r ApiListWafCollections
 	return (*a.ListWafCollectionsExecuteMock)(r)
 }
 
+func (a DefaultAPIServiceMock) ListWafCustomRules(ctx context.Context, projectId string) ApiListWafCustomRulesRequest {
+	return ApiListWafCustomRulesRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+	}
+}
+
+// ListWafCustomRulesExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListWafCustomRulesExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) ListWafCustomRulesExecute(r ApiListWafCustomRulesRequest) (*ListWafCustomRulesResponse, error) {
+	if a.ListWafCustomRulesExecuteMock == nil {
+		var localVarReturnValue *ListWafCustomRulesResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.ListWafCustomRulesExecuteMock)(r)
+}
+
 func (a DefaultAPIServiceMock) PatchDistribution(ctx context.Context, projectId string, distributionId string) ApiPatchDistributionRequest {
 	return ApiPatchDistributionRequest{
 		ApiService:     a,
@@ -296,6 +380,25 @@ func (a DefaultAPIServiceMock) PatchDistributionExecute(r ApiPatchDistributionRe
 	}
 
 	return (*a.PatchDistributionExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) PatchWafCustomRule(ctx context.Context, projectId string, ruleId string) ApiPatchWafCustomRuleRequest {
+	return ApiPatchWafCustomRuleRequest{
+		ApiService: a,
+		ctx:        ctx,
+		projectId:  projectId,
+		ruleId:     ruleId,
+	}
+}
+
+// PatchWafCustomRuleExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the PatchWafCustomRuleExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) PatchWafCustomRuleExecute(r ApiPatchWafCustomRuleRequest) (*PatchWafCustomRuleResponse, error) {
+	if a.PatchWafCustomRuleExecuteMock == nil {
+		var localVarReturnValue *PatchWafCustomRuleResponse
+		return localVarReturnValue, nil
+	}
+
+	return (*a.PatchWafCustomRuleExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) PurgeCache(ctx context.Context, projectId string, distributionId string) ApiPurgeCacheRequest {
