@@ -26,6 +26,8 @@ type DefaultAPIServiceMock struct {
 	CreateEnvironmentExecuteMock *func(r ApiCreateEnvironmentRequest) (*Environment, error)
 	// DeleteApplicationExecuteMock can be populated to implement the behavior of the DeleteApplicationExecute function of this mock
 	DeleteApplicationExecuteMock *func(r ApiDeleteApplicationRequest) (*Application, error)
+	// DeleteEnvironmentExecuteMock can be populated to implement the behavior of the DeleteEnvironmentExecute function of this mock
+	DeleteEnvironmentExecuteMock *func(r ApiDeleteEnvironmentRequest) (*Environment, error)
 	// GetApplicationExecuteMock can be populated to implement the behavior of the GetApplicationExecute function of this mock
 	GetApplicationExecuteMock *func(r ApiGetApplicationRequest) (*Application, error)
 	// GetApplicationEventsExecuteMock can be populated to implement the behavior of the GetApplicationEventsExecute function of this mock
@@ -116,6 +118,26 @@ func (a DefaultAPIServiceMock) DeleteApplicationExecute(r ApiDeleteApplicationRe
 	}
 
 	return (*a.DeleteApplicationExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) DeleteEnvironment(ctx context.Context, projectId string, region string, environmentId string) ApiDeleteEnvironmentRequest {
+	return ApiDeleteEnvironmentRequest{
+		ApiService:    a,
+		ctx:           ctx,
+		projectId:     projectId,
+		region:        region,
+		environmentId: environmentId,
+	}
+}
+
+// DeleteEnvironmentExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the DeleteEnvironmentExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) DeleteEnvironmentExecute(r ApiDeleteEnvironmentRequest) (*Environment, error) {
+	if a.DeleteEnvironmentExecuteMock == nil {
+		var localVarReturnValue *Environment
+		return localVarReturnValue, nil
+	}
+
+	return (*a.DeleteEnvironmentExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) GetApplication(ctx context.Context, projectId string, region string, environmentId string, applicationId string) ApiGetApplicationRequest {

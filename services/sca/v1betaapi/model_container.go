@@ -30,6 +30,8 @@ type Container struct {
 	EnvironmentVariables []ContainerEnvVar `json:"environmentVariables,omitempty"`
 	// Container image configuration.
 	Image string `json:"image"`
+	// Indicate if the image is stored in private registry.
+	IsImagePrivate *bool `json:"isImagePrivate,omitempty"`
 	// Memory limit for the container.
 	Memory *int32 `json:"memory,omitempty"`
 	// Container name.
@@ -210,6 +212,38 @@ func (o *Container) SetImage(v string) {
 	o.Image = v
 }
 
+// GetIsImagePrivate returns the IsImagePrivate field value if set, zero value otherwise.
+func (o *Container) GetIsImagePrivate() bool {
+	if o == nil || IsNil(o.IsImagePrivate) {
+		var ret bool
+		return ret
+	}
+	return *o.IsImagePrivate
+}
+
+// GetIsImagePrivateOk returns a tuple with the IsImagePrivate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Container) GetIsImagePrivateOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsImagePrivate) {
+		return nil, false
+	}
+	return o.IsImagePrivate, true
+}
+
+// HasIsImagePrivate returns a boolean if a field has been set.
+func (o *Container) HasIsImagePrivate() bool {
+	if o != nil && !IsNil(o.IsImagePrivate) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsImagePrivate gets a reference to the given bool and assigns it to the IsImagePrivate field.
+func (o *Container) SetIsImagePrivate(v bool) {
+	o.IsImagePrivate = &v
+}
+
 // GetMemory returns the Memory field value if set, zero value otherwise.
 func (o *Container) GetMemory() int32 {
 	if o == nil || IsNil(o.Memory) {
@@ -289,6 +323,9 @@ func (o Container) ToMap() (map[string]interface{}, error) {
 		toSerialize["environmentVariables"] = o.EnvironmentVariables
 	}
 	toSerialize["image"] = o.Image
+	if !IsNil(o.IsImagePrivate) {
+		toSerialize["isImagePrivate"] = o.IsImagePrivate
+	}
 	if !IsNil(o.Memory) {
 		toSerialize["memory"] = o.Memory
 	}
@@ -342,6 +379,7 @@ func (o *Container) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cpu")
 		delete(additionalProperties, "environmentVariables")
 		delete(additionalProperties, "image")
+		delete(additionalProperties, "isImagePrivate")
 		delete(additionalProperties, "memory")
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
