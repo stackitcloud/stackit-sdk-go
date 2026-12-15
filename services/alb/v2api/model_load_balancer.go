@@ -43,7 +43,7 @@ type LoadBalancer struct {
 	// Region of the LoadBalancer.
 	Region *string             `json:"region,omitempty"`
 	Status *LoadBalancerStatus `json:"status,omitempty"`
-	// List of all target pools which will be used in the Application Load Balancer. Limited to 20.
+	// List of all target pools which will be used in the Application Load Balancer. Limited to 100.
 	TargetPools []TargetPool `json:"targetPools,omitempty"`
 	// Security Group that allows the targets to receive traffic from the LoadBalancer. Useful when disableTargetSecurityGroupAssignment=true to manually assign target security groups to targets.
 	TargetSecurityGroup *SecurityGroup `json:"targetSecurityGroup,omitempty"`
