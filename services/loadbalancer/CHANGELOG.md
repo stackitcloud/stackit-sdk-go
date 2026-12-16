@@ -1,3 +1,8 @@
+## v1.18.0
+- `v2api`
+  - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
+  - **Improvement:** Add a validation tag for HTTP health-check paths and clarify the STACKIT Telemetry Router requirement for viewing access logs
+
 ## v1.17.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
