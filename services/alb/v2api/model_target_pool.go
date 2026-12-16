@@ -24,7 +24,7 @@ type TargetPool struct {
 	Name *string `json:"name,omitempty" validate:"regexp=^[0-9a-z](?:(?:[0-9a-z]|-){0\\,61}[0-9a-z])?$"`
 	// The number identifying the port where each target listens for traffic.
 	TargetPort *int32 `json:"targetPort,omitempty"`
-	// List of all targets which will be used in the pool. Limited to 250.
+	// List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools.
 	Targets              []Target   `json:"targets,omitempty"`
 	TlsConfig            *TlsConfig `json:"tlsConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
