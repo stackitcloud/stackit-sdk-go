@@ -29,6 +29,9 @@
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
     - `v2api`:
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+- `ufw`:
+  - [v0.4.0](services/ufw/CHANGELOG.md#v040)
+    - **Feature:** Add optional `SyncStatus` field to `RuleResponse`
 
 ## Release (2026-12-10)
 
