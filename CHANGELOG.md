@@ -18,6 +18,11 @@
   - [v0.1.4](services/lbiplists/CHANGELOG.md#v014)
     - `v1alphaapi`:
       - **Improvement:** Update `UploadIPListPayload` documentation with the supported TXT/CSV formats and request rate limit
+- `loadbalancer`:
+  - [v1.18.0](services/loadbalancer/CHANGELOG.md#v1180)
+    - `v2api`:
+      - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
+      - **Improvement:** Add a validation tag for HTTP health-check paths and clarify the STACKIT Telemetry Router requirement for viewing access logs
 - `mongodbflex`:
   - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
     - `v2api`:
