@@ -8,6 +8,10 @@
 - `automation`:
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
+- `cdn`:
+  - [v1.24.0](services/cdn/CHANGELOG.md#v1240)
+    - `v1api`:
+      - **Feature:** Add support for managing custom WAF rules in a project and applying them to Premium WAF distributions
 - `iaas`:
   - [v1.17.0](services/iaas/CHANGELOG.md#v1170)
     - `v2alpha1api`:

@@ -1,3 +1,9 @@
+## v1.24.0
+- `v1api`:
+  - **Feature:** Add `CreateWafCustomRule`, `GetWafCustomRule`, `ListWafCustomRules`, `PatchWafCustomRule` and `DeleteWafCustomRule` to manage a project's custom WAF rules
+  - **Feature:** Add `WAF_CUSTOM_RULES_OUT_OF_QUOTA` to `StatusErrorKey`
+  - **Improvement:** Document how to use individual rule UUIDs from the read-only `@custom` collection to configure custom rules on Premium WAF distributions
+
 ## v1.23.2
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
