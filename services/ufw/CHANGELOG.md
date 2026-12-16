@@ -1,3 +1,6 @@
+## v0.4.0
+- **Feature:** Add optional `SyncStatus` field to `RuleResponse`
+
 ## v0.3.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
