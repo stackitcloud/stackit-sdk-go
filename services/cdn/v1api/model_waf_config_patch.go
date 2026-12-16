@@ -17,7 +17,7 @@ import (
 // checks if the WafConfigPatch type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WafConfigPatch{}
 
-// WafConfigPatch Modify the WAF Configuration  ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds  Please inquire the `WafConfig` Description on how the effective configuration is determined.  For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400.
+// WafConfigPatch Modify the WAF Configuration  ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds  Please inquire the `WafConfig` Description on how the effective configuration is determined.  For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400.  **Custom WAF Rules:** Custom rules can be moved between `enabledRuleIds`, `logOnlyRuleIds`, and `disabledRuleIds`. Moving a custom rule to `disabledRuleIds` deactivates it on the distribution.
 type WafConfigPatch struct {
 	AllowedHttpMethods         []string `json:"allowedHttpMethods,omitempty"`
 	AllowedHttpVersions        []string `json:"allowedHttpVersions,omitempty"`
@@ -26,19 +26,19 @@ type WafConfigPatch struct {
 	DisabledRuleCollectionIds []string `json:"disabledRuleCollectionIds,omitempty"`
 	// Ids of WAF Rule Groups to mark as disabled
 	DisabledRuleGroupIds []string `json:"disabledRuleGroupIds,omitempty"`
-	// Ids of WAF Rules that are **explicitly** disabled for this distribution.
+	// Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota).
 	DisabledRuleIds []string `json:"disabledRuleIds,omitempty"`
 	// Ids of WAF Collections to mark as enabled
 	EnabledRuleCollectionIds []string `json:"enabledRuleCollectionIds,omitempty"`
 	// Ids of WAF Rule Groups to mark as enabled
 	EnabledRuleGroupIds []string `json:"enabledRuleGroupIds,omitempty"`
-	// Ids of WAF Rules that are **explicitly** enabled for this distribution.
+	// Ids of WAF Rules that are **explicitly** enabled for this distribution. Custom rule UUIDs placed here **block** matching requests (`PREMIUM` tier only; max 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds`).
 	EnabledRuleIds []string `json:"enabledRuleIds,omitempty"`
 	// Ids of WAF Collections to mark as log Only.
 	LogOnlyRuleCollectionIds []string `json:"logOnlyRuleCollectionIds,omitempty"`
 	// Ids of WAF Rule Groups to mark as log Only.
 	LogOnlyRuleGroupIds []string `json:"logOnlyRuleGroupIds,omitempty"`
-	// Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution.
+	// Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. Custom rule UUIDs placed here **log** matching requests without blocking (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit).
 	LogOnlyRuleIds       []string          `json:"logOnlyRuleIds,omitempty"`
 	Mode                 *WafMode          `json:"mode,omitempty"`
 	ParanoiaLevel        *WafParanoiaLevel `json:"paranoiaLevel,omitempty"`
