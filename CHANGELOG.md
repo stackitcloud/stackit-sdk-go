@@ -8,6 +8,12 @@
     - `v2api`:
       - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
       - **Improvement:** Update HTTP health-check path validation regex and access-log documentation
+- `albwaf`:
+  - [v0.14.0](services/albwaf/CHANGELOG.md#v0140)
+    - **Breaking Change:** Removed deprecated packages `v1alphaapi` and `v1betaapi`. Migrate to `v1api`
+    - `v1api`:
+      - **Feature:** Add `URL_DECODE`, `HEX_DECODE` and `BASE64_DECODE` values to the `Transformation` enum
+      - **Improvement:** Update model documentation
 - `automation`:
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
