@@ -1,3 +1,9 @@
+## v0.14.0
+- **Breaking Change:** Removed deprecated packages `v1alphaapi` and `v1betaapi`. Migrate to `v1api`
+- `v1api`:
+  - **Feature:** Add `TRANSFORMATION_URL_DECODE`, `TRANSFORMATION_HEX_DECODE` and `TRANSFORMATION_BASE64_DECODE` values to the `Transformation` enum
+  - **Improvement:** Update documentation of `Action`, `Behavior` and `CreateCustomRule` models
+
 ## v0.13.8
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
