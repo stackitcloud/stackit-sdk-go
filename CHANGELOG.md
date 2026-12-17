@@ -14,6 +14,9 @@
     - `v1api`:
       - **Feature:** Add `URL_DECODE`, `HEX_DECODE` and `BASE64_DECODE` values to the `Transformation` enum
       - **Improvement:** Update model documentation
+- `authorization`:
+  - [v0.17.0](services/authorization/CHANGELOG.md#v0170)
+    - Update regex of `ResourceType` field in model structs `AddCustomRoleResponse`, `AddMembersPayload`, `GetRoleResponse`, `ListMembersResponse`, `MembersResponse`, `RemoveMembersPayload`, `RolesResponse`, `UpdateRoleResponse`, `UserMembership`, `UserPermission`
 - `automation`:
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
