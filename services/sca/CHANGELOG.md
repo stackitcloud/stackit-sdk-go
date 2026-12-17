@@ -1,3 +1,8 @@
+## v0.5.0
+- `v1betaapi`:
+  - **Feature:** Add new method `DeleteEnvironment` to delete an environment
+  - **Feature:** Add optional field `IsImagePrivate` to `Container` model to indicate if the image is stored in a private registry
+
 ## v0.4.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper
 
