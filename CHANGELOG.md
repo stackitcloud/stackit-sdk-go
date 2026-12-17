@@ -1,6 +1,9 @@
 ## Release (2026-MM-DD)
 
 - `alb`:
+  - [v0.21.1](services/alb/CHANGELOG.md#v0211)
+    - `v2api`:
+      - **Improvement:** Update documentation of target pool and target limits
   - [v0.21.0](services/alb/CHANGELOG.md#v0210)
     - `v2api`:
       - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
