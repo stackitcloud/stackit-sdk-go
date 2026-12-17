@@ -21,9 +21,9 @@ var _ MappedNullable = &CreateCustomRule{}
 // CreateCustomRule struct for CreateCustomRule
 type CreateCustomRule struct {
 	Behavior Behavior `json:"behavior"`
-	// [HINT] Order matters! First condition match triggers execution.
+	// Conjunctive (AND) list of checks against the request. The rule's behavior is applied only when every condition matches; an empty list is rejected.
 	Conditions []Condition `json:"conditions"`
-	// A clear description explaining the threat vector or criteria addressed by this rule.
+	// Human-readable intent of the rule (threat vector, whitelist reason, ticket reference, ...). Not evaluated by the engine; surfaces in the API and in dashboards to aid review.
 	Description          *string `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
