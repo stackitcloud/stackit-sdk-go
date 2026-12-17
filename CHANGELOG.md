@@ -34,6 +34,10 @@
       - Align package to latest API specification
   - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
+- `identity`:
+  - [v0.1.0](services/identity/CHANGELOG.md#v010)
+    - **New:** SDK module for STACKIT identity service.
+    - `v1`: New package which can be used for communication with the identity v1 API
 - `lbiplists`:
   - [v0.1.4](services/lbiplists/CHANGELOG.md#v014)
     - `v1alphaapi`:

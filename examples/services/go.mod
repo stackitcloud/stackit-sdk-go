@@ -14,6 +14,7 @@ replace (
 	github.com/stackitcloud/stackit-sdk-go/services/functions v0.1.0 => ../../services/functions
 	github.com/stackitcloud/stackit-sdk-go/services/git v0.15.0 => ../../services/git
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.15.1 => ../../services/iaas
+	github.com/stackitcloud/stackit-sdk-go/services/identity v0.1.0 => ../../services/identity
 	github.com/stackitcloud/stackit-sdk-go/services/intake v0.12.0 => ../../services/intake
 	github.com/stackitcloud/stackit-sdk-go/services/kms v1.14.0 => ../../services/kms
 	github.com/stackitcloud/stackit-sdk-go/services/loadbalancer v1.17.0 => ../../services/loadbalancer
@@ -54,6 +55,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/functions v0.1.0
 	github.com/stackitcloud/stackit-sdk-go/services/git v0.15.0
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.15.1
+	github.com/stackitcloud/stackit-sdk-go/services/identity v0.1.0
 	github.com/stackitcloud/stackit-sdk-go/services/intake v0.12.0
 	github.com/stackitcloud/stackit-sdk-go/services/kms v1.14.0
 	github.com/stackitcloud/stackit-sdk-go/services/loadbalancer v1.17.0
