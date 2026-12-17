@@ -38,6 +38,11 @@
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
     - `v2api`:
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+- `sca`:
+  - [v0.5.0](services/sca/CHANGELOG.md#v050)
+    - `v1betaapi`:
+      - **Feature:** Add new method `DeleteEnvironment`
+      - **Feature:** Add optional field `IsImagePrivate` to `Container` model
 - `ufw`:
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `SyncStatus` field to `RuleResponse`
