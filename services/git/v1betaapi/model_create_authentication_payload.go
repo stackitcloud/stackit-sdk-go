@@ -22,13 +22,19 @@ var _ MappedNullable = &CreateAuthenticationPayload{}
 // CreateAuthenticationPayload Properties to patch on an authentication. All fields are optional.
 type CreateAuthenticationPayload struct {
 	// The well-known configuration url to use for this authentication definition.
-	AutoDiscoverUrl string `json:"auto_discover_url" validate:"regexp=^https:\\/\\/[a-zA-Z0-9\\\\-\\\\.]+(\\\\.[a-zA-Z]{2,})+(\\/.*)?$"`
+	AutoDiscoverUrl string `json:"auto_discover_url" validate:"regexp=^https://[a-zA-Z0-9\\-\\.]+(\\.[a-zA-Z]{2\\,})+(/.*)?$"`
+	// Whether to automatically remove users from teams when group membership is revoked.
+	AutoTeamRemoval *bool `json:"auto_team_removal,omitempty"`
 	// The IDP client id to use.
 	ClientId string `json:"client_id"`
 	// The IDP client secret to use.
 	ClientSecret string `json:"client_secret"`
+	// The name of the JWT claim used to identify group memberships. Must be set together with groups.
+	GroupClaimName *string `json:"group_claim_name,omitempty"`
+	// Group definitions mapping IdP groups to STACKIT Git teams.
+	Groups []GroupDefinition `json:"groups,omitempty"`
 	// The url of the icon to use for this authentication definition.
-	IconUrl *string `json:"icon_url,omitempty" validate:"regexp=^https:\\/\\/[a-zA-Z0-9\\\\-\\\\.]+(\\\\.[a-zA-Z]{2,})+(\\/.*)?$"`
+	IconUrl *string `json:"icon_url,omitempty" validate:"regexp=^https://[a-zA-Z0-9\\-\\.]+(\\.[a-zA-Z]{2\\,})+(/.*)?$"`
 	// The name to identify an authentication definition associated with a STACKIT Git instance.
 	Name string `json:"name"`
 	// The Oauth2 provider to use.
@@ -47,6 +53,8 @@ type _CreateAuthenticationPayload CreateAuthenticationPayload
 func NewCreateAuthenticationPayload(autoDiscoverUrl string, clientId string, clientSecret string, name string) *CreateAuthenticationPayload {
 	this := CreateAuthenticationPayload{}
 	this.AutoDiscoverUrl = autoDiscoverUrl
+	var autoTeamRemoval bool = false
+	this.AutoTeamRemoval = &autoTeamRemoval
 	this.ClientId = clientId
 	this.ClientSecret = clientSecret
 	this.Name = name
@@ -62,6 +70,8 @@ func NewCreateAuthenticationPayload(autoDiscoverUrl string, clientId string, cli
 // but it doesn't guarantee that properties required by API are set
 func NewCreateAuthenticationPayloadWithDefaults() *CreateAuthenticationPayload {
 	this := CreateAuthenticationPayload{}
+	var autoTeamRemoval bool = false
+	this.AutoTeamRemoval = &autoTeamRemoval
 	var provider string = "openidConnect"
 	this.Provider = &provider
 	var scopes string = "openid profile email"
@@ -91,6 +101,38 @@ func (o *CreateAuthenticationPayload) GetAutoDiscoverUrlOk() (*string, bool) {
 // SetAutoDiscoverUrl sets field value
 func (o *CreateAuthenticationPayload) SetAutoDiscoverUrl(v string) {
 	o.AutoDiscoverUrl = v
+}
+
+// GetAutoTeamRemoval returns the AutoTeamRemoval field value if set, zero value otherwise.
+func (o *CreateAuthenticationPayload) GetAutoTeamRemoval() bool {
+	if o == nil || IsNil(o.AutoTeamRemoval) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoTeamRemoval
+}
+
+// GetAutoTeamRemovalOk returns a tuple with the AutoTeamRemoval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAuthenticationPayload) GetAutoTeamRemovalOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoTeamRemoval) {
+		return nil, false
+	}
+	return o.AutoTeamRemoval, true
+}
+
+// HasAutoTeamRemoval returns a boolean if a field has been set.
+func (o *CreateAuthenticationPayload) HasAutoTeamRemoval() bool {
+	if o != nil && !IsNil(o.AutoTeamRemoval) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoTeamRemoval gets a reference to the given bool and assigns it to the AutoTeamRemoval field.
+func (o *CreateAuthenticationPayload) SetAutoTeamRemoval(v bool) {
+	o.AutoTeamRemoval = &v
 }
 
 // GetClientId returns the ClientId field value
@@ -139,6 +181,70 @@ func (o *CreateAuthenticationPayload) GetClientSecretOk() (*string, bool) {
 // SetClientSecret sets field value
 func (o *CreateAuthenticationPayload) SetClientSecret(v string) {
 	o.ClientSecret = v
+}
+
+// GetGroupClaimName returns the GroupClaimName field value if set, zero value otherwise.
+func (o *CreateAuthenticationPayload) GetGroupClaimName() string {
+	if o == nil || IsNil(o.GroupClaimName) {
+		var ret string
+		return ret
+	}
+	return *o.GroupClaimName
+}
+
+// GetGroupClaimNameOk returns a tuple with the GroupClaimName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAuthenticationPayload) GetGroupClaimNameOk() (*string, bool) {
+	if o == nil || IsNil(o.GroupClaimName) {
+		return nil, false
+	}
+	return o.GroupClaimName, true
+}
+
+// HasGroupClaimName returns a boolean if a field has been set.
+func (o *CreateAuthenticationPayload) HasGroupClaimName() bool {
+	if o != nil && !IsNil(o.GroupClaimName) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupClaimName gets a reference to the given string and assigns it to the GroupClaimName field.
+func (o *CreateAuthenticationPayload) SetGroupClaimName(v string) {
+	o.GroupClaimName = &v
+}
+
+// GetGroups returns the Groups field value if set, zero value otherwise.
+func (o *CreateAuthenticationPayload) GetGroups() []GroupDefinition {
+	if o == nil || IsNil(o.Groups) {
+		var ret []GroupDefinition
+		return ret
+	}
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAuthenticationPayload) GetGroupsOk() ([]GroupDefinition, bool) {
+	if o == nil || IsNil(o.Groups) {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// HasGroups returns a boolean if a field has been set.
+func (o *CreateAuthenticationPayload) HasGroups() bool {
+	if o != nil && !IsNil(o.Groups) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroups gets a reference to the given []GroupDefinition and assigns it to the Groups field.
+func (o *CreateAuthenticationPayload) SetGroups(v []GroupDefinition) {
+	o.Groups = v
 }
 
 // GetIconUrl returns the IconUrl field value if set, zero value otherwise.
@@ -272,8 +378,17 @@ func (o CreateAuthenticationPayload) MarshalJSON() ([]byte, error) {
 func (o CreateAuthenticationPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["auto_discover_url"] = o.AutoDiscoverUrl
+	if !IsNil(o.AutoTeamRemoval) {
+		toSerialize["auto_team_removal"] = o.AutoTeamRemoval
+	}
 	toSerialize["client_id"] = o.ClientId
 	toSerialize["client_secret"] = o.ClientSecret
+	if !IsNil(o.GroupClaimName) {
+		toSerialize["group_claim_name"] = o.GroupClaimName
+	}
+	if !IsNil(o.Groups) {
+		toSerialize["groups"] = o.Groups
+	}
 	if !IsNil(o.IconUrl) {
 		toSerialize["icon_url"] = o.IconUrl
 	}
@@ -331,8 +446,11 @@ func (o *CreateAuthenticationPayload) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "auto_discover_url")
+		delete(additionalProperties, "auto_team_removal")
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "client_secret")
+		delete(additionalProperties, "group_claim_name")
+		delete(additionalProperties, "groups")
 		delete(additionalProperties, "icon_url")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "provider")
