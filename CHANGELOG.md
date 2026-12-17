@@ -12,6 +12,10 @@
   - [v1.24.0](services/cdn/CHANGELOG.md#v1240)
     - `v1api`:
       - **Feature:** Add support for managing custom WAF rules in a project and applying them to Premium WAF distributions
+- `functions`:
+  - [v0.3.0](services/functions/CHANGELOG.md#v030)
+    - `v1alphaapi`:
+      - **Feature:** Add optional field `PinnedOciReference` to `CreateRevisionPayload` and `Revision` models
 - `iaas`:
   - [v1.17.0](services/iaas/CHANGELOG.md#v1170)
     - `v2alpha1api`:
