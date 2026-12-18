@@ -37,7 +37,7 @@ type Key struct {
 	ImportOnly bool `json:"importOnly"`
 	// The unique id of the key ring this key is assigned to.
 	KeyRingId string `json:"keyRingId"`
-	// The underlying system that is responsible for protecting the key material. Possible values are \"software\" or \"hsm\"
+	// The underlying system that is responsible for protecting the key material. Possible values are \"software\" or \"hsm\". ⚠️ Note: Protection value 'hsm' is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.
 	Protection           string   `json:"protection"`
 	Purpose              Purpose  `json:"purpose"`
 	State                KeyState `json:"state"`
