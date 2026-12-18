@@ -12,7 +12,6 @@ package v1api
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the UpdateRulePayload type satisfies the MappedNullable interface at compile time
@@ -20,18 +19,23 @@ var _ MappedNullable = &UpdateRulePayload{}
 
 // UpdateRulePayload The request body for updating a security rule.
 type UpdateRulePayload struct {
+	// A description for the rule.
+	Description *string `json:"description,omitempty"`
 	// The direction of the traffic, typically \"ingress\" or \"egress\".
 	Direction *string `json:"direction,omitempty"`
 	// Specifies the bound of the rule.
-	EtherType *string `json:"etherType,omitempty"`
+	EtherType      *string         `json:"etherType,omitempty"`
+	IcmpParameters *ICMPParameters `json:"icmpParameters,omitempty"`
 	// The Port range to which the rule applies.
 	PortRange *string `json:"portRange,omitempty"`
 	// The network protocol (e.g., \"TCP\", \"UDP\", \"ICMP\").
 	Protocol *string `json:"protocol,omitempty"`
+	// The ID of the remote security group.
+	RemoteSecurityGroupId *string `json:"remoteSecurityGroupId,omitempty"`
 	// The ID of the Group.
 	SecurityGroupId *string `json:"securityGroupId,omitempty"`
 	// The IP (CIDR) to which the rule applies.
-	SourceIP             string `json:"sourceIP"`
+	SourceIP             *string `json:"sourceIP,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,9 +45,8 @@ type _UpdateRulePayload UpdateRulePayload
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateRulePayload(sourceIP string) *UpdateRulePayload {
+func NewUpdateRulePayload() *UpdateRulePayload {
 	this := UpdateRulePayload{}
-	this.SourceIP = sourceIP
 	return &this
 }
 
@@ -53,6 +56,38 @@ func NewUpdateRulePayload(sourceIP string) *UpdateRulePayload {
 func NewUpdateRulePayloadWithDefaults() *UpdateRulePayload {
 	this := UpdateRulePayload{}
 	return &this
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *UpdateRulePayload) GetDescription() string {
+	if o == nil || IsNil(o.Description) {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateRulePayload) GetDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.Description) {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateRulePayload) HasDescription() bool {
+	if o != nil && !IsNil(o.Description) {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *UpdateRulePayload) SetDescription(v string) {
+	o.Description = &v
 }
 
 // GetDirection returns the Direction field value if set, zero value otherwise.
@@ -119,6 +154,38 @@ func (o *UpdateRulePayload) SetEtherType(v string) {
 	o.EtherType = &v
 }
 
+// GetIcmpParameters returns the IcmpParameters field value if set, zero value otherwise.
+func (o *UpdateRulePayload) GetIcmpParameters() ICMPParameters {
+	if o == nil || IsNil(o.IcmpParameters) {
+		var ret ICMPParameters
+		return ret
+	}
+	return *o.IcmpParameters
+}
+
+// GetIcmpParametersOk returns a tuple with the IcmpParameters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateRulePayload) GetIcmpParametersOk() (*ICMPParameters, bool) {
+	if o == nil || IsNil(o.IcmpParameters) {
+		return nil, false
+	}
+	return o.IcmpParameters, true
+}
+
+// HasIcmpParameters returns a boolean if a field has been set.
+func (o *UpdateRulePayload) HasIcmpParameters() bool {
+	if o != nil && !IsNil(o.IcmpParameters) {
+		return true
+	}
+
+	return false
+}
+
+// SetIcmpParameters gets a reference to the given ICMPParameters and assigns it to the IcmpParameters field.
+func (o *UpdateRulePayload) SetIcmpParameters(v ICMPParameters) {
+	o.IcmpParameters = &v
+}
+
 // GetPortRange returns the PortRange field value if set, zero value otherwise.
 func (o *UpdateRulePayload) GetPortRange() string {
 	if o == nil || IsNil(o.PortRange) {
@@ -183,6 +250,38 @@ func (o *UpdateRulePayload) SetProtocol(v string) {
 	o.Protocol = &v
 }
 
+// GetRemoteSecurityGroupId returns the RemoteSecurityGroupId field value if set, zero value otherwise.
+func (o *UpdateRulePayload) GetRemoteSecurityGroupId() string {
+	if o == nil || IsNil(o.RemoteSecurityGroupId) {
+		var ret string
+		return ret
+	}
+	return *o.RemoteSecurityGroupId
+}
+
+// GetRemoteSecurityGroupIdOk returns a tuple with the RemoteSecurityGroupId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateRulePayload) GetRemoteSecurityGroupIdOk() (*string, bool) {
+	if o == nil || IsNil(o.RemoteSecurityGroupId) {
+		return nil, false
+	}
+	return o.RemoteSecurityGroupId, true
+}
+
+// HasRemoteSecurityGroupId returns a boolean if a field has been set.
+func (o *UpdateRulePayload) HasRemoteSecurityGroupId() bool {
+	if o != nil && !IsNil(o.RemoteSecurityGroupId) {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoteSecurityGroupId gets a reference to the given string and assigns it to the RemoteSecurityGroupId field.
+func (o *UpdateRulePayload) SetRemoteSecurityGroupId(v string) {
+	o.RemoteSecurityGroupId = &v
+}
+
 // GetSecurityGroupId returns the SecurityGroupId field value if set, zero value otherwise.
 func (o *UpdateRulePayload) GetSecurityGroupId() string {
 	if o == nil || IsNil(o.SecurityGroupId) {
@@ -215,28 +314,36 @@ func (o *UpdateRulePayload) SetSecurityGroupId(v string) {
 	o.SecurityGroupId = &v
 }
 
-// GetSourceIP returns the SourceIP field value
+// GetSourceIP returns the SourceIP field value if set, zero value otherwise.
 func (o *UpdateRulePayload) GetSourceIP() string {
-	if o == nil {
+	if o == nil || IsNil(o.SourceIP) {
 		var ret string
 		return ret
 	}
-
-	return o.SourceIP
+	return *o.SourceIP
 }
 
-// GetSourceIPOk returns a tuple with the SourceIP field value
+// GetSourceIPOk returns a tuple with the SourceIP field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UpdateRulePayload) GetSourceIPOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SourceIP) {
 		return nil, false
 	}
-	return &o.SourceIP, true
+	return o.SourceIP, true
 }
 
-// SetSourceIP sets field value
+// HasSourceIP returns a boolean if a field has been set.
+func (o *UpdateRulePayload) HasSourceIP() bool {
+	if o != nil && !IsNil(o.SourceIP) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceIP gets a reference to the given string and assigns it to the SourceIP field.
 func (o *UpdateRulePayload) SetSourceIP(v string) {
-	o.SourceIP = v
+	o.SourceIP = &v
 }
 
 func (o UpdateRulePayload) MarshalJSON() ([]byte, error) {
@@ -249,11 +356,17 @@ func (o UpdateRulePayload) MarshalJSON() ([]byte, error) {
 
 func (o UpdateRulePayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Description) {
+		toSerialize["description"] = o.Description
+	}
 	if !IsNil(o.Direction) {
 		toSerialize["direction"] = o.Direction
 	}
 	if !IsNil(o.EtherType) {
 		toSerialize["etherType"] = o.EtherType
+	}
+	if !IsNil(o.IcmpParameters) {
+		toSerialize["icmpParameters"] = o.IcmpParameters
 	}
 	if !IsNil(o.PortRange) {
 		toSerialize["portRange"] = o.PortRange
@@ -261,10 +374,15 @@ func (o UpdateRulePayload) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Protocol) {
 		toSerialize["protocol"] = o.Protocol
 	}
+	if !IsNil(o.RemoteSecurityGroupId) {
+		toSerialize["remoteSecurityGroupId"] = o.RemoteSecurityGroupId
+	}
 	if !IsNil(o.SecurityGroupId) {
 		toSerialize["securityGroupId"] = o.SecurityGroupId
 	}
-	toSerialize["sourceIP"] = o.SourceIP
+	if !IsNil(o.SourceIP) {
+		toSerialize["sourceIP"] = o.SourceIP
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -274,27 +392,6 @@ func (o UpdateRulePayload) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *UpdateRulePayload) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"sourceIP",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varUpdateRulePayload := _UpdateRulePayload{}
 
 	err = json.Unmarshal(data, &varUpdateRulePayload)
@@ -308,10 +405,13 @@ func (o *UpdateRulePayload) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
 		delete(additionalProperties, "direction")
 		delete(additionalProperties, "etherType")
+		delete(additionalProperties, "icmpParameters")
 		delete(additionalProperties, "portRange")
 		delete(additionalProperties, "protocol")
+		delete(additionalProperties, "remoteSecurityGroupId")
 		delete(additionalProperties, "securityGroupId")
 		delete(additionalProperties, "sourceIP")
 		o.AdditionalProperties = additionalProperties

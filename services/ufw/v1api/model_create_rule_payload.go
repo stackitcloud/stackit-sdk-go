@@ -25,7 +25,8 @@ type CreateRulePayload struct {
 	// The direction of the traffic, typically \"ingress\" or \"egress\".
 	Direction *string `json:"direction,omitempty"`
 	// Specifies the bound of the rule.
-	EtherType *string `json:"etherType,omitempty"`
+	EtherType      *string         `json:"etherType,omitempty"`
+	IcmpParameters *ICMPParameters `json:"icmpParameters,omitempty"`
 	// The ID of the product, similar to a project ID.
 	InstanceId string `json:"instanceId"`
 	// Position in the list.
@@ -41,7 +42,7 @@ type CreateRulePayload struct {
 	// The ID of the Group.
 	SecurityGroupId *string `json:"securityGroupId,omitempty"`
 	// The IP (CIDR) to which the rule applies.
-	SourceIP string `json:"sourceIP"`
+	SourceIP *string `json:"sourceIP,omitempty"`
 	// Indicates whether the security group rule is stateful or stateless (used only for security groups, default value for them will be true).
 	Stateful *bool `json:"stateful,omitempty"`
 	// The type of the rule (e.g., \"ACL\", \"SecurityRule\").
@@ -55,11 +56,10 @@ type _CreateRulePayload CreateRulePayload
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateRulePayload(instanceId string, product string, sourceIP string, types string) *CreateRulePayload {
+func NewCreateRulePayload(instanceId string, product string, types string) *CreateRulePayload {
 	this := CreateRulePayload{}
 	this.InstanceId = instanceId
 	this.Product = product
-	this.SourceIP = sourceIP
 	this.Type = types
 	return &this
 }
@@ -166,6 +166,38 @@ func (o *CreateRulePayload) HasEtherType() bool {
 // SetEtherType gets a reference to the given string and assigns it to the EtherType field.
 func (o *CreateRulePayload) SetEtherType(v string) {
 	o.EtherType = &v
+}
+
+// GetIcmpParameters returns the IcmpParameters field value if set, zero value otherwise.
+func (o *CreateRulePayload) GetIcmpParameters() ICMPParameters {
+	if o == nil || IsNil(o.IcmpParameters) {
+		var ret ICMPParameters
+		return ret
+	}
+	return *o.IcmpParameters
+}
+
+// GetIcmpParametersOk returns a tuple with the IcmpParameters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateRulePayload) GetIcmpParametersOk() (*ICMPParameters, bool) {
+	if o == nil || IsNil(o.IcmpParameters) {
+		return nil, false
+	}
+	return o.IcmpParameters, true
+}
+
+// HasIcmpParameters returns a boolean if a field has been set.
+func (o *CreateRulePayload) HasIcmpParameters() bool {
+	if o != nil && !IsNil(o.IcmpParameters) {
+		return true
+	}
+
+	return false
+}
+
+// SetIcmpParameters gets a reference to the given ICMPParameters and assigns it to the IcmpParameters field.
+func (o *CreateRulePayload) SetIcmpParameters(v ICMPParameters) {
+	o.IcmpParameters = &v
 }
 
 // GetInstanceId returns the InstanceId field value
@@ -376,28 +408,36 @@ func (o *CreateRulePayload) SetSecurityGroupId(v string) {
 	o.SecurityGroupId = &v
 }
 
-// GetSourceIP returns the SourceIP field value
+// GetSourceIP returns the SourceIP field value if set, zero value otherwise.
 func (o *CreateRulePayload) GetSourceIP() string {
-	if o == nil {
+	if o == nil || IsNil(o.SourceIP) {
 		var ret string
 		return ret
 	}
-
-	return o.SourceIP
+	return *o.SourceIP
 }
 
-// GetSourceIPOk returns a tuple with the SourceIP field value
+// GetSourceIPOk returns a tuple with the SourceIP field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateRulePayload) GetSourceIPOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SourceIP) {
 		return nil, false
 	}
-	return &o.SourceIP, true
+	return o.SourceIP, true
 }
 
-// SetSourceIP sets field value
+// HasSourceIP returns a boolean if a field has been set.
+func (o *CreateRulePayload) HasSourceIP() bool {
+	if o != nil && !IsNil(o.SourceIP) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceIP gets a reference to the given string and assigns it to the SourceIP field.
 func (o *CreateRulePayload) SetSourceIP(v string) {
-	o.SourceIP = v
+	o.SourceIP = &v
 }
 
 // GetStateful returns the Stateful field value if set, zero value otherwise.
@@ -475,6 +515,9 @@ func (o CreateRulePayload) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EtherType) {
 		toSerialize["etherType"] = o.EtherType
 	}
+	if !IsNil(o.IcmpParameters) {
+		toSerialize["icmpParameters"] = o.IcmpParameters
+	}
 	toSerialize["instanceId"] = o.InstanceId
 	if !IsNil(o.Offset) {
 		toSerialize["offset"] = o.Offset
@@ -492,7 +535,9 @@ func (o CreateRulePayload) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SecurityGroupId) {
 		toSerialize["securityGroupId"] = o.SecurityGroupId
 	}
-	toSerialize["sourceIP"] = o.SourceIP
+	if !IsNil(o.SourceIP) {
+		toSerialize["sourceIP"] = o.SourceIP
+	}
 	if !IsNil(o.Stateful) {
 		toSerialize["stateful"] = o.Stateful
 	}
@@ -512,7 +557,6 @@ func (o *CreateRulePayload) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"instanceId",
 		"product",
-		"sourceIP",
 		"type",
 	}
 
@@ -546,6 +590,7 @@ func (o *CreateRulePayload) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "direction")
 		delete(additionalProperties, "etherType")
+		delete(additionalProperties, "icmpParameters")
 		delete(additionalProperties, "instanceId")
 		delete(additionalProperties, "offset")
 		delete(additionalProperties, "portRange")
