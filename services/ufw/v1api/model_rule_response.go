@@ -25,6 +25,7 @@ type RuleResponse struct {
 	Direction               *string                 `json:"direction,omitempty"`
 	ErrorMessage            *string                 `json:"errorMessage,omitempty"`
 	EtherType               *string                 `json:"etherType,omitempty"`
+	IcmpParameters          *ICMPParameters         `json:"icmpParameters,omitempty"`
 	InstanceId              string                  `json:"instanceId"`
 	InstanceName            *string                 `json:"instanceName,omitempty"`
 	IpRange                 *string                 `json:"ipRange,omitempty"`
@@ -220,6 +221,38 @@ func (o *RuleResponse) HasEtherType() bool {
 // SetEtherType gets a reference to the given string and assigns it to the EtherType field.
 func (o *RuleResponse) SetEtherType(v string) {
 	o.EtherType = &v
+}
+
+// GetIcmpParameters returns the IcmpParameters field value if set, zero value otherwise.
+func (o *RuleResponse) GetIcmpParameters() ICMPParameters {
+	if o == nil || IsNil(o.IcmpParameters) {
+		var ret ICMPParameters
+		return ret
+	}
+	return *o.IcmpParameters
+}
+
+// GetIcmpParametersOk returns a tuple with the IcmpParameters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleResponse) GetIcmpParametersOk() (*ICMPParameters, bool) {
+	if o == nil || IsNil(o.IcmpParameters) {
+		return nil, false
+	}
+	return o.IcmpParameters, true
+}
+
+// HasIcmpParameters returns a boolean if a field has been set.
+func (o *RuleResponse) HasIcmpParameters() bool {
+	if o != nil && !IsNil(o.IcmpParameters) {
+		return true
+	}
+
+	return false
+}
+
+// SetIcmpParameters gets a reference to the given ICMPParameters and assigns it to the IcmpParameters field.
+func (o *RuleResponse) SetIcmpParameters(v ICMPParameters) {
+	o.IcmpParameters = &v
 }
 
 // GetInstanceId returns the InstanceId field value
@@ -749,6 +782,9 @@ func (o RuleResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EtherType) {
 		toSerialize["etherType"] = o.EtherType
 	}
+	if !IsNil(o.IcmpParameters) {
+		toSerialize["icmpParameters"] = o.IcmpParameters
+	}
 	toSerialize["instanceId"] = o.InstanceId
 	if !IsNil(o.InstanceName) {
 		toSerialize["instanceName"] = o.InstanceName
@@ -843,6 +879,7 @@ func (o *RuleResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "direction")
 		delete(additionalProperties, "errorMessage")
 		delete(additionalProperties, "etherType")
+		delete(additionalProperties, "icmpParameters")
 		delete(additionalProperties, "instanceId")
 		delete(additionalProperties, "instanceName")
 		delete(additionalProperties, "ipRange")
