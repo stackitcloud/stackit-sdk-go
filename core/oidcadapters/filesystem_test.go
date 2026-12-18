@@ -3,6 +3,7 @@ package oidcadapters
 import (
 	"context"
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -46,26 +47,29 @@ func TestReadJWTFromFileSystem(t *testing.T) {
 			wantToken: validJwt,
 			wantErr:   false,
 		},
+		{
+			name:      "Valid JWT with multiple line break (LF)",
+			token:     validJwt + "\n\n\n\n\n\n\n",
+			wantToken: validJwt,
+			wantErr:   false,
+		},
+		{
+			name:      "Valid JWT with multiple line break (CRLF)",
+			token:     validJwt + "\r\n\r\n\r\n\r\n",
+			wantToken: validJwt,
+			wantErr:   false,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			file, err := os.CreateTemp("", "*.token")
-			if err != nil {
-				t.Fatalf("Creating temporary file: %s", err)
-			}
-			defer func() {
-				if err := os.Remove(file.Name()); err != nil {
-					t.Fatalf("Removing temporary file: %s", err)
-				}
-			}()
-			_ = file.Close()
+			filePath := filepath.Join(t.TempDir(), "test.token")
 
-			err = os.WriteFile(file.Name(), []byte(tt.token), os.ModeAppend)
+			err := os.WriteFile(filePath, []byte(tt.token), 0o600)
 			if err != nil {
 				t.Fatalf("Writing temporary file: %s", err)
 			}
 
-			token, err := ReadJWTFromFileSystem(file.Name())(context.Background())
+			token, err := ReadJWTFromFileSystem(filePath)(context.Background())
 			if tt.wantErr {
 				if err == nil {
 					t.Fatalf("Reading JWT from file system: expected error, got none")
