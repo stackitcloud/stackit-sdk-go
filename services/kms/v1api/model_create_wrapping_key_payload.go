@@ -26,7 +26,7 @@ type CreateWrappingKeyPayload struct {
 	Description *string `json:"description,omitempty"`
 	// The display name to distinguish multiple wrapping keys. Valid characters: letters, digits, underscores and hyphens.
 	DisplayName string `json:"displayName" validate:"regexp=^[a-zA-Z0-9_-]+$"`
-	// The underlying system that is responsible for protecting the key material. Possible values are \"software\" or \"hsm\"
+	// The underlying system that is responsible for protecting the key material. Possible values are \"software\" or \"hsm\". ⚠️ Note: Protection value 'hsm' is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.
 	Protection           string          `json:"protection"`
 	Purpose              WrappingPurpose `json:"purpose"`
 	AdditionalProperties map[string]interface{}
