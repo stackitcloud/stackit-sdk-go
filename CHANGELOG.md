@@ -1,5 +1,8 @@
 ## Release (2026-MM-DD)
 
+- `core`:
+  - [v0.27.3](core/CHANGELOG.md#v0273)
+    - **Bugfix:** Fix `ReadJWTFromFileSystem` failing on trailing line breaks (regression since [v0.27.2](#v0272)) by trimming them.
 - `alb`:
   - [v0.21.1](services/alb/CHANGELOG.md#v0211)
     - `v2api`:
