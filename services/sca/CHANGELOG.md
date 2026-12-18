@@ -1,3 +1,6 @@
+## v0.5.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.5.0
 - `v1betaapi`:
   - **Feature:** Add new method `DeleteEnvironment` to delete an environment

@@ -1,3 +1,6 @@
+## v0.21.2
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.21.1
 - `v2api`:
   - **Improvement:** Update documentation of target limits: up to 100 target pools per Application Load Balancer, and up to 250 targets per pool with 5000 targets in total across all target pools

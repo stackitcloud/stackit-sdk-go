@@ -1,3 +1,6 @@
+## v1.18.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v1.18.0
 - `v2api`
   - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
