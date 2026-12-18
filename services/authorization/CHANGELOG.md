@@ -1,3 +1,6 @@
+## v0.17.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.17.0
 - Update regex of `ResourceType` field in model structs `AddCustomRoleResponse`, `AddMembersPayload`, `GetRoleResponse`, `ListMembersResponse`, `MembersResponse`, `RemoveMembersPayload`, `RolesResponse`, `UpdateRoleResponse`, `UserMembership`, `UserPermission`
 

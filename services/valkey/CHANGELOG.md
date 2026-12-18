@@ -1,3 +1,6 @@
+## v0.4.3
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.4.2
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.1` to `v0.27.2`
 

@@ -1,3 +1,6 @@
+## v1.15.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v1.15.0
 - `v2api`:
   - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)

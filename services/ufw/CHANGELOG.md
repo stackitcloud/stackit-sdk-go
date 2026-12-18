@@ -1,3 +1,6 @@
+## v0.4.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.4.0
 - **Feature:** Add optional `SyncStatus` field to `RuleResponse`
 

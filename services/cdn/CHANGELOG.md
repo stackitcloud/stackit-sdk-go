@@ -1,3 +1,6 @@
+## v1.24.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v1.24.0
 - `v1api`:
   - **Feature:** Add `CreateWafCustomRule`, `GetWafCustomRule`, `ListWafCustomRules`, `PatchWafCustomRule` and `DeleteWafCustomRule` to manage a project's custom WAF rules

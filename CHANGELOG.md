@@ -1,9 +1,13 @@
 ## Release (2026-MM-DD)
 
+## Release (2026-12-18)
+
 - `core`:
   - [v0.27.3](core/CHANGELOG.md#v0273)
     - **Bugfix:** Fix `ReadJWTFromFileSystem` failing on trailing line breaks (regression since [v0.27.2](#v0272)) by trimming them.
 - `alb`:
+  - [v0.21.2](services/alb/CHANGELOG.md#v0212)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.21.1](services/alb/CHANGELOG.md#v0211)
     - `v2api`:
       - **Improvement:** Update documentation of target pool and target limits
@@ -12,63 +16,194 @@
       - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
       - **Improvement:** Update HTTP health-check path validation regex and access-log documentation
 - `albwaf`:
+  - [v0.14.1](services/albwaf/CHANGELOG.md#v0141)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.14.0](services/albwaf/CHANGELOG.md#v0140)
     - **Breaking Change:** Removed deprecated packages `v1alphaapi` and `v1betaapi`. Migrate to `v1api`
     - `v1api`:
       - **Feature:** Add `URL_DECODE`, `HEX_DECODE` and `BASE64_DECODE` values to the `Transformation` enum
       - **Improvement:** Update model documentation
 - `authorization`:
+  - [v0.17.1](services/authorization/CHANGELOG.md#v0171)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.17.0](services/authorization/CHANGELOG.md#v0170)
     - Update regex of `ResourceType` field in model structs `AddCustomRoleResponse`, `AddMembersPayload`, `GetRoleResponse`, `ListMembersResponse`, `MembersResponse`, `RemoveMembersPayload`, `RolesResponse`, `UpdateRoleResponse`, `UserMembership`, `UserPermission`
 - `automation`:
+  - [v0.4.1](services/automation/CHANGELOG.md#v041)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.4.0](services/automation/CHANGELOG.md#v040)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` model
 - `cdn`:
+  - [v1.24.1](services/cdn/CHANGELOG.md#v1241)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v1.24.0](services/cdn/CHANGELOG.md#v1240)
     - `v1api`:
       - **Feature:** Add support for managing custom WAF rules in a project and applying them to Premium WAF distributions
+- `certificates`:
+  - [v1.10.4](services/certificates/CHANGELOG.md#v1104)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `cost`:
+  - [v0.5.7](services/cost/CHANGELOG.md#v057)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `dns`:
+  - [v0.26.4](services/dns/CHANGELOG.md#v0264)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `dremio`:
+  - [v0.8.4](services/dremio/CHANGELOG.md#v084)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `edge`:
+  - [v0.14.4](services/edge/CHANGELOG.md#v0144)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `functions`:
+  - [v0.3.1](services/functions/CHANGELOG.md#v031)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.3.0](services/functions/CHANGELOG.md#v030)
     - `v1alphaapi`:
       - **Feature:** Add optional field `PinnedOciReference` to `CreateRevisionPayload` and `Revision` models
+- `git`:
+  - [v0.16.4](services/git/CHANGELOG.md#v0164)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `iaas`:
+  - [v1.17.1](services/iaas/CHANGELOG.md#v1171)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v1.17.0](services/iaas/CHANGELOG.md#v1170)
     - `v2alpha1api`:
       - Align package to latest API specification
   - [v1.16.4](services/iaas/CHANGELOG.md#v1164)
     - **Dependencies:** Bump STACKIT SDK resourcemanager module from `v0.28.0` to `v0.28.3`
 - `identity`:
+  - [v0.1.1](services/identity/CHANGELOG.md#v011)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.1.0](services/identity/CHANGELOG.md#v010)
     - **New:** SDK module for STACKIT identity service.
     - `v1`: New package which can be used for communication with the identity v1 API
+- `intake`:
+  - [v0.12.4](services/intake/CHANGELOG.md#v0124)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `kms`:
+  - [v1.14.4](services/kms/CHANGELOG.md#v1144)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `lbiplists`:
+  - [v0.1.5](services/lbiplists/CHANGELOG.md#v015)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.1.4](services/lbiplists/CHANGELOG.md#v014)
     - `v1alphaapi`:
       - **Improvement:** Update `UploadIPListPayload` documentation with the supported TXT/CSV formats and request rate limit
 - `loadbalancer`:
+  - [v1.18.1](services/loadbalancer/CHANGELOG.md#v1181)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v1.18.0](services/loadbalancer/CHANGELOG.md#v1180)
     - `v2api`:
       - **Feature:** Add `DisableConnectionReuse` to HTTP health checks
       - **Improvement:** Add a validation tag for HTTP health-check paths and clarify the STACKIT Telemetry Router requirement for viewing access logs
+- `logme`:
+  - [v1.6.3](services/logme/CHANGELOG.md#v163)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `logs`:
+  - [v0.13.4](services/logs/CHANGELOG.md#v0134)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `mariadb`:
+  - [v1.4.3](services/mariadb/CHANGELOG.md#v143)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `modelexperiments`:
+  - [v0.3.6](services/modelexperiments/CHANGELOG.md#v036)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `modelserving`:
+  - [v0.14.4](services/modelserving/CHANGELOG.md#v0144)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `mongodbflex`:
+  - [v1.15.1](services/mongodbflex/CHANGELOG.md#v1151)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v1.15.0](services/mongodbflex/CHANGELOG.md#v1150)
     - `v2api`:
       - **Breaking Change/Fix:** `Size` field of `StorageUpdate` changed from type `*int32` to `*int64` (`GetSize`, `GetSizeOk` and `SetSize` changed accordingly)
         The type now matches `Storage.Size`, which was already `*int64`.
 - `objectstorage`:
+  - [v1.15.1](services/objectstorage/CHANGELOG.md#v1151)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v1.15.0](services/objectstorage/CHANGELOG.md#v1150)
     - `v1api`:
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
     - `v2api`:
       - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policiy
+- `observability`:
+  - [v0.26.4](services/observability/CHANGELOG.md#v0264)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `opensearch`:
+  - [v1.5.3](services/opensearch/CHANGELOG.md#v153)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `postgresflex`:
+  - [v1.16.4](services/postgresflex/CHANGELOG.md#v1164)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `rabbitmq`:
+  - [v1.5.3](services/rabbitmq/CHANGELOG.md#v153)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `redis`:
+  - [v1.6.3](services/redis/CHANGELOG.md#v163)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `registry`:
+  - [v0.3.4](services/registry/CHANGELOG.md#v034)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `resourcemanager`:
+  - [v0.28.4](services/resourcemanager/CHANGELOG.md#v0284)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `runcommand`:
+  - [v1.12.3](services/runcommand/CHANGELOG.md#v1123)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `sca`:
+  - [v0.5.1](services/sca/CHANGELOG.md#v051)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.5.0](services/sca/CHANGELOG.md#v050)
     - `v1betaapi`:
       - **Feature:** Add new method `DeleteEnvironment`
       - **Feature:** Add optional field `IsImagePrivate` to `Container` model
+- `scf`:
+  - [v0.11.4](services/scf/CHANGELOG.md#v0114)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `secretsmanager`:
+  - [v0.21.4](services/secretsmanager/CHANGELOG.md#v0214)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `serverbackup`:
+  - [v1.9.3](services/serverbackup/CHANGELOG.md#v193)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `serverupdate`:
+  - [v1.7.3](services/serverupdate/CHANGELOG.md#v173)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `serviceaccount`:
+  - [v0.22.4](services/serviceaccount/CHANGELOG.md#v0224)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `serviceenablement`:
+  - [v1.8.4](services/serviceenablement/CHANGELOG.md#v184)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `sfs`:
+  - [v0.13.5](services/sfs/CHANGELOG.md#v0135)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `ske`:
+  - [v1.23.4](services/ske/CHANGELOG.md#v1234)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `sqlserverflex`:
+  - [v1.20.4](services/sqlserverflex/CHANGELOG.md#v1204)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `stackitmarketplace`:
+  - [v1.20.3](services/stackitmarketplace/CHANGELOG.md#v1203)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `telemetrylink`:
+  - [v0.7.4](services/telemetrylink/CHANGELOG.md#v074)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `telemetryrouter`:
+  - [v0.7.4](services/telemetryrouter/CHANGELOG.md#v074)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 - `ufw`:
+  - [v0.4.1](services/ufw/CHANGELOG.md#v041)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `SyncStatus` field to `RuleResponse`
+- `valkey`:
+  - [v0.4.3](services/valkey/CHANGELOG.md#v043)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+- `vpn`:
+  - [v0.16.4](services/vpn/CHANGELOG.md#v0164)
+    - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 
 ## Release (2026-12-10)
 

@@ -1,3 +1,6 @@
+## v0.1.5
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v0.1.4
 - `v1alphaapi`:
   - **Improvement:** Update `UploadIPListPayload` documentation with the 20 requests-per-minute rate limit and supported TXT/CSV formats
