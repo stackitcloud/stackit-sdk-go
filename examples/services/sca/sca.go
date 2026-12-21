@@ -274,4 +274,11 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UpdateEnvironmentSecrets`: %v\n", err)
 		os.Exit(1)
 	}
+
+	// Delete environment
+	_, err = scaClient.DefaultAPI.DeleteEnvironment(context.Background(), projectID, region, env.GetId()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DeleteEnvironment`: %v\n", err)
+		os.Exit(1)
+	}
 }

@@ -44,6 +44,7 @@ replace (
 )
 
 require (
+	github.com/google/uuid v1.6.0
 	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1
@@ -84,7 +85,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1
 )
 
-require (
-	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
-	github.com/google/uuid v1.6.0 // indirect
-)
+require github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
