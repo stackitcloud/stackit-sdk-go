@@ -1,6 +1,14 @@
-## v0.4.4
+## v0.5.2
 - `v1betaapi`:
     - **Feature:** Add waiters and examples to v1beta
+
+## v0.5.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
+## v0.5.0
+- `v1betaapi`:
+  - **Feature:** Add new method `DeleteEnvironment` to delete an environment
+  - **Feature:** Add optional field `IsImagePrivate` to `Container` model to indicate if the image is stored in a private registry
 
 ## v0.4.3
 - **Fix:** Correct serialization of `form`-style object query parameters and ignore `nil` values in the request parameter helper

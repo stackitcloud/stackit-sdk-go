@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// WafType Enable or disable the Premium WAF. Do note that enabling the Premium WAF will cause additional fees.  Some features are gated behind the Premium WAF, like additional, **premium-only rules** and the ability to create **custom rules** (not yet implemented)
+// WafType Enable or disable the Premium WAF. Do note that enabling the Premium WAF will cause additional fees.  Some features are gated behind the Premium WAF, such as additional **premium-only rules** and attaching **custom rules** to a distribution (any project may create custom rules in its rule library).
 type WafType string
 
 // List of WafType

@@ -3,6 +3,7 @@ package oidcadapters
 import (
 	"context"
 	"os"
+	"strings"
 
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -18,6 +19,7 @@ func ReadJWTFromFileSystem(tokenFilePath string) OIDCTokenFunc {
 			return "", err
 		}
 		tokenStr := string(token)
+		tokenStr = strings.TrimRight(tokenStr, "\r\n")
 		_, _, err = parser.ParseUnverified(tokenStr, jwt.MapClaims{})
 		if err != nil {
 			return "", err

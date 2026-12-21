@@ -38,8 +38,10 @@ type CreateRevisionPayload struct {
 	// OCI Registry pull credential to use for pulling the revision's image.
 	OciPullCredentialId *string `json:"oci_pull_credential_id,omitempty"`
 	// OCI reference for the revision.
-	OciReference string                      `json:"oci_reference" validate:"regexp=(:[vV]?\\d+\\.\\d+\\.\\d+(@sha256:[a-fA-F0-9]{64})?)$|((:latest)?@sha256:[a-fA-F0-9]{64})$"`
-	State        *CreateRevisionPayloadState `json:"state,omitempty"`
+	OciReference string `json:"oci_reference" validate:"regexp=(:[vV]?\\d+\\.\\d+\\.\\d+(@sha256:[a-fA-F0-9]{64})?)$|((:latest)?@sha256:[a-fA-F0-9]{64})$"`
+	// Pinned OCI reference used for the revision.
+	PinnedOciReference *string                     `json:"pinned_oci_reference,omitempty"`
+	State              *CreateRevisionPayloadState `json:"state,omitempty"`
 	// Error message related to this revision.
 	StateError *string `json:"state_error,omitempty"`
 	// Time the function was last updated.
@@ -376,6 +378,38 @@ func (o *CreateRevisionPayload) SetOciReference(v string) {
 	o.OciReference = v
 }
 
+// GetPinnedOciReference returns the PinnedOciReference field value if set, zero value otherwise.
+func (o *CreateRevisionPayload) GetPinnedOciReference() string {
+	if o == nil || IsNil(o.PinnedOciReference) {
+		var ret string
+		return ret
+	}
+	return *o.PinnedOciReference
+}
+
+// GetPinnedOciReferenceOk returns a tuple with the PinnedOciReference field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateRevisionPayload) GetPinnedOciReferenceOk() (*string, bool) {
+	if o == nil || IsNil(o.PinnedOciReference) {
+		return nil, false
+	}
+	return o.PinnedOciReference, true
+}
+
+// HasPinnedOciReference returns a boolean if a field has been set.
+func (o *CreateRevisionPayload) HasPinnedOciReference() bool {
+	if o != nil && !IsNil(o.PinnedOciReference) {
+		return true
+	}
+
+	return false
+}
+
+// SetPinnedOciReference gets a reference to the given string and assigns it to the PinnedOciReference field.
+func (o *CreateRevisionPayload) SetPinnedOciReference(v string) {
+	o.PinnedOciReference = &v
+}
+
 // GetState returns the State field value if set, zero value otherwise.
 func (o *CreateRevisionPayload) GetState() CreateRevisionPayloadState {
 	if o == nil || IsNil(o.State) {
@@ -572,6 +606,9 @@ func (o CreateRevisionPayload) ToMap() (map[string]interface{}, error) {
 		toSerialize["oci_pull_credential_id"] = o.OciPullCredentialId
 	}
 	toSerialize["oci_reference"] = o.OciReference
+	if !IsNil(o.PinnedOciReference) {
+		toSerialize["pinned_oci_reference"] = o.PinnedOciReference
+	}
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
@@ -641,6 +678,7 @@ func (o *CreateRevisionPayload) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "oci_pull_credential_id")
 		delete(additionalProperties, "oci_reference")
+		delete(additionalProperties, "pinned_oci_reference")
 		delete(additionalProperties, "state")
 		delete(additionalProperties, "state_error")
 		delete(additionalProperties, "updated_at")

@@ -1,3 +1,6 @@
+## v1.17.1
+- **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
+
 ## v1.17.0
 - `v2alpha1api`:
   - Align package to latest API specification

@@ -1,3 +1,6 @@
+## v0.27.3
+- **Bugfix:** Fix `ReadJWTFromFileSystem` failing on trailing line breaks (regression since [v0.27.2](#v0272)) by trimming them.
+
 ## v0.27.2
 - **Dependencies:** Bump `github.com/golang-jwt/jwt/v5` from `v5.3.1` to `v5.4.0`
 

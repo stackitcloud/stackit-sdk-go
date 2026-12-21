@@ -4,7 +4,7 @@ go 1.25.9
 
 // This is not needed in production. This is only here to point the golangci linter to the local versions instead of the last release on GitHub.
 replace (
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.2 => ../../core
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.3 => ../../core
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0 => ../../services/authorization
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1 => ../../services/automation
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3 => ../../services/cost
@@ -14,6 +14,7 @@ replace (
 	github.com/stackitcloud/stackit-sdk-go/services/functions v0.1.0 => ../../services/functions
 	github.com/stackitcloud/stackit-sdk-go/services/git v0.15.0 => ../../services/git
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.15.1 => ../../services/iaas
+	github.com/stackitcloud/stackit-sdk-go/services/identity v0.1.0 => ../../services/identity
 	github.com/stackitcloud/stackit-sdk-go/services/intake v0.12.0 => ../../services/intake
 	github.com/stackitcloud/stackit-sdk-go/services/kms v1.14.0 => ../../services/kms
 	github.com/stackitcloud/stackit-sdk-go/services/loadbalancer v1.17.0 => ../../services/loadbalancer
@@ -44,8 +45,7 @@ replace (
 )
 
 require (
-	github.com/google/uuid v1.6.0
-	github.com/stackitcloud/stackit-sdk-go/core v0.27.2
+	github.com/stackitcloud/stackit-sdk-go/core v0.27.3
 	github.com/stackitcloud/stackit-sdk-go/services/authorization v0.16.0
 	github.com/stackitcloud/stackit-sdk-go/services/automation v0.2.1
 	github.com/stackitcloud/stackit-sdk-go/services/cost v0.5.3
@@ -55,6 +55,7 @@ require (
 	github.com/stackitcloud/stackit-sdk-go/services/functions v0.1.0
 	github.com/stackitcloud/stackit-sdk-go/services/git v0.15.0
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.15.1
+	github.com/stackitcloud/stackit-sdk-go/services/identity v0.1.0
 	github.com/stackitcloud/stackit-sdk-go/services/intake v0.12.0
 	github.com/stackitcloud/stackit-sdk-go/services/kms v1.14.0
 	github.com/stackitcloud/stackit-sdk-go/services/loadbalancer v1.17.0
