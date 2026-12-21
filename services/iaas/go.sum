@@ -6,5 +6,5 @@ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/stackitcloud/stackit-sdk-go/core v0.27.3 h1:BgaCduJ/kPgCMwwqAchd2OZegtCUW/Dx0huFdwcDDl0=
 github.com/stackitcloud/stackit-sdk-go/core v0.27.3/go.mod h1:SzK1EGzuBP/MUgUxLyR0mmqOO3h0RbDH6bst7eyqkXE=
-github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.3 h1:q/c+G5MibTCPTxbPpauZlbTpLkRWNdJS2GMT5zn94u0=
-github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.3/go.mod h1:LD8ilb1sZglUWOIaGoL72DqNV/FZJHzRhTXnWY5etDo=
+github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.4 h1:8dHNpGhJX/6ACcDZ/BOH56XvBnxcdF6aTVjtnx8cDvo=
+github.com/stackitcloud/stackit-sdk-go/services/resourcemanager v0.28.4/go.mod h1:uYDfN9HMsSfk+67A9YG/BtrRUkr3GaXkYPoLGAo3Blo=
