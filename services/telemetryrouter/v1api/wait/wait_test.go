@@ -320,6 +320,13 @@ func TestCreateDestinationWaitHandler(t *testing.T) {
 			wantResp:      true,
 		},
 		{
+			desc:          "create_succeeded_unhealthy",
+			getFails:      false,
+			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_UNHEALTHY,
+			wantErr:       false,
+			wantResp:      true,
+		},
+		{
 			desc:          "get_fails",
 			getFails:      true,
 			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_UNKNOWN_DEFAULT_OPEN_API,
@@ -381,6 +388,13 @@ func TestUpdateDestinationWaitHandler(t *testing.T) {
 			wantResp:      true,
 		},
 		{
+			desc:          "update_succeeded_unhealthy",
+			getFails:      false,
+			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_UNHEALTHY,
+			wantErr:       false,
+			wantResp:      true,
+		},
+		{
 			desc:          "get_fails",
 			getFails:      true,
 			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_UNKNOWN_DEFAULT_OPEN_API,
@@ -438,6 +452,13 @@ func TestPartialUpdateDestinationWaitHandler(t *testing.T) {
 			desc:          "partial_update_succeeded",
 			getFails:      false,
 			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_ACTIVE,
+			wantErr:       false,
+			wantResp:      true,
+		},
+		{
+			desc:          "partial_update_succeeded_unhealthy",
+			getFails:      false,
+			resourceState: telemetryrouter.DESTINATIONRESPONSESTATUS_UNHEALTHY,
 			wantErr:       false,
 			wantResp:      true,
 		},

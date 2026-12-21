@@ -1,5 +1,11 @@
 ## Release (2026-MM-DD)
 
+- `telemetryrouter`:
+  - [v0.8.0](services/telemetryrouter/CHANGELOG.md#v080)
+    - `v1api`:
+      - **Feature:** Add `unhealthy` value to the `DestinationResponseStatus` enum
+      - **Improvement:** `CreateDestinationWaitHandler`, `UpdateDestinationWaitHandler` and `PartialUpdateDestinationWaitHandler` also treat the `unhealthy` status as successfully created/updated
+
 ## Release (2026-12-18)
 
 - `core`:

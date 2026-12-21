@@ -22,6 +22,7 @@ type DestinationResponseStatus string
 const (
 	DESTINATIONRESPONSESTATUS_RECONCILING              DestinationResponseStatus = "reconciling"
 	DESTINATIONRESPONSESTATUS_ACTIVE                   DestinationResponseStatus = "active"
+	DESTINATIONRESPONSESTATUS_UNHEALTHY                DestinationResponseStatus = "unhealthy"
 	DESTINATIONRESPONSESTATUS_DELETING                 DestinationResponseStatus = "deleting"
 	DESTINATIONRESPONSESTATUS_UNKNOWN_DEFAULT_OPEN_API DestinationResponseStatus = "unknown_default_open_api"
 )
@@ -30,6 +31,7 @@ const (
 var AllowedDestinationResponseStatusEnumValues = []DestinationResponseStatus{
 	"reconciling",
 	"active",
+	"unhealthy",
 	"deleting",
 	"unknown_default_open_api",
 }

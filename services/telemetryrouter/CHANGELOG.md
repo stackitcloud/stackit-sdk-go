@@ -1,3 +1,8 @@
+## v0.8.0
+- `v1api`:
+  - **Feature:** Add `unhealthy` value to the `DestinationResponseStatus` enum
+  - **Improvement:** `CreateDestinationWaitHandler`, `UpdateDestinationWaitHandler` and `PartialUpdateDestinationWaitHandler` also treat the `unhealthy` status as successfully created/updated
+
 ## v0.7.4
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 
