@@ -92,8 +92,10 @@ func CreateDestinationWaitHandler(ctx context.Context, a telemetryrouter.Default
 			}
 			return d.Status, nil
 		},
+		// "unhealthy" also means the destination was created/updated correctly
 		ActiveState: []telemetryrouter.DestinationResponseStatus{
 			telemetryrouter.DESTINATIONRESPONSESTATUS_ACTIVE,
+			telemetryrouter.DESTINATIONRESPONSESTATUS_UNHEALTHY,
 		},
 		ErrorState: []telemetryrouter.DestinationResponseStatus{
 			telemetryrouter.DESTINATIONRESPONSESTATUS_DELETING,
@@ -124,8 +126,10 @@ func updateDestinationWaitHandler(ctx context.Context, a telemetryrouter.Default
 			}
 			return d.Status, nil
 		},
+		// "unhealthy" also means the destination was created/updated correctly
 		ActiveState: []telemetryrouter.DestinationResponseStatus{
 			telemetryrouter.DESTINATIONRESPONSESTATUS_ACTIVE,
+			telemetryrouter.DESTINATIONRESPONSESTATUS_UNHEALTHY,
 		},
 		ErrorState: []telemetryrouter.DestinationResponseStatus{
 			telemetryrouter.DESTINATIONRESPONSESTATUS_DELETING,
