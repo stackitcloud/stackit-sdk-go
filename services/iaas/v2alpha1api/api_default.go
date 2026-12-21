@@ -624,6 +624,24 @@ type DefaultAPI interface {
 	ListRoutingTablesOfAreaExecute(r ApiListRoutingTablesOfAreaRequest) (*RoutingTableListResponse, error)
 
 	/*
+		ListVPCNetworkRangeNetworks List networks of a regional network range.
+
+		Get a list of all networks with their CIDRs allocated from a network range of a VPC in this region.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param projectId The identifier (ID) of a STACKIT Project.
+		@param vpcId The unique identifier (ID) of the target STACKIT VPC in the request path.
+		@param region The STACKIT Region of the resources.
+		@param networkRangeId The identifier (ID) of a STACKIT Network Range.
+		@return ApiListVPCNetworkRangeNetworksRequest
+	*/
+	ListVPCNetworkRangeNetworks(ctx context.Context, projectId string, vpcId string, region string, networkRangeId string) ApiListVPCNetworkRangeNetworksRequest
+
+	// ListVPCNetworkRangeNetworksExecute executes the request
+	//  @return VPCNetworkRangeNetworkList
+	ListVPCNetworkRangeNetworksExecute(r ApiListVPCNetworkRangeNetworksRequest) (*VPCNetworkRangeNetworkList, error)
+
+	/*
 		ListVPCNetworkRanges List all regional network ranges in a VPC.
 
 		Get a list of all network ranges in a VPC for this region.
@@ -6811,11 +6829,18 @@ type ApiListNetworksRequest struct {
 	projectId     string
 	region        string
 	labelSelector *string
+	filter        *string
 }
 
 // Filter resources by labels.
 func (r ApiListNetworksRequest) LabelSelector(labelSelector string) ApiListNetworksRequest {
 	r.labelSelector = &labelSelector
+	return r
+}
+
+// Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details.
+func (r ApiListNetworksRequest) Filter(filter string) ApiListNetworksRequest {
+	r.filter = &filter
 	return r
 }
 
@@ -6874,6 +6899,9 @@ func (a *DefaultAPIService) ListNetworksExecute(r ApiListNetworksRequest) (*Netw
 
 	if r.labelSelector != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "label_selector", r.labelSelector, "form", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -7977,6 +8005,216 @@ func (a *DefaultAPIService) ListRoutingTablesOfAreaExecute(r ApiListRoutingTable
 			return localVarReturnValue, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+		}
+		return localVarReturnValue, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &oapierror.GenericOpenAPIError{
+			StatusCode:   localVarHTTPResponse.StatusCode,
+			Body:         localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, newErr
+	}
+
+	return localVarReturnValue, nil
+}
+
+type ApiListVPCNetworkRangeNetworksRequest struct {
+	ctx            context.Context
+	ApiService     DefaultAPI
+	projectId      string
+	vpcId          string
+	region         string
+	networkRangeId string
+}
+
+func (r ApiListVPCNetworkRangeNetworksRequest) Execute() (*VPCNetworkRangeNetworkList, error) {
+	return r.ApiService.ListVPCNetworkRangeNetworksExecute(r)
+}
+
+/*
+ListVPCNetworkRangeNetworks List networks of a regional network range.
+
+Get a list of all networks with their CIDRs allocated from a network range of a VPC in this region.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param projectId The identifier (ID) of a STACKIT Project.
+	@param vpcId The unique identifier (ID) of the target STACKIT VPC in the request path.
+	@param region The STACKIT Region of the resources.
+	@param networkRangeId The identifier (ID) of a STACKIT Network Range.
+	@return ApiListVPCNetworkRangeNetworksRequest
+*/
+func (a *DefaultAPIService) ListVPCNetworkRangeNetworks(ctx context.Context, projectId string, vpcId string, region string, networkRangeId string) ApiListVPCNetworkRangeNetworksRequest {
+	return ApiListVPCNetworkRangeNetworksRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		projectId:      projectId,
+		vpcId:          vpcId,
+		region:         region,
+		networkRangeId: networkRangeId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return VPCNetworkRangeNetworkList
+func (a *DefaultAPIService) ListVPCNetworkRangeNetworksExecute(r ApiListVPCNetworkRangeNetworksRequest) (*VPCNetworkRangeNetworkList, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *VPCNetworkRangeNetworkList
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.ListVPCNetworkRangeNetworks")
+	if err != nil {
+		return localVarReturnValue, &oapierror.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v2alpha1/projects/{projectId}/vpcs/{vpcId}/regions/{region}/network-ranges/{networkRangeId}/networks"
+	localVarPath = strings.Replace(localVarPath, "{"+"projectId"+"}", url.PathEscape(parameterValueToString(r.projectId, "projectId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpcId"+"}", url.PathEscape(parameterValueToString(r.vpcId, "vpcId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"region"+"}", url.PathEscape(parameterValueToString(r.region, "region")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"networkRangeId"+"}", url.PathEscape(parameterValueToString(r.networkRangeId, "networkRangeId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.projectId) < 36 {
+		return localVarReturnValue, reportError("projectId must have at least 36 elements")
+	}
+	if strlen(r.projectId) > 36 {
+		return localVarReturnValue, reportError("projectId must have less than 36 elements")
+	}
+	if strlen(r.vpcId) < 36 {
+		return localVarReturnValue, reportError("vpcId must have at least 36 elements")
+	}
+	if strlen(r.vpcId) > 36 {
+		return localVarReturnValue, reportError("vpcId must have less than 36 elements")
+	}
+	if strlen(r.networkRangeId) < 36 {
+		return localVarReturnValue, reportError("networkRangeId must have at least 36 elements")
+	}
+	if strlen(r.networkRangeId) > 36 {
+		return localVarReturnValue, reportError("networkRangeId must have less than 36 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, err
+	}
+
+	contextHTTPRequest, ok := r.ctx.Value(config.ContextHTTPRequest).(**http.Request)
+	if ok {
+		*contextHTTPRequest = req
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	contextHTTPResponse, ok := r.ctx.Value(config.ContextHTTPResponse).(**http.Response)
+	if ok {
+		*contextHTTPResponse = localVarHTTPResponse
+	}
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &oapierror.GenericOpenAPIError{
+			Body:         localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+			StatusCode:   localVarHTTPResponse.StatusCode,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 424 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -9455,7 +9693,14 @@ type ApiRetypeVolumeRequest struct {
 	projectId           string
 	region              string
 	volumeId            string
+	dryrun              *bool
 	retypeVolumePayload *RetypeVolumePayload
+}
+
+// Test run without applying changes.
+func (r ApiRetypeVolumeRequest) Dryrun(dryrun bool) ApiRetypeVolumeRequest {
+	r.dryrun = &dryrun
+	return r
 }
 
 // Request a volume retype.
@@ -9523,6 +9768,13 @@ func (a *DefaultAPIService) RetypeVolumeExecute(r ApiRetypeVolumeRequest) error 
 		return reportError("volumeId must have less than 36 elements")
 	}
 
+	if r.dryrun != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dryrun", r.dryrun, "form", "")
+	} else {
+		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dryrun", defaultValue, "form", "")
+		r.dryrun = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
 
