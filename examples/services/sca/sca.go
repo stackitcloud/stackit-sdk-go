@@ -225,6 +225,8 @@ func main() {
 		os.Exit(1)
 	}
 
+	fmt.Printf("Created registry in environemnt with id %q\n", env.GetId())
+
 	// List environment registries
 	registries, err := scaClient.DefaultAPI.ListEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).Execute()
 	if err != nil {
@@ -236,12 +238,14 @@ func main() {
 
 	// Update environment registries with nil to delete existing registries
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentRegistriesPayload(sca.UpdateEnvironmentRegistriesPayload{
-		Registries: nil,
+		Registries: []sca.EnvironmentRegistry{},
 	}).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `UpdateEnvironmentRegistries`: %v\n", err)
 		os.Exit(1)
 	}
+
+	fmt.Printf("Deleted registry in environemnt with id %q\n", env.GetId())
 
 	// Create/Update environment secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
@@ -255,6 +259,8 @@ func main() {
 		os.Exit(1)
 	}
 
+	fmt.Printf("Created secret in environemnt with id %q\n", env.GetId())
+
 	// List environment secrets
 	secrets, err := scaClient.DefaultAPI.ListEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).Execute()
 	if err != nil {
@@ -266,12 +272,14 @@ func main() {
 
 	// Update environment secrets with nil to delete existing secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
-		Secrets: nil,
+		Secrets: []sca.EnvironmentSecret{},
 	}).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `UpdateEnvironmentSecrets`: %v\n", err)
 		os.Exit(1)
 	}
+
+	fmt.Printf("Deleted secret in environment with id %q\n", env.GetId())
 
 	// Delete environment
 	_, err = scaClient.DefaultAPI.DeleteEnvironment(context.Background(), projectID, region, env.GetId()).Execute()
