@@ -5,6 +5,11 @@
     - `v1api`:
       - **Feature:** Add `unhealthy` value to the `DestinationResponseStatus` enum
       - **Improvement:** `CreateDestinationWaitHandler`, `UpdateDestinationWaitHandler` and `PartialUpdateDestinationWaitHandler` also treat the `unhealthy` status as successfully created/updated
+- `ufw`:
+  - [v0.5.0](services/ufw/CHANGELOG.md#v050)
+    - **Breaking Change:** `SourceIP` field of `CreateRulePayload`/`UpdateRulePayload` is no longer required
+    - **Feature:** Add new model `ICMPParameters` and optional `IcmpParameters` field to `CreateRulePayload`, `UpdateRulePayload` and `RuleResponse`
+    - **Feature:** Add optional `Description` and `RemoteSecurityGroupId` fields to `UpdateRulePayload`
 
 ## Release (2026-12-18)
 
