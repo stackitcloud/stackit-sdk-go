@@ -225,7 +225,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Created registry in environemnt with id %q\n", env.GetId())
+	fmt.Printf("Created registry in environment with id %q\n", env.GetId())
 
 	// List environment registries
 	registries, err := scaClient.DefaultAPI.ListEnvironmentRegistries(context.Background(), projectID, region, env.GetId()).Execute()
@@ -245,7 +245,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Deleted registry in environemnt with id %q\n", env.GetId())
+	fmt.Printf("Deleted registry in environment with id %q\n", env.GetId())
 
 	// Create/Update environment secrets
 	_, err = scaClient.DefaultAPI.UpdateEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).UpdateEnvironmentSecretsPayload(sca.UpdateEnvironmentSecretsPayload{
@@ -259,7 +259,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Created secret in environemnt with id %q\n", env.GetId())
+	fmt.Printf("Created secret in environment with id %q\n", env.GetId())
 
 	// List environment secrets
 	secrets, err := scaClient.DefaultAPI.ListEnvironmentSecrets(context.Background(), projectID, region, env.GetId()).Execute()
