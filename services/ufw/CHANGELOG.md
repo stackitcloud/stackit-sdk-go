@@ -1,3 +1,8 @@
+## v0.5.0
+- **Breaking Change:** `SourceIP` field of `CreateRulePayload`/`UpdateRulePayload` is no longer required
+- **Feature:** Add new model `ICMPParameters` and optional `IcmpParameters` field to `CreateRulePayload`, `UpdateRulePayload` and `RuleResponse`
+- **Feature:** Add optional `Description` and `RemoteSecurityGroupId` fields to `UpdateRulePayload`
+
 ## v0.4.1
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 
