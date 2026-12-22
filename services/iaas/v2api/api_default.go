@@ -19254,11 +19254,18 @@ type ApiListNetworksRequest struct {
 	projectId     string
 	region        string
 	labelSelector *string
+	filter        *string
 }
 
 // Filter resources by labels.
 func (r ApiListNetworksRequest) LabelSelector(labelSelector string) ApiListNetworksRequest {
 	r.labelSelector = &labelSelector
+	return r
+}
+
+// Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details.
+func (r ApiListNetworksRequest) Filter(filter string) ApiListNetworksRequest {
+	r.filter = &filter
 	return r
 }
 
@@ -19317,6 +19324,9 @@ func (a *DefaultAPIService) ListNetworksExecute(r ApiListNetworksRequest) (*Netw
 
 	if r.labelSelector != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "label_selector", r.labelSelector, "form", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
