@@ -23,10 +23,13 @@ var _ MappedNullable = &Runner{}
 // Runner Describes a runner associated to a STACKIT Git instance.
 type Runner struct {
 	CreatedAt time.Time `json:"created_at"`
-	Id        string    `json:"id"`
-	Labels    []string  `json:"labels"`
-	// The current status of the runner.
-	Status               string `json:"status"`
+	// The runner's job family name.
+	FamilyName *string  `json:"familyName,omitempty"`
+	Id         string   `json:"id"`
+	Labels     []string `json:"labels"`
+	// Forgejo organization name (slug, matching `Organization.name`) the runner is scoped to; omitted for global runners. Must not contain `..` or spaces.
+	Organization         *string      `json:"organization,omitempty" validate:"regexp=^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$"`
+	Status               RunnerStatus `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +39,7 @@ type _Runner Runner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRunner(createdAt time.Time, id string, labels []string, status string) *Runner {
+func NewRunner(createdAt time.Time, id string, labels []string, status RunnerStatus) *Runner {
 	this := Runner{}
 	this.CreatedAt = createdAt
 	this.Id = id
@@ -75,6 +78,38 @@ func (o *Runner) GetCreatedAtOk() (*time.Time, bool) {
 // SetCreatedAt sets field value
 func (o *Runner) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
+}
+
+// GetFamilyName returns the FamilyName field value if set, zero value otherwise.
+func (o *Runner) GetFamilyName() string {
+	if o == nil || IsNil(o.FamilyName) {
+		var ret string
+		return ret
+	}
+	return *o.FamilyName
+}
+
+// GetFamilyNameOk returns a tuple with the FamilyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Runner) GetFamilyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.FamilyName) {
+		return nil, false
+	}
+	return o.FamilyName, true
+}
+
+// HasFamilyName returns a boolean if a field has been set.
+func (o *Runner) HasFamilyName() bool {
+	if o != nil && !IsNil(o.FamilyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetFamilyName gets a reference to the given string and assigns it to the FamilyName field.
+func (o *Runner) SetFamilyName(v string) {
+	o.FamilyName = &v
 }
 
 // GetId returns the Id field value
@@ -125,10 +160,42 @@ func (o *Runner) SetLabels(v []string) {
 	o.Labels = v
 }
 
-// GetStatus returns the Status field value
-func (o *Runner) GetStatus() string {
-	if o == nil {
+// GetOrganization returns the Organization field value if set, zero value otherwise.
+func (o *Runner) GetOrganization() string {
+	if o == nil || IsNil(o.Organization) {
 		var ret string
+		return ret
+	}
+	return *o.Organization
+}
+
+// GetOrganizationOk returns a tuple with the Organization field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Runner) GetOrganizationOk() (*string, bool) {
+	if o == nil || IsNil(o.Organization) {
+		return nil, false
+	}
+	return o.Organization, true
+}
+
+// HasOrganization returns a boolean if a field has been set.
+func (o *Runner) HasOrganization() bool {
+	if o != nil && !IsNil(o.Organization) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrganization gets a reference to the given string and assigns it to the Organization field.
+func (o *Runner) SetOrganization(v string) {
+	o.Organization = &v
+}
+
+// GetStatus returns the Status field value
+func (o *Runner) GetStatus() RunnerStatus {
+	if o == nil {
+		var ret RunnerStatus
 		return ret
 	}
 
@@ -137,7 +204,7 @@ func (o *Runner) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *Runner) GetStatusOk() (*string, bool) {
+func (o *Runner) GetStatusOk() (*RunnerStatus, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -145,7 +212,7 @@ func (o *Runner) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *Runner) SetStatus(v string) {
+func (o *Runner) SetStatus(v RunnerStatus) {
 	o.Status = v
 }
 
@@ -160,8 +227,14 @@ func (o Runner) MarshalJSON() ([]byte, error) {
 func (o Runner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["created_at"] = o.CreatedAt
+	if !IsNil(o.FamilyName) {
+		toSerialize["familyName"] = o.FamilyName
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["labels"] = o.Labels
+	if !IsNil(o.Organization) {
+		toSerialize["organization"] = o.Organization
+	}
 	toSerialize["status"] = o.Status
 
 	for key, value := range o.AdditionalProperties {
@@ -210,8 +283,10 @@ func (o *Runner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "familyName")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "labels")
+		delete(additionalProperties, "organization")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties
 	}
