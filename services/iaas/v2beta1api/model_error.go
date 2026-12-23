@@ -14,6 +14,7 @@ package v2beta1api
 import (
 	"encoding/json"
 	"fmt"
+	"time"
 )
 
 // checks if the Error type satisfies the MappedNullable interface at compile time
@@ -23,7 +24,9 @@ var _ MappedNullable = &Error{}
 type Error struct {
 	Code int64 `json:"code"`
 	// An error message.
-	Msg                  string `json:"msg"`
+	Msg string `json:"msg"`
+	// Date-time when the request can be retried.
+	RetryAfter           *time.Time `json:"retryAfter,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,6 +99,38 @@ func (o *Error) SetMsg(v string) {
 	o.Msg = v
 }
 
+// GetRetryAfter returns the RetryAfter field value if set, zero value otherwise.
+func (o *Error) GetRetryAfter() time.Time {
+	if o == nil || IsNil(o.RetryAfter) {
+		var ret time.Time
+		return ret
+	}
+	return *o.RetryAfter
+}
+
+// GetRetryAfterOk returns a tuple with the RetryAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Error) GetRetryAfterOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.RetryAfter) {
+		return nil, false
+	}
+	return o.RetryAfter, true
+}
+
+// HasRetryAfter returns a boolean if a field has been set.
+func (o *Error) HasRetryAfter() bool {
+	if o != nil && !IsNil(o.RetryAfter) {
+		return true
+	}
+
+	return false
+}
+
+// SetRetryAfter gets a reference to the given time.Time and assigns it to the RetryAfter field.
+func (o *Error) SetRetryAfter(v time.Time) {
+	o.RetryAfter = &v
+}
+
 func (o Error) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -108,6 +143,9 @@ func (o Error) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["code"] = o.Code
 	toSerialize["msg"] = o.Msg
+	if !IsNil(o.RetryAfter) {
+		toSerialize["retryAfter"] = o.RetryAfter
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -154,6 +192,7 @@ func (o *Error) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "code")
 		delete(additionalProperties, "msg")
+		delete(additionalProperties, "retryAfter")
 		o.AdditionalProperties = additionalProperties
 	}
 

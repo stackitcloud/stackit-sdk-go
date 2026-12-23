@@ -91,6 +91,8 @@ type DefaultAPIServiceMock struct {
 	ListRoutesOfRoutingTableVPCExecuteMock *func(r ApiListRoutesOfRoutingTableVPCRequest) (*AllRouteListResponse, error)
 	// ListRoutingTablesOfAreaExecuteMock can be populated to implement the behavior of the ListRoutingTablesOfAreaExecute function of this mock
 	ListRoutingTablesOfAreaExecuteMock *func(r ApiListRoutingTablesOfAreaRequest) (*RoutingTableListResponse, error)
+	// ListVPCNetworkRangeNetworksExecuteMock can be populated to implement the behavior of the ListVPCNetworkRangeNetworksExecute function of this mock
+	ListVPCNetworkRangeNetworksExecuteMock *func(r ApiListVPCNetworkRangeNetworksRequest) (*VPCNetworkRangeNetworkList, error)
 	// ListVPCNetworkRangesExecuteMock can be populated to implement the behavior of the ListVPCNetworkRangesExecute function of this mock
 	ListVPCNetworkRangesExecuteMock *func(r ApiListVPCNetworkRangesRequest) (*VPCNetworkRangeList, error)
 	// ListVPCRegionsExecuteMock can be populated to implement the behavior of the ListVPCRegionsExecute function of this mock
@@ -823,6 +825,27 @@ func (a DefaultAPIServiceMock) ListRoutingTablesOfAreaExecute(r ApiListRoutingTa
 	}
 
 	return (*a.ListRoutingTablesOfAreaExecuteMock)(r)
+}
+
+func (a DefaultAPIServiceMock) ListVPCNetworkRangeNetworks(ctx context.Context, projectId string, vpcId string, region string, networkRangeId string) ApiListVPCNetworkRangeNetworksRequest {
+	return ApiListVPCNetworkRangeNetworksRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		projectId:      projectId,
+		vpcId:          vpcId,
+		region:         region,
+		networkRangeId: networkRangeId,
+	}
+}
+
+// ListVPCNetworkRangeNetworksExecute is a no-op by default and will return only return nil values. Behavior can be controlled by populating the ListVPCNetworkRangeNetworksExecuteMock field in the DefaultAPIServiceMock struct.
+func (a DefaultAPIServiceMock) ListVPCNetworkRangeNetworksExecute(r ApiListVPCNetworkRangeNetworksRequest) (*VPCNetworkRangeNetworkList, error) {
+	if a.ListVPCNetworkRangeNetworksExecuteMock == nil {
+		var localVarReturnValue *VPCNetworkRangeNetworkList
+		return localVarReturnValue, nil
+	}
+
+	return (*a.ListVPCNetworkRangeNetworksExecuteMock)(r)
 }
 
 func (a DefaultAPIServiceMock) ListVPCNetworkRanges(ctx context.Context, projectId string, vpcId string, region string) ApiListVPCNetworkRangesRequest {
