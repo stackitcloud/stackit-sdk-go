@@ -20,11 +20,15 @@ var _ MappedNullable = &PartialUpdateUserPayload{}
 
 // PartialUpdateUserPayload struct for PartialUpdateUserPayload
 type PartialUpdateUserPayload struct {
+	// Replaces the user's authentication types without merging. - Omitting this field leaves the existing authentication types unchanged. - An explicit empty array (`[]`) is rejected — `authTypes` must always resolve to at least one value. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - Dropping `WORKLOAD_IDENTITY` requires explicitly clearing `workloadIdentityParams` (`null`) if a service account mapping currently exists.  ⚠️ **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations.
+	AuthTypes []UserAuthType `json:"authTypes,omitempty"`
 	// The name of the user.
 	Name *string `json:"name,omitempty"`
 	// A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles.
-	Roles                []string `json:"roles,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Roles []string `json:"roles,omitempty"`
+	// Parameters for the `WORKLOAD_IDENTITY` authentication type. - Required if `authTypes` contains `WORKLOAD_IDENTITY`, unless the user already has a service account mapping. - Set to `null` when removing `WORKLOAD_IDENTITY` from `authTypes` to clear the existing service account mapping.  ⚠️ **Note:** This feature is only enabled for allowlisted projects/organizations and instances running **PostgreSQL 18 or newer**. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.
+	WorkloadIdentityParams NullableUserWorkloadIdentityParams `json:"workloadIdentityParams,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
 
 type _PartialUpdateUserPayload PartialUpdateUserPayload
@@ -44,6 +48,38 @@ func NewPartialUpdateUserPayload() *PartialUpdateUserPayload {
 func NewPartialUpdateUserPayloadWithDefaults() *PartialUpdateUserPayload {
 	this := PartialUpdateUserPayload{}
 	return &this
+}
+
+// GetAuthTypes returns the AuthTypes field value if set, zero value otherwise.
+func (o *PartialUpdateUserPayload) GetAuthTypes() []UserAuthType {
+	if o == nil || IsNil(o.AuthTypes) {
+		var ret []UserAuthType
+		return ret
+	}
+	return o.AuthTypes
+}
+
+// GetAuthTypesOk returns a tuple with the AuthTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PartialUpdateUserPayload) GetAuthTypesOk() ([]UserAuthType, bool) {
+	if o == nil || IsNil(o.AuthTypes) {
+		return nil, false
+	}
+	return o.AuthTypes, true
+}
+
+// HasAuthTypes returns a boolean if a field has been set.
+func (o *PartialUpdateUserPayload) HasAuthTypes() bool {
+	if o != nil && !IsNil(o.AuthTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthTypes gets a reference to the given []UserAuthType and assigns it to the AuthTypes field.
+func (o *PartialUpdateUserPayload) SetAuthTypes(v []UserAuthType) {
+	o.AuthTypes = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -110,6 +146,49 @@ func (o *PartialUpdateUserPayload) SetRoles(v []string) {
 	o.Roles = v
 }
 
+// GetWorkloadIdentityParams returns the WorkloadIdentityParams field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PartialUpdateUserPayload) GetWorkloadIdentityParams() UserWorkloadIdentityParams {
+	if o == nil || IsNil(o.WorkloadIdentityParams.Get()) {
+		var ret UserWorkloadIdentityParams
+		return ret
+	}
+	return *o.WorkloadIdentityParams.Get()
+}
+
+// GetWorkloadIdentityParamsOk returns a tuple with the WorkloadIdentityParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PartialUpdateUserPayload) GetWorkloadIdentityParamsOk() (*UserWorkloadIdentityParams, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkloadIdentityParams.Get(), o.WorkloadIdentityParams.IsSet()
+}
+
+// HasWorkloadIdentityParams returns a boolean if a field has been set.
+func (o *PartialUpdateUserPayload) HasWorkloadIdentityParams() bool {
+	if o != nil && o.WorkloadIdentityParams.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkloadIdentityParams gets a reference to the given NullableUserWorkloadIdentityParams and assigns it to the WorkloadIdentityParams field.
+func (o *PartialUpdateUserPayload) SetWorkloadIdentityParams(v UserWorkloadIdentityParams) {
+	o.WorkloadIdentityParams.Set(&v)
+}
+
+// SetWorkloadIdentityParamsNil sets the value for WorkloadIdentityParams to be an explicit nil
+func (o *PartialUpdateUserPayload) SetWorkloadIdentityParamsNil() {
+	o.WorkloadIdentityParams.Set(nil)
+}
+
+// UnsetWorkloadIdentityParams ensures that no value is present for WorkloadIdentityParams, not even an explicit nil
+func (o *PartialUpdateUserPayload) UnsetWorkloadIdentityParams() {
+	o.WorkloadIdentityParams.Unset()
+}
+
 func (o PartialUpdateUserPayload) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -120,11 +199,17 @@ func (o PartialUpdateUserPayload) MarshalJSON() ([]byte, error) {
 
 func (o PartialUpdateUserPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AuthTypes) {
+		toSerialize["authTypes"] = o.AuthTypes
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.Roles) {
 		toSerialize["roles"] = o.Roles
+	}
+	if o.WorkloadIdentityParams.IsSet() {
+		toSerialize["workloadIdentityParams"] = o.WorkloadIdentityParams.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -148,8 +233,10 @@ func (o *PartialUpdateUserPayload) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "authTypes")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "roles")
+		delete(additionalProperties, "workloadIdentityParams")
 		o.AdditionalProperties = additionalProperties
 	}
 

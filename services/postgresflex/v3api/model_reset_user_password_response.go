@@ -23,7 +23,7 @@ var _ MappedNullable = &ResetUserPasswordResponse{}
 type ResetUserPasswordResponse struct {
 	// The name of the user.
 	Name string `json:"name"`
-	// The password for the user.
+	// The password for the user. Only set when the user is created or reset with the `PASSWORD` authentication type; empty (`\"\"`) for users created with `WORKLOAD_IDENTITY`.
 	Password string `json:"password"`
 	// The current state of the user.
 	State                string `json:"state"`
