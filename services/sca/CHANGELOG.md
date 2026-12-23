@@ -1,3 +1,7 @@
+## v0.5.2
+- `v1betaapi`:
+    - **Feature:** Add waiters and examples to v1beta
+
 ## v0.5.1
 - **Dependencies:** Bump STACKIT SDK core module from `v0.27.2` to `v0.27.3`
 

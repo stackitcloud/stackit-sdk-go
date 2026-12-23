@@ -1,5 +1,9 @@
 ## Release (2026-MM-DD)
 
+- `sca`:
+  - [v0.5.2](services/sca/CHANGELOG.md#v052)
+    - `v1betaapi`:
+      - **Feature:** Add waiters and examples to v1beta
 - `telemetryrouter`:
   - [v0.8.0](services/telemetryrouter/CHANGELOG.md#v080)
     - `v1api`:
