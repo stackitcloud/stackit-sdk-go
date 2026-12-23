@@ -32,6 +32,7 @@ use (
 	./services/loadbalancer
 	./services/logme
 	./services/logs
+	./services/mailout
 	./services/mariadb
 	./services/modelexperiments
 	./services/modelserving
