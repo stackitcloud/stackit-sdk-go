@@ -21,11 +21,15 @@ var _ MappedNullable = &CreateUserPayload{}
 
 // CreateUserPayload struct for CreateUserPayload
 type CreateUserPayload struct {
+	// The authentication types to enable for the new user. Defaults to password-only ('PASSWORD') if omitted. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected.
+	AuthTypes []UserAuthType `json:"authTypes,omitempty"`
 	// The name of the user.
 	Name string `json:"name"`
 	// A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles.
-	Roles                []string `json:"roles,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Roles []string `json:"roles,omitempty"`
+	// Parameters for the 'WORKLOAD_IDENTITY' authentication type. Required if 'authTypes' contains 'WORKLOAD_IDENTITY'.
+	WorkloadIdentityParams NullableUserWorkloadIdentityParams `json:"workloadIdentityParams,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
 
 type _CreateUserPayload CreateUserPayload
@@ -46,6 +50,38 @@ func NewCreateUserPayload(name string) *CreateUserPayload {
 func NewCreateUserPayloadWithDefaults() *CreateUserPayload {
 	this := CreateUserPayload{}
 	return &this
+}
+
+// GetAuthTypes returns the AuthTypes field value if set, zero value otherwise.
+func (o *CreateUserPayload) GetAuthTypes() []UserAuthType {
+	if o == nil || IsNil(o.AuthTypes) {
+		var ret []UserAuthType
+		return ret
+	}
+	return o.AuthTypes
+}
+
+// GetAuthTypesOk returns a tuple with the AuthTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateUserPayload) GetAuthTypesOk() ([]UserAuthType, bool) {
+	if o == nil || IsNil(o.AuthTypes) {
+		return nil, false
+	}
+	return o.AuthTypes, true
+}
+
+// HasAuthTypes returns a boolean if a field has been set.
+func (o *CreateUserPayload) HasAuthTypes() bool {
+	if o != nil && !IsNil(o.AuthTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthTypes gets a reference to the given []UserAuthType and assigns it to the AuthTypes field.
+func (o *CreateUserPayload) SetAuthTypes(v []UserAuthType) {
+	o.AuthTypes = v
 }
 
 // GetName returns the Name field value
@@ -104,6 +140,49 @@ func (o *CreateUserPayload) SetRoles(v []string) {
 	o.Roles = v
 }
 
+// GetWorkloadIdentityParams returns the WorkloadIdentityParams field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateUserPayload) GetWorkloadIdentityParams() UserWorkloadIdentityParams {
+	if o == nil || IsNil(o.WorkloadIdentityParams.Get()) {
+		var ret UserWorkloadIdentityParams
+		return ret
+	}
+	return *o.WorkloadIdentityParams.Get()
+}
+
+// GetWorkloadIdentityParamsOk returns a tuple with the WorkloadIdentityParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateUserPayload) GetWorkloadIdentityParamsOk() (*UserWorkloadIdentityParams, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkloadIdentityParams.Get(), o.WorkloadIdentityParams.IsSet()
+}
+
+// HasWorkloadIdentityParams returns a boolean if a field has been set.
+func (o *CreateUserPayload) HasWorkloadIdentityParams() bool {
+	if o != nil && o.WorkloadIdentityParams.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkloadIdentityParams gets a reference to the given NullableUserWorkloadIdentityParams and assigns it to the WorkloadIdentityParams field.
+func (o *CreateUserPayload) SetWorkloadIdentityParams(v UserWorkloadIdentityParams) {
+	o.WorkloadIdentityParams.Set(&v)
+}
+
+// SetWorkloadIdentityParamsNil sets the value for WorkloadIdentityParams to be an explicit nil
+func (o *CreateUserPayload) SetWorkloadIdentityParamsNil() {
+	o.WorkloadIdentityParams.Set(nil)
+}
+
+// UnsetWorkloadIdentityParams ensures that no value is present for WorkloadIdentityParams, not even an explicit nil
+func (o *CreateUserPayload) UnsetWorkloadIdentityParams() {
+	o.WorkloadIdentityParams.Unset()
+}
+
 func (o CreateUserPayload) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -114,9 +193,15 @@ func (o CreateUserPayload) MarshalJSON() ([]byte, error) {
 
 func (o CreateUserPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AuthTypes) {
+		toSerialize["authTypes"] = o.AuthTypes
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Roles) {
 		toSerialize["roles"] = o.Roles
+	}
+	if o.WorkloadIdentityParams.IsSet() {
+		toSerialize["workloadIdentityParams"] = o.WorkloadIdentityParams.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -161,8 +246,10 @@ func (o *CreateUserPayload) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "authTypes")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "roles")
+		delete(additionalProperties, "workloadIdentityParams")
 		o.AdditionalProperties = additionalProperties
 	}
 

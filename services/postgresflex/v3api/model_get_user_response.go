@@ -21,6 +21,8 @@ var _ MappedNullable = &GetUserResponse{}
 
 // GetUserResponse struct for GetUserResponse
 type GetUserResponse struct {
+	// The authentication types currently enabled for the user. Currently always contains exactly one value.
+	AuthTypes []UserAuthType `json:"authTypes,omitempty"`
 	// The ID of the user.
 	Id int64 `json:"id"`
 	// The name of the user.
@@ -28,8 +30,9 @@ type GetUserResponse struct {
 	// A list of user roles.
 	Roles []string `json:"roles"`
 	// The current state of the user.
-	State                string `json:"state"`
-	AdditionalProperties map[string]interface{}
+	State                  string                             `json:"state"`
+	WorkloadIdentityParams NullableUserWorkloadIdentityParams `json:"workloadIdentityParams,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
 
 type _GetUserResponse GetUserResponse
@@ -53,6 +56,38 @@ func NewGetUserResponse(id int64, name string, roles []string, state string) *Ge
 func NewGetUserResponseWithDefaults() *GetUserResponse {
 	this := GetUserResponse{}
 	return &this
+}
+
+// GetAuthTypes returns the AuthTypes field value if set, zero value otherwise.
+func (o *GetUserResponse) GetAuthTypes() []UserAuthType {
+	if o == nil || IsNil(o.AuthTypes) {
+		var ret []UserAuthType
+		return ret
+	}
+	return o.AuthTypes
+}
+
+// GetAuthTypesOk returns a tuple with the AuthTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetUserResponse) GetAuthTypesOk() ([]UserAuthType, bool) {
+	if o == nil || IsNil(o.AuthTypes) {
+		return nil, false
+	}
+	return o.AuthTypes, true
+}
+
+// HasAuthTypes returns a boolean if a field has been set.
+func (o *GetUserResponse) HasAuthTypes() bool {
+	if o != nil && !IsNil(o.AuthTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthTypes gets a reference to the given []UserAuthType and assigns it to the AuthTypes field.
+func (o *GetUserResponse) SetAuthTypes(v []UserAuthType) {
+	o.AuthTypes = v
 }
 
 // GetId returns the Id field value
@@ -151,6 +186,49 @@ func (o *GetUserResponse) SetState(v string) {
 	o.State = v
 }
 
+// GetWorkloadIdentityParams returns the WorkloadIdentityParams field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetUserResponse) GetWorkloadIdentityParams() UserWorkloadIdentityParams {
+	if o == nil || IsNil(o.WorkloadIdentityParams.Get()) {
+		var ret UserWorkloadIdentityParams
+		return ret
+	}
+	return *o.WorkloadIdentityParams.Get()
+}
+
+// GetWorkloadIdentityParamsOk returns a tuple with the WorkloadIdentityParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetUserResponse) GetWorkloadIdentityParamsOk() (*UserWorkloadIdentityParams, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkloadIdentityParams.Get(), o.WorkloadIdentityParams.IsSet()
+}
+
+// HasWorkloadIdentityParams returns a boolean if a field has been set.
+func (o *GetUserResponse) HasWorkloadIdentityParams() bool {
+	if o != nil && o.WorkloadIdentityParams.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkloadIdentityParams gets a reference to the given NullableUserWorkloadIdentityParams and assigns it to the WorkloadIdentityParams field.
+func (o *GetUserResponse) SetWorkloadIdentityParams(v UserWorkloadIdentityParams) {
+	o.WorkloadIdentityParams.Set(&v)
+}
+
+// SetWorkloadIdentityParamsNil sets the value for WorkloadIdentityParams to be an explicit nil
+func (o *GetUserResponse) SetWorkloadIdentityParamsNil() {
+	o.WorkloadIdentityParams.Set(nil)
+}
+
+// UnsetWorkloadIdentityParams ensures that no value is present for WorkloadIdentityParams, not even an explicit nil
+func (o *GetUserResponse) UnsetWorkloadIdentityParams() {
+	o.WorkloadIdentityParams.Unset()
+}
+
 func (o GetUserResponse) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -161,10 +239,16 @@ func (o GetUserResponse) MarshalJSON() ([]byte, error) {
 
 func (o GetUserResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AuthTypes) {
+		toSerialize["authTypes"] = o.AuthTypes
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["roles"] = o.Roles
 	toSerialize["state"] = o.State
+	if o.WorkloadIdentityParams.IsSet() {
+		toSerialize["workloadIdentityParams"] = o.WorkloadIdentityParams.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -211,10 +295,12 @@ func (o *GetUserResponse) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "authTypes")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "roles")
 		delete(additionalProperties, "state")
+		delete(additionalProperties, "workloadIdentityParams")
 		o.AdditionalProperties = additionalProperties
 	}
 
