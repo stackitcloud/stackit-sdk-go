@@ -26,9 +26,11 @@ func NewConfiguration() *config.Configuration {
 				Variables: map[string]config.ServerVariable{
 					"region": {
 						Description:  "No description provided",
-						DefaultValue: "eu01.",
+						DefaultValue: "de02.",
 						EnumValues: []string{
+							"de02.",
 							"eu01.",
+							"eu02.",
 						},
 					},
 				},
