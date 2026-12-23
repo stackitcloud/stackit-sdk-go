@@ -19,8 +19,7 @@ var _ MappedNullable = &ApplicationNetwork{}
 
 // ApplicationNetwork Network configuration for an application.
 type ApplicationNetwork struct {
-	Internal             *ApplicationInternalNetwork `json:"internal,omitempty"`
-	Public               *ApplicationPublicNetwork   `json:"public,omitempty"`
+	Public               *ApplicationPublicNetwork `json:"public,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,38 +40,6 @@ func NewApplicationNetwork() *ApplicationNetwork {
 func NewApplicationNetworkWithDefaults() *ApplicationNetwork {
 	this := ApplicationNetwork{}
 	return &this
-}
-
-// GetInternal returns the Internal field value if set, zero value otherwise.
-func (o *ApplicationNetwork) GetInternal() ApplicationInternalNetwork {
-	if o == nil || IsNil(o.Internal) {
-		var ret ApplicationInternalNetwork
-		return ret
-	}
-	return *o.Internal
-}
-
-// GetInternalOk returns a tuple with the Internal field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApplicationNetwork) GetInternalOk() (*ApplicationInternalNetwork, bool) {
-	if o == nil || IsNil(o.Internal) {
-		return nil, false
-	}
-	return o.Internal, true
-}
-
-// HasInternal returns a boolean if a field has been set.
-func (o *ApplicationNetwork) HasInternal() bool {
-	if o != nil && !IsNil(o.Internal) {
-		return true
-	}
-
-	return false
-}
-
-// SetInternal gets a reference to the given ApplicationInternalNetwork and assigns it to the Internal field.
-func (o *ApplicationNetwork) SetInternal(v ApplicationInternalNetwork) {
-	o.Internal = &v
 }
 
 // GetPublic returns the Public field value if set, zero value otherwise.
@@ -117,9 +84,6 @@ func (o ApplicationNetwork) MarshalJSON() ([]byte, error) {
 
 func (o ApplicationNetwork) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Internal) {
-		toSerialize["internal"] = o.Internal
-	}
 	if !IsNil(o.Public) {
 		toSerialize["public"] = o.Public
 	}
@@ -145,7 +109,6 @@ func (o *ApplicationNetwork) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "internal")
 		delete(additionalProperties, "public")
 		o.AdditionalProperties = additionalProperties
 	}
