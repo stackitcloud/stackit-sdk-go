@@ -19,8 +19,6 @@ var _ MappedNullable = &ApplicationAccessControl{}
 
 // ApplicationAccessControl struct for ApplicationAccessControl
 type ApplicationAccessControl struct {
-	// List of IPv4 CIDR ranges that the application is allowed to communicate with.
-	Egress []string `json:"egress,omitempty"`
 	// List of IPv4 CIDR ranges allowed to access the application.
 	Ingress              []string `json:"ingress,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -43,38 +41,6 @@ func NewApplicationAccessControl() *ApplicationAccessControl {
 func NewApplicationAccessControlWithDefaults() *ApplicationAccessControl {
 	this := ApplicationAccessControl{}
 	return &this
-}
-
-// GetEgress returns the Egress field value if set, zero value otherwise.
-func (o *ApplicationAccessControl) GetEgress() []string {
-	if o == nil || IsNil(o.Egress) {
-		var ret []string
-		return ret
-	}
-	return o.Egress
-}
-
-// GetEgressOk returns a tuple with the Egress field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApplicationAccessControl) GetEgressOk() ([]string, bool) {
-	if o == nil || IsNil(o.Egress) {
-		return nil, false
-	}
-	return o.Egress, true
-}
-
-// HasEgress returns a boolean if a field has been set.
-func (o *ApplicationAccessControl) HasEgress() bool {
-	if o != nil && !IsNil(o.Egress) {
-		return true
-	}
-
-	return false
-}
-
-// SetEgress gets a reference to the given []string and assigns it to the Egress field.
-func (o *ApplicationAccessControl) SetEgress(v []string) {
-	o.Egress = v
 }
 
 // GetIngress returns the Ingress field value if set, zero value otherwise.
@@ -119,9 +85,6 @@ func (o ApplicationAccessControl) MarshalJSON() ([]byte, error) {
 
 func (o ApplicationAccessControl) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Egress) {
-		toSerialize["egress"] = o.Egress
-	}
 	if !IsNil(o.Ingress) {
 		toSerialize["ingress"] = o.Ingress
 	}
@@ -147,7 +110,6 @@ func (o *ApplicationAccessControl) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "egress")
 		delete(additionalProperties, "ingress")
 		o.AdditionalProperties = additionalProperties
 	}
