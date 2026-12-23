@@ -127,7 +127,7 @@ type DefaultAPI interface {
 	/*
 		DeleteUser Delete User
 
-		Delete an user from a specific instance.
+		Delete a user from a specific instance.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param projectId The STACKIT project ID.
@@ -213,7 +213,7 @@ type DefaultAPI interface {
 	GetUserExecute(r ApiGetUserRequest) (*GetUserResponse, error)
 
 	/*
-		ListBackups List backups
+		ListBackups List Backups
 
 		List all backups which are available for a specific instance.
 
@@ -381,7 +381,7 @@ type DefaultAPI interface {
 	/*
 		PartialUpdateUser Update User Partially
 
-		Update an user partially for an instance.
+		Update a user partially for an instance.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param projectId The STACKIT project ID.
@@ -398,7 +398,7 @@ type DefaultAPI interface {
 	/*
 		ResetUserPassword Reset User
 
-		Reset an user from an specific instance.
+		Reset a user from a specific instance.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param projectId The STACKIT project ID.
@@ -1328,6 +1328,17 @@ func (a *DefaultAPIService) CreateUserExecute(r ApiCreateUserRequest) (*CreateUs
 			newErr.Model = v
 			return localVarReturnValue, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 412 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 422 {
 			var v ValidationError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1529,6 +1540,17 @@ func (a *DefaultAPIService) DeleteDatabaseExecute(r ApiDeleteDatabaseRequest) er
 			return newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1779,7 +1801,7 @@ func (r ApiDeleteUserRequest) Execute() error {
 /*
 DeleteUser Delete User
 
-Delete an user from a specific instance.
+Delete a user from a specific instance.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectId The STACKIT project ID.
@@ -2773,7 +2795,7 @@ func (r ApiListBackupsRequest) Execute() (*ListBackupsResponse, error) {
 }
 
 /*
-ListBackups List backups
+ListBackups List Backups
 
 List all backups which are available for a specific instance.
 
@@ -4897,7 +4919,7 @@ type ApiPartialUpdateUserRequest struct {
 	partialUpdateUserPayload *PartialUpdateUserPayload
 }
 
-// The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+// The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. &#39;authTypes&#39; replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- &#39;authTypes&#39; must resolve to at least one value. &#39;WORKLOAD_IDENTITY&#39; in &#39;authTypes&#39; and a non-empty SA mapping in &#39;workloadIdentityParams&#39; must always stay in lockstep: whichever of the two fields this request omits falls back to the user&#39;s current state, e.g. sending a new &#39;workloadIdentityParams&#39; while omitting &#39;authTypes&#39; is accepted only if &#39;WORKLOAD_IDENTITY&#39; is already active (this is how the bound Service Account is swapped), and dropping &#39;WORKLOAD_IDENTITY&#39; from &#39;authTypes&#39; while omitting &#39;workloadIdentityParams&#39; is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: &#39;workloadIdentityParams: null&#39; is rejected if &#39;authTypes&#39; still contains, or -- when omitted -- currently contains, &#39;WORKLOAD_IDENTITY&#39;. Currently only one authentication type can be active at a time -- &#39;PASSWORD&#39; and &#39;WORKLOAD_IDENTITY&#39; together in the same array are rejected. Also, when updating a user with &#39;WORKLOAD_IDENTITY&#39; as authType to &#39;PASSWORD&#39; - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string.
 func (r ApiPartialUpdateUserRequest) PartialUpdateUserPayload(partialUpdateUserPayload PartialUpdateUserPayload) ApiPartialUpdateUserRequest {
 	r.partialUpdateUserPayload = &partialUpdateUserPayload
 	return r
@@ -4910,7 +4932,7 @@ func (r ApiPartialUpdateUserRequest) Execute() error {
 /*
 PartialUpdateUser Update User Partially
 
-Update an user partially for an instance.
+Update a user partially for an instance.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectId The STACKIT project ID.
@@ -5048,6 +5070,17 @@ func (a *DefaultAPIService) PartialUpdateUserExecute(r ApiPartialUpdateUserReque
 			newErr.Model = v
 			return newErr
 		}
+		if localVarHTTPResponse.StatusCode == 412 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return newErr
+		}
 		if localVarHTTPResponse.StatusCode == 422 {
 			var v ValidationError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -5113,7 +5146,7 @@ func (r ApiResetUserPasswordRequest) Execute() (*ResetUserPasswordResponse, erro
 /*
 ResetUserPassword Reset User
 
-Reset an user from an specific instance.
+Reset a user from a specific instance.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectId The STACKIT project ID.
@@ -5242,6 +5275,17 @@ func (a *DefaultAPIService) ResetUserPasswordExecute(r ApiResetUserPasswordReque
 			return localVarReturnValue, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return localVarReturnValue, newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return localVarReturnValue, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 412 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -5753,7 +5797,7 @@ type ApiUpdateInstanceProtectionRequest struct {
 	updateInstanceProtectionPayload *UpdateInstanceProtectionPayload
 }
 
-// The request body with flag isDeletable. Parameter is required.
+// The request body containing the isDeletable flag. This parameter is required.
 func (r ApiUpdateInstanceProtectionRequest) UpdateInstanceProtectionPayload(updateInstanceProtectionPayload UpdateInstanceProtectionPayload) ApiUpdateInstanceProtectionRequest {
 	r.updateInstanceProtectionPayload = &updateInstanceProtectionPayload
 	return r
@@ -5976,7 +6020,7 @@ type ApiUpdateUserRequest struct {
 	updateUserPayload *UpdateUserPayload
 }
 
-// The Request body containing the updated infos for the user.
+// The Request body containing the updated infos for the user.   When updating a user with &#39;WORKLOAD_IDENTITY&#39; as authType to &#39;PASSWORD&#39; - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string.
 func (r ApiUpdateUserRequest) UpdateUserPayload(updateUserPayload UpdateUserPayload) ApiUpdateUserRequest {
 	r.updateUserPayload = &updateUserPayload
 	return r
@@ -6120,6 +6164,17 @@ func (a *DefaultAPIService) UpdateUserExecute(r ApiUpdateUserRequest) error {
 			return newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.ErrorMessage = err.Error()
+				return newErr
+			}
+			newErr.ErrorMessage = oapierror.FormatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.Model = v
+			return newErr
+		}
+		if localVarHTTPResponse.StatusCode == 412 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
