@@ -56,6 +56,7 @@ use (
 	./services/ske
 	./services/sqlserverflex
 	./services/stackitmarketplace
+	./services/supportbooking
 	./services/telemetrylink
 	./services/telemetryrouter
 	./services/ufw
